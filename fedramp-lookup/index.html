@@ -657,9 +657,31 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
       box.innerHTML = '<p class="ct">No history file for this listing yet.</p>';
     });
   }
+  function authLabel(a) { return [a.track, a.class, a.impact].filter(Boolean).join(' · '); }
+  function assessorTxt(v) {
+    if (!v) return 'not shown';
+    return /Federal Risk and Authorization Management Program/.test(v) ? 'FedRAMP PMO (no third-party assessor)' : v;
+  }
   function renderHistory(x) {
     var out = [];
     var cur = x.current;
+    var au = x.authorizations || [];
+    if (au.length > 1) {
+      var last = au.length - 1;
+      out.push('<h3>Authorizations on this listing: ' + au.length + '</h3><p class="ct">FedRAMP’s export shows only the latest. ' +
+        'Earlier ones come from FedRAMP’s status changelog and old feed. A certification that changes the track or class counts as a new authorization; a recertification on the same footing does not.</p><table>' +
+        au.map(function (a, i) {
+          var ag = (x.atos || []).filter(function (t) { return !t.pmo && t.under === i; }).map(function (t) { return t.agency; });
+          return '<tr><th>' + esc(fmtDate(a.date) || a.date) + (i === last ? ' <span class="src">current</span>' : '') + '</th><td class="v">' +
+            esc(authLabel(a) || '—') + (i === last && (a.impact_source === 'old_feed' || a.assessor_source === 'old_feed') ? '<sup class="lg">*</sup>' : '') +
+            '<br><span class="src">Assessor: ' + esc(assessorTxt(a.assessor)) +
+            (a.until ? ' · superseded ' + esc(fmtDate(a.until) || a.until) : '') + '</span>' +
+            (ag.length ? '<br>Agency ATOs dated under it: ' + esc(ag.join(', ')) : '') + '</td></tr>';
+        }).reverse().join('') + '</table>');
+      var early = (x.atos || []).filter(function (t) { return !t.pmo && typeof t.under === 'number' && t.under < last; }).length;
+      if (early) out.push('<p class="flag">' + early + ' agency ATO' + (early === 1 ? ' is' : 's are') + ' dated before the current authorization (' +
+        esc(authLabel(au[last])) + '). FedRAMP’s data doesn’t say whether ' + (early === 1 ? 'that agency' : 'those agencies') + ' reviewed the newer package.</p>');
+    }
     if (cur) {
       var keys = ['status', 'phase', 'cert_type', 'cert_path', 'cert_class', 'cert_date', 'status_date', 'independent_assessor',
                   'service_model', 'deployment_model', 'business_categories', 'uei', 'small_business', 'under_cap', 'website', 'trust_center'];
@@ -713,6 +735,7 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
           var srcs = Object.keys(a.sources).map(function (k) { var s = a.sources[k]; return (SRC[k] || k) + ' ' + (fmtDate(s.first) || s.first) + '–' + (fmtDate(s.last) || s.last); });
           return '<tr><th>' + esc(a.agency) + (a.state === 'gone' ? '<sup class="lg">*</sup>' : '') + '</th><td class="v">' +
             ({ published: 'Published', as_parent: 'Published under its parent department', inactive: 'In FedRAMP\u2019s ATO table, marked inactive', gone: 'No longer published' }[a.state] || 'No longer published') +
+            (typeof a.under === 'number' && au.length > 1 ? ' · dated under the ' + esc(fmtDate(au[a.under].date) || au[a.under].date) + ' authorization' : '') +
             ' <span class="src">' + esc(srcs.join('; ')) + '</span></td></tr>'; }).join('') + '</table>' +
         (pmo.length ? '<p class="ct">FedRAMP’s data also recorded the FedRAMP PMO itself as an authorizer of this listing until it deleted those records on November 6, 2026.</p>' : '') + '</details>');
     }

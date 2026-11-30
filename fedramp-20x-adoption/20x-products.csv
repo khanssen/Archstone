@@ -30,7 +30,7 @@ snapshot,id,provider,product,cert_type,status,class,impact,authorized,grc_vendor
 2026-11-30,FR2631054539,Mycroft,Mycroft GRC Platform,20x,FedRAMP Certified,Class A,Unknown,2026-09-24,no,yes,0,,Insight Assurance
 2026-11-30,FR2631258132,"Harness, Inc.",Harness for Government,20x,FedRAMP Certified,Class A,Unknown,2026-10-06,no,no,0,,
 2026-11-30,FR2631654537,Wisedocs USA Inc.,Wisedocs for Government,20x,FedRAMP Certified,Class A,Unknown,2026-10-20,no,no,0,,
-2026-11-30,FR2604643715,"Perplexity AI, Inc.",Perplexity Enterprise and API Platform,20x,FedRAMP Certified,Class C,Unknown,2026-10-28,no,no,2,Department of Agriculture; Election Assistance Commission,360 Advanced
+2026-11-30,FR2604643715,"Perplexity AI, Inc.",Perplexity Enterprise and API Platform,20x,FedRAMP Certified,Class C,Unknown,2026-10-28,no,no,2,Department of Agriculture; Election Assistance Commission,360 Advanced Compass Rose
 2026-11-30,FR2631054484,"Anysphere, Inc.",Cursor Commercial Platform,20x,FedRAMP Certified,Class A,Unknown,2026-10-29,no,no,0,,A-LIGN
 2026-11-30,FR2632054495,"JupiterOne, Inc.",JupiterOne GovCloud,20x,FedRAMP Certified,Class A,Unknown,2026-11-02,no,no,0,,
 2026-11-30,FR2632436493,"Rohirrim, Inc.",Unified Acquisition Platform,20x,FedRAMP Certified,Class A,Unknown,2026-11-03,no,no,0,,
