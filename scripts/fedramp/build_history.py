@@ -12,6 +12,12 @@ Every package ID any source has ever shown gets a file, delisted ones included. 
             (Oct 16, 2026 on), and agency ATOs appearing or dropping off in the ATO ledger
   atos      every agency ATO on file for the listing, from the ledger
   sources   which sources carry the listing, with their first and last dates
+  authorizations
+            each authorization the listing has carried, oldest first. A certification event starts a
+            new one when it changes the track or class (a 20x Pilot Low authorization upgraded to a
+            Class C one, say); a recertification on the same track and class does not. Each gives the
+            assessor and impact level FedRAMP showed while it was in force. Today's export shows only
+            the latest, so earlier ones exist only in this history.
 
 Sources: data/fedramp/raw/ (exports), data/fedramp/legacy/old-feed-history.json.gz (frozen),
 data/fedramp/ato-ledger.json, and FedRAMP's fedramp-status-changelog.json (passed with --status-log).
@@ -63,6 +69,68 @@ def norm(v):
         if DATE_RE.fullmatch(v[:10]) and "T" in v:
             return v[:10]
     return None if empty(v) else v
+
+
+CERTIFIED = ("FedRAMP Certified", "FedRAMP Authorized")
+
+
+def field_value(timeline: list[dict], fields: tuple[str, ...], before: str | None = None,
+                on_or_after: str | None = None):
+    """A field's value as FedRAMP showed it in a window, with its source and date.
+
+    before: the last non-empty value set before that date (what was shown while an earlier authorization
+    was in force). on_or_after: the first non-empty value set on or after that date. With neither, the
+    latest non-empty value.
+    """
+    evs = [e for e in timeline if e["kind"] == "field" and e["field"] in fields and e["to"] is not None]
+    if before is not None:
+        evs = [e for e in evs if e["date"] < before]
+        return evs[-1] if evs else None
+    if on_or_after is not None:
+        evs = [e for e in evs if e["date"] >= on_or_after]
+        return evs[0] if evs else None
+    return evs[-1] if evs else None
+
+
+def authorizations(r: dict) -> list[dict]:
+    """Split a listing's certifications into distinct authorizations (see the module docstring)."""
+    tl = sorted(r["timeline"], key=lambda e: e["date"])
+    certs = [e for e in tl if e["kind"] == "status" and e.get("to") in CERTIFIED and e["date"]]
+    out: list[dict] = []
+    for e in certs:
+        track, cls = e.get("track") or None, e.get("class") or None
+        if out and (track, cls) == (out[-1]["track"], out[-1]["class"]):
+            continue                                   # recertification on the same footing
+        out.append({"date": e["date"], "track": track, "class": cls, "source": "status_log"})
+    if not out:
+        return []
+    for i, a in enumerate(out):
+        nxt = out[i + 1]["date"] if i + 1 < len(out) else None
+        if nxt:
+            asr = field_value(tl, ("independent_assessor",), before=nxt)
+            imp = field_value(tl, ("impact_level",), before=nxt)
+        else:
+            asr = field_value(tl, ("independent_assessor",), on_or_after=a["date"]) if len(out) > 1 else None
+            imp = field_value(tl, ("impact_level",), on_or_after=a["date"]) if len(out) > 1 else None
+            cur = r.get("current") or {}
+            if not empty(cur.get("independent_assessor")):
+                asr = {"to": cur["independent_assessor"], "source": "export", "date": None}
+            if not empty(cur.get("impact_level")):
+                imp = {"to": cur["impact_level"], "source": "export", "date": None}
+        a["assessor"] = asr["to"] if asr else None
+        a["assessor_source"] = asr["source"] if asr else None
+        a["impact"] = imp["to"] if imp else None
+        a["impact_source"] = imp["source"] if imp else None
+        a["until"] = nxt
+    return out
+
+
+def ato_date(ato: dict) -> str | None:
+    for s in ("table", "legacy"):
+        d = (ato["sources"].get(s) or {}).get("ato_date")
+        if d:
+            return d[:10]
+    return None
 
 
 def load_export(path: Path) -> list[dict]:
@@ -213,9 +281,19 @@ def main() -> None:
     order = {"status": 0, "listing": 1, "field": 2, "ato": 3}
     args.out.mkdir(parents=True, exist_ok=True)
     index = []
+    multi = 0
     for pid, r in L.items():
         r["timeline"].sort(key=lambda e: (e["date"], order.get(e["kind"], 9)))
         r["on_marketplace"] = r["current"] is not None
+        auths = authorizations(r)
+        if len(auths) > 1:
+            multi += 1
+            r["authorizations"] = auths
+            for a in r["atos"]:
+                d = ato_date(a)
+                if d:
+                    under = [i for i, au in enumerate(auths) if au["date"] <= d]
+                    a["under"] = under[-1] if under else None   # None: dated before any authorization
         (args.out / f"{re.sub(r'[^A-Za-z0-9_-]', '_', pid)}.json").write_text(
             json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         if not r["on_marketplace"]:
@@ -230,7 +308,7 @@ def main() -> None:
     on = sum(r["on_marketplace"] for r in L.values())
     print(f"build_history: {len(L)} listings ({on} on the marketplace, {len(L) - on} off it); "
           f"{sum(len(r['timeline']) for r in L.values())} timeline events; "
-          f"{sum(len(r['kept']) for r in L.values())} kept fields -> {args.out}")
+          f"{sum(len(r['kept']) for r in L.values())} kept fields; {multi} with more than one authorization -> {args.out}")
 
 
 if __name__ == "__main__":
