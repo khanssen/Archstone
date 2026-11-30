@@ -151,6 +151,7 @@ jobs:
             --body "$RUNNER_TEMP/assessors.md"
 
       - name: Rebuild page from latest snapshot
+        id: page
         env:
           FETCHED: ${{ steps.fetch.outcome }}
         run: |
@@ -177,7 +178,14 @@ jobs:
             --old-feed-20x data/fedramp/legacy/20x-old-feed-listings.json \
             --dropped-checks data/fedramp/dropped-checks.json \
             --feature-target fedramp.html \
+            --carousel-store data/fedramp/carousel.json \
+            --carousel-held "$RUNNER_TEMP/carousel-held.md" \
             --checked "$CHECKED"
+
+      - name: Note carousel cards held back
+        id: held
+        run: |
+          if [ -s "$RUNNER_TEMP/carousel-held.md" ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Rebuild the marketplace lookup
         run: |
@@ -315,6 +323,22 @@ jobs:
             gh issue comment "$OPEN" --body-file "$RUNNER_TEMP/tracks.md"
           else
             gh issue create --label track-change --title "Marketplace listings changing track, path or class" --body-file "$RUNNER_TEMP/tracks.md"
+          fi
+
+      - name: Report carousel cards held back
+        if: steps.held.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One open issue at a time; comment only when the list of held cards changes.
+          gh label create carousel-held --color FBCA04 --description "A fedramp.html carousel card is showing older data" 2>/dev/null || true
+          { echo "Today's marketplace export can't support these cards on fedramp.html, so each shows its last good version with that version's date (or is left out):"; echo; cat "$RUNNER_TEMP/carousel-held.md"; echo; echo "Close this issue once the export carries the data again; the cards update on their own."; } > "$RUNNER_TEMP/held-body.md"
+          OPEN=$(gh issue list --label carousel-held --state open --json number --jq '.[0].number')
+          if [ -z "$OPEN" ]; then
+            gh issue create --label carousel-held --title "Carousel cards held back: the marketplace export is missing their data" --body-file "$RUNNER_TEMP/held-body.md"
+          else
+            LAST=$(gh issue view "$OPEN" --json body,comments --jq '[.body] + [.comments[].body] | last')
+            [ "$LAST" != "$(cat "$RUNNER_TEMP/held-body.md")" ] && gh issue comment "$OPEN" --body-file "$RUNNER_TEMP/held-body.md" || true
           fi
 
       - name: Report assessor directory changes
