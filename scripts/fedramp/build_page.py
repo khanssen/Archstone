@@ -125,19 +125,34 @@ def status_target(desc: str) -> str:
     return desc.replace("Status set to", "").strip()
 
 
+WINDOW = 90   # days, for the time-to-authorization figure
+
+
 def timeline(p: dict, rev5: bool) -> dict:
-    """Start of process, first authorization and later re-certifications from the status log."""
+    """Start of process, first authorization and later re-certifications from the status log.
+
+    A 20x listing's clock starts at its first event on the 20x track. An "Initial Implementation" event
+    counts whatever track it is labeled with: that status exists only on 20x, and FedRAMP has labeled
+    some of them traditional (ElevenLabs). Earlier traditional history is left out (Ramp for Government
+    was Legacy FedRAMP Ready from June 2025 and entered 20x on Nov 13, 2026).
+
+    first_track is the track of the first certification. A listing first authorized in the pilot is a
+    pilot listing for timing even if it has since moved to the 2026 program (Perplexity)."""
     ev = sorted((e for e in (p.get("event_log") or []) if e.get("date") and e.get("description")),
                 key=lambda e: e["date"])
-    certs = [e["date"][:10] for e in ev if status_target(e["description"]).startswith("FedRAMP Certified")]
+    cert_ev = [e for e in ev if status_target(e["description"]).startswith("FedRAMP Certified")]
+    certs = [e["date"][:10] for e in cert_ev]
     if rev5:
         starts = [e["date"][:10] for e in ev if status_target(e["description"]) == "Agency Authorization In Process"]
     else:
-        starts = [e["date"][:10] for e in ev if not status_target(e["description"]).startswith("FedRAMP Certified")]
+        starts = [e["date"][:10] for e in ev if not status_target(e["description"]).startswith("FedRAMP Certified")
+                  and (str(e.get("cert_type") or "").startswith("20x")
+                       or status_target(e["description"]) == "Initial Implementation")]
     first_cert = certs[0] if certs else ""
     start = next((d for d in starts if not first_cert or d <= first_cert), "")
     return {"start": start, "first_cert": first_cert,
-            "recert": [d for d in certs[1:] if d != first_cert]}
+            "recert": [d for d in certs[1:] if d != first_cert],
+            "first_track": (cert_ev[0].get("cert_type") or "") if cert_ev else ""}
 
 
 def normalise(p: dict, grc: set[str], ai: set[str] | None = None) -> dict:
@@ -157,7 +172,10 @@ def normalise(p: dict, grc: set[str], ai: set[str] | None = None) -> dict:
         "cls": p.get("cert_class") or "",
         "impact": p.get("impact_level") or "",
         "date": (p.get("cert_date") or "")[:10],
-        "tl": timeline(p, p.get("cert_type") == "Rev5"),
+        "tl": (tl := timeline(p, p.get("cert_type") == "Rev5")),
+        # Pilot for timing: first authorized in the pilot, whatever program it is in now.
+        "pilot": p.get("cert_type") == "20x Pilot" or tl["first_track"] == "20x Pilot",
+        "kept_agencies": list(p.get("_kept_agencies") or []),
         "first_event": min([(e.get("date") or "")[:10] for e in (p.get("event_log") or []) if e.get("date")]
                            or [(p.get("status_date") or "")[:10]]),
         "agencies": agencies,
@@ -169,6 +187,7 @@ def normalise(p: dict, grc: set[str], ai: set[str] | None = None) -> dict:
         "grc": provider_key(p.get("csp") or "") in grc,
         "grc_tag": GRC_TAG in (p.get("business_categories") or []),
         "ai_tag": "Artificial Intelligence (AI)" in (p.get("business_categories") or []),
+        "has_categories": bool(p.get("business_categories")),
         # AI classification list applies to the 20x track only: some listed providers
         # (Google) also hold non-AI Rev5 authorizations.
         "ai": p.get("cert_type") != "Rev5" and provider_key(p.get("csp") or "") in (ai or set()),
@@ -438,7 +457,7 @@ def analyse(rows: list[dict], snap: str) -> dict:
             tl_rows.append({"r": r, "start": t["start"], "auth": t["first_cert"], "recert": sorted(recert),
                             "to_auth": days(t["start"], t["first_cert"]),
                             "since": days(t["first_cert"], snap)})
-    tl_rows.sort(key=lambda d: (d["r"]["cert_type"] == "20x Pilot", d["start"], d["auth"]))
+    tl_rows.sort(key=lambda d: (d["r"]["pilot"], d["start"], d["auth"]))
     rev5_durs = [days(r["tl"]["start"], r["tl"]["first_cert"]) for r in since
                  if r["track"] == "Rev5" and r["tl"]["start"] and r["tl"]["first_cert"]
                  and r["tl"]["first_cert"] >= first]
@@ -454,21 +473,40 @@ def analyse(rows: list[dict], snap: str) -> dict:
         d["elapsed"] = days(d["start"], snap)
     r5_q1, r5_q3 = quart(rev5_durs)
     r5_med = median(rev5_durs)
-    pil_wait = [d for d in tl_rows if d["r"]["cert_type"] == "20x Pilot" and d["r"]["n_agencies"] == 0]
+    pil_wait = [d for d in tl_rows if d["r"]["pilot"] and d["r"]["n_agencies"] == 0]
     timing = {
         "rev5_q1": r5_q1, "rev5_q3": r5_q3,
         "pilot_elapsed_median": median([d["elapsed"] for d in pil_wait]),
         "pilot_wait_n": len(pil_wait),
         "pilot_past_rev5": sum(1 for d in pil_wait if r5_med is not None and d["elapsed"] > r5_med),
-        "x20_median": median([d["to_auth"] for d in tl_rows if d["r"]["cert_type"] != "20x Pilot"]),
-        "x20_n": sum(1 for d in tl_rows if d["r"]["cert_type"] != "20x Pilot"),
-        "pilot_median": median([d["to_auth"] for d in tl_rows if d["r"]["cert_type"] == "20x Pilot"]),
-        "pilot_n": sum(1 for d in tl_rows if d["r"]["cert_type"] == "20x Pilot"),
+        "x20_median": median([d["to_auth"] for d in tl_rows if not d["r"]["pilot"]]),
+        "x20_n": sum(1 for d in tl_rows if not d["r"]["pilot"]),
+        "pilot_median": median([d["to_auth"] for d in tl_rows if d["r"]["pilot"]]),
+        "pilot_n": sum(1 for d in tl_rows if d["r"]["pilot"]),
         "rev5_median": median(rev5_durs), "rev5_n": len(rev5_durs),
         "waiting_median": median([d["since"] for d in tl_rows
-                                  if d["r"]["n_agencies"] == 0 and d["r"]["cert_type"] != "20x Pilot"]),
-        "waiting_n": sum(1 for d in tl_rows if d["r"]["n_agencies"] == 0 and d["r"]["cert_type"] != "20x Pilot"),
+                                  if d["r"]["n_agencies"] == 0 and not d["r"]["pilot"]]),
+        "waiting_n": sum(1 for d in tl_rows if d["r"]["n_agencies"] == 0 and not d["r"]["pilot"]),
     }
+    # Time to a 2026-program authorization, counted so products still in the queue count. A median of the
+    # finished ones alone runs low: the program opened in July 2026, so nothing in it can have taken long yet.
+    # The figure is the share authorized within WINDOW days among listings that have been in the process at
+    # least WINDOW days, which every listing can be measured against.
+    open_all = [r for r in rows if r["track"] == "20x" and not r["pilot"] and r["tl"]["start"]]
+    old_enough = [r for r in open_all if days(r["tl"]["start"], snap) >= WINDOW]
+    within = [r for r in old_enough if r["tl"]["first_cert"] and days(r["tl"]["start"], r["tl"]["first_cert"]) <= WINDOW]
+    auth_durs = [days(r["tl"]["start"], r["tl"]["first_cert"]) for r in open_all if r["tl"]["first_cert"]]
+    timing["cohort"] = {
+        "window": WINDOW, "n": len(old_enough), "k": len(within),
+        "waiting": sum(1 for r in old_enough if not r["certified"]),
+        "longest": max(auth_durs) if auth_durs else None,
+        "open_n": len(open_all), "open_authorized": len(auth_durs),
+        # Finished-only median, kept for the record; the pages show it only once half the listings have finished.
+        "median_known": len(auth_durs) * 2 >= len(open_all),
+    }
+    timing["pilot_since_median"] = median([d["since"] for d in pil_wait])
+    recent_first = [r for r in tw_cert if r["tl"]["first_cert"] and days(r["tl"]["first_cert"], snap) <= 30]
+
     grc_share = [
         {"label": "20x authorized", "sub": "self-declared GRC tag", "kind": "tag", **share(tw_cert, "grc_tag")},
         {"label": "20x authorized", "sub": "GRC classification feed", "kind": "list", **share(tw_cert, "grc")},
@@ -514,10 +552,18 @@ def analyse(rows: list[dict], snap: str) -> dict:
         "pipeline": stats(pipeline),
         "pipeline_recent": sum(1 for r in pipeline if r["tl"]["start"] and days(r["tl"]["start"], snap) <= 30),
         "pipeline_ai": sum(1 for r in pipeline if r["ai_tag"]),
+        "recent_first": recent_first,
+        "pipeline_tagged": sum(1 for r in pipeline if r["has_categories"]),
         "new_since": {t: sum(1 for r in since if r["track"] == t) for t in ("Rev5", "20x")},
         "x20_moderate": [r for r in tw_cert if r["impact"] == "Moderate"],
+        "x20_class_c": [r for r in tw_cert if r["cls"] == "Class C"],
+        "x20_classed": sum(1 for r in tw_cert if r["cls"] not in ("", "Unknown")),
         "market": {"products": len(cert), "atos": sum(r["n_agencies"] for r in cert),
-                   "top": max(cert, key=lambda r: r["n_agencies"])},
+                   "top": max(cert, key=lambda r: r["n_agencies"]),
+                   # ATOs the current export no longer carries, filled from FedRAMP's earlier data (marked *)
+                   "legacy_atos": sum(len(r["kept_agencies"]) if r["track"] == "20x"
+                                      else (r["n_agencies"] if "agency_authorizations" in r["legacy"] else 0)
+                                      for r in cert)},
         "ambiguous": ambiguous,
         "pipeline_rows": pipeline_rows,
         "dual": dual,
@@ -838,8 +884,8 @@ def timeline_chart(a: dict) -> str:
     if not rows:
         return "<p>No 20x products have both a start and an authorization date in their status history.</p>"
     tm = a["timing"]
-    groups = [("Open 20x", [d for d in rows if d["r"]["cert_type"] != "20x Pilot"]),
-              ("20x Pilot · invitation-only", [d for d in rows if d["r"]["cert_type"] == "20x Pilot"])]
+    groups = [("Open 20x", [d for d in rows if not d["r"]["pilot"]]),
+              ("20x Pilot · invitation-only", [d for d in rows if d["r"]["pilot"]])]
     groups = [g for g in groups if g[1]]
     W, rh, gh, ml, mr, mt, mb = 1000, 24, 30, 220, 118, 52, 44
     H = mt + rh * len(rows) + gh * len(groups) + mb
@@ -874,7 +920,7 @@ def timeline_chart(a: dict) -> str:
                        f'<line x1="0" x2="{W}" y1="{top + gh - 2:.1f}" y2="{top + gh - 2:.1f}" class="tlgl"/>')
             continue
         r = d["r"]
-        pilot = r["cert_type"] == "20x Pilot"
+        pilot = r["pilot"]
         cy = top + rh / 2
         xa, xe = x(d["to_auth"]), x(d["elapsed"])
         has = r["n_agencies"] > 0
@@ -1367,6 +1413,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     fmt_days = lambda v: "—" if v is None else f"{round(v):,}"
     tm_x20, tm_r5, tm_pel = (fmt_days(a["timing"]["x20_median"]), fmt_days(a["timing"]["rev5_median"]),
                              fmt_days(a["timing"]["pilot_elapsed_median"]))
+    coh = a["timing"]["cohort"]
+    longest_txt = (f'. None has been authorized after day {coh["longest"]}' if coh["longest"] is not None
+                   and coh["waiting"] and coh["longest"] < coh["window"] else "")
 
     n_amb = len(a["ambiguous"])
     amb_txt = (f' <b>The count may be low.</b> Another {n_amb} {"listing is" if n_amb == 1 else "listings are"} in the same Initial Implementation intake status but carry the marketplace\'s traditional-track label, with no sponsoring agency. One of them describes its own trust center as a FedRAMP 20x trust center, and the same provider also has a separate 20x listing, so the marketplace\'s track label for listings in intake is not reliable.'
@@ -1433,6 +1482,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         def why(r):
             if r["kind"] == "superseded":
                 return f'Superseded: authorized as {esc(r["successor"])}'
+            if r["kind"] == "relisted":
+                return f'Relisted: on the marketplace as {esc(r["successor_id"])} ({esc(r.get("successor_status") or "status not shown")})'
             if r["kind"] == "on_page":
                 c = r["check"]
                 st = esc(c.get("page_status") or "status not shown")
@@ -1444,10 +1495,13 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         if other:
             n_sup = sum(1 for r in other if r["kind"] == "superseded")
             n_pg = sum(1 for r in other if r["kind"] == "on_page")
-            n_tr = len(other) - n_sup - n_pg
+            n_rl = sum(1 for r in other if r["kind"] == "relisted")
+            n_tr = len(other) - n_sup - n_pg - n_rl
             parts = []
             if n_sup:
                 parts.append(f'<b>Superseded ({n_sup}):</b> the provider holds a FedRAMP Certified listing under the same marketplace ID with a suffix added, which is how the marketplace records an uplift or re-authorization; the older listing was never updated.')
+            if n_rl:
+                parts.append(f'<b>Relisted ({n_rl}):</b> the same provider and product are on the current export under a different marketplace ID. Most were re-issued on November 3, 2026, when FedRAMP moved the marketplace to a new backend.')
             if n_pg:
                 parts.append(f'<b>Product page live ({n_pg}):</b> the listing is missing from the marketplace export, but its own product page on the marketplace is still up and shows the status given in the row. The export and the site disagree; these are not treated as removals.')
             if n_tr:
@@ -1467,7 +1521,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         <div><span class="num{" gap" if rm20 else ""}">{len(rm20)}</span><span class="lbl">of them on the 20x track</span></div>
         <div><span class="num">{len(rmc)}</span><span class="lbl">of them had been authorized</span></div>
       </div>
-      <p class="note">Listings that appeared in an earlier snapshot of the marketplace export and are missing from the current one, with their status as last seen. A listing is not counted if a newer listing for the same product (same ID plus a suffix) is authorized, or if it was absent from the first snapshot and in the export for under {TRANSIENT_DAYS} days; those are listed separately below. Snapshots have been kept{since_txt}, so removals before then are not visible. The export does not say why a listing was removed.</p>
+      <p class="note">Listings that appeared in an earlier snapshot of the marketplace export and are missing from the current one, with their status as last seen. A listing is not counted if a newer listing for the same product (same ID plus a suffix) is authorized, if the same provider and product are still listed under a different ID, or if it was absent from the first snapshot and in the export for under {TRANSIENT_DAYS} days; those are listed separately below. Snapshots have been kept{since_txt}, so removals before then are not visible. The export does not say why a listing was removed.</p>
       {main_tbl}
       {other_html}
       {prov(a, digest, "comparison of dated marketplace snapshots")}
@@ -1535,7 +1589,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <h2>{esc(tl_title).replace("changes where in", "changes <em>where</em> in", 1)}</h2>
       <p class="note">Every row starts on the day the product's marketplace listing entered the process. The grey bar runs to its 20x authorization; the dashed line runs from there to today. The shaded band is where a traditional FedRAMP authorization usually lands, middle half of products, measured the same way from the listing date. A traditional agency-path authorization comes with its sponsoring agency, so it is the point where an agency is relying on the product. For 20x that point has not arrived.</p>
       <div class="stats3">
-        <div><span class="num">{tm_x20}<small>days</small></span><span class="lbl">median to an open 20x authorization ({a["timing"]["x20_n"]} products; pilots excluded because the pilot was invitation-only)</span></div>
+        <div><span class="num">{coh["k"]} of {coh["n"]}</span><span class="lbl">2026-program 20x listings in the process at least {coh["window"]} days that were authorized within {coh["window"]}; {coh["waiting"]} are still waiting{longest_txt}. Pilot listings excluded: the pilot ran to a fixed window.</span></div>
         <div><span class="num">{tm_r5}<small>days</small></span><span class="lbl">median to a traditional authorization, which arrives with its sponsoring agency</span></div>
         <div><span class="num gap">{tm_pel}<small>days</small></span><span class="lbl">median time since entering for the {a["timing"]["pilot_wait_n"]} pilot products still without an agency; {a["timing"]["pilot_past_rev5"]} are past the traditional median</span></div>
       </div>
@@ -2070,6 +2124,8 @@ def find_removed(raw_dir: Path, current: Path, products: list[dict], grc: set[st
       removed     - counted as a removal
       superseded  - a current listing with the same ID plus a suffix (e.g. F1403283529 -> F1403283529A)
                     is authorized; the product is still on the marketplace under the newer listing
+      relisted    - the same provider and product name are on the current export under a different ID
+                    (FedRAMP's Nov 3, 2026 backend move re-issued several 20x listings this way)
       on_page     - missing from the export, but its product page on the marketplace is live
                     (checked by check_dropped.py; the export and the site disagree)
       transient   - first seen after the earliest snapshot and gone again within TRANSIENT_DAYS
@@ -2096,6 +2152,11 @@ def find_removed(raw_dir: Path, current: Path, products: list[dict], grc: set[st
             if p["id"] not in by_id:
                 first_seen.setdefault(p["id"], d)
                 last_seen[p["id"]] = (d, p)
+    def same_key(q):
+        return (provider_key(q.get("csp") or ""), name_key(q.get("cso") or ""))
+    current_by_name: dict[tuple, list[dict]] = {}
+    for q in products:
+        current_by_name.setdefault(same_key(q), []).append(q)
     out = []
     for pid, (d, p) in last_seen.items():
         r = normalise(p, grc)
@@ -2107,8 +2168,12 @@ def find_removed(raw_dir: Path, current: Path, products: list[dict], grc: set[st
         r["successor_id"] = succ[0]["id"] if succ else ""
         r["history"] = removal_history(pid, p, succ[0] if succ else None, states + [(cur_date, {i: str(q.get("status") or "") for i, q in by_id.items()})])
         r["check"] = checks.get(pid)
+        twin = [q for q in current_by_name.get(same_key(p), []) if q["id"] != pid]
         if succ:
             r["kind"], r["successor"] = "superseded", succ[0].get("cso") or succ[0]["id"]
+        elif twin:
+            r["kind"], r["successor"], r["successor_id"] = "relisted", twin[0]["id"], twin[0]["id"]
+            r["successor_status"] = str(twin[0].get("status") or "")
         elif r["check"] and r["check"].get("page") == "live":
             r["kind"], r["successor"] = "on_page", ""
         elif first_seen[pid] > first_snap and days < TRANSIENT_DAYS:
@@ -2272,79 +2337,171 @@ CAROUSEL_JS = """<script>
 </script>"""
 
 
-def render_feature(a: dict) -> str:
-    """Dated carousel of headline 20x figures for the FedRAMP services page."""
+def render_feature(a: dict, store_path: Path | None = None, held_report: Path | None = None) -> str:
+    """Dated carousel of headline 20x figures for the FedRAMP services page.
+
+    Each card names the data it rests on and checks it. FedRAMP has blanked or rewritten fields without
+    notice (impact levels, certified dates, agency lists on Nov 3, 2026), so a card whose data fails its
+    check is not built from today's export: it keeps the last version that passed, from store_path, with
+    that version's own date, and is listed in held_report so the workflow can open an issue. A card with
+    no earlier version is left out and listed the same way."""
     tw, grc = a["tw_stats"], a["grc_stats"]
-    page = PAGE_PATH
     asof = fmt_date(a["snapshot"])
-    tm = a["timing"]
+    tm, coh = a["timing"], a["timing"]["cohort"]
     P, N, A = "pos", "", "gap"   # favourable, neutral, critical
     pipe, ns, mk = a["pipeline"], a["new_since"], a["market"]
     first = fmt_date(a["first"])
-    slides = []
-    open_rows = [d for d in a["tl_rows"] if d["r"]["cert_type"] != "20x Pilot"]
-    if tm.get("x20_median") and tm.get("rev5_median"):
-        ratio = tm["rev5_median"] / tm["x20_median"]
-        slides.append((f'{round(tm["x20_median"])} days', "median to a 20x authorization", "Accreditation speed", P,
-                       f'Open 20x authorizations take a median {round(tm["x20_median"])} days from the marketplace listing, '
-                       f'about {round(ratio)} times faster than the {round(tm["rev5_median"])} days a traditional authorization takes.',
-                       "timeline"))
+    ledger = a.get("x20_kept") is not None
+    tw_cert = a["tw_cert"]
+    share = lambda k, n: (k / n) if n else 0.0
+    open_rows = [d for d in a["tl_rows"] if not d["r"]["pilot"]]
+    dated_ok = share(coh["open_n"], coh["open_n"] + sum(1 for r in tw_cert if not r["pilot"] and not r["tl"]["start"])) >= .8
+    SRC = "FedRAMP Marketplace export"
+    cards = []   # (key, ok, reason, builder) ; builder returns (big, sub, title, tone, body, anchor, src_note)
+
+    def add(key, ok, reason, build):
+        cards.append((key, ok, reason, build))
+
+    # 1. Time to authorization, counted so that products still waiting count.
+    add("time", dated_ok and coh["n"] >= 10, "status history missing on many 20x listings, or fewer than 10 listings old enough",
+        lambda: (f'{coh["k"]} of {coh["n"]}', f'authorized within {coh["window"]} days', "Time to authorize", N,
+                 f'Of the 2026-program 20x listings in the process at least {coh["window"]} days, {coh["k"]} of {coh["n"]} '
+                 f'were authorized within {coh["window"]}. {coh["waiting"]} are still waiting'
+                 + (f', and none has been authorized after day {coh["longest"]}.' if coh["longest"] is not None and coh["waiting"] and coh["longest"] < coh["window"] else '.')
+                 + ' Pilot listings are left out; the pilot ran to a fixed window.', "timeline", ""))
+    # 2. Fastest.
     if open_rows:
         f_ = min(open_rows, key=lambda d: d["to_auth"])
-        slides.append((f'{f_["to_auth"]} days', "fastest 20x authorization", "Fastest to authorize", P,
-                       f'{f_["r"]["product"]} went from marketplace listing to 20x authorization in {f_["to_auth"]} days.',
-                       "timeline"))
-    slides.append((f'{pipe["n"]}', "products in the 20x queue", "Demand", P,
-                   f'{pipe["n"]} cloud products are working toward a 20x authorization, '
-                   f'{a["pipeline_recent"]} of them added in the last 30 days.', "pipeline"))
+        add("fastest", dated_ok, "status history missing on many 20x listings",
+            lambda: (f'{f_["to_auth"]} days', "fastest 20x authorization", "Fastest to authorize", P,
+                     f'{f_["r"]["product"]} went from entering the 20x process to authorization in {f_["to_auth"]} days.',
+                     "timeline", ""))
+    # 3. Momentum: first authorizations in the last 30 days.
+    rf = a["recent_first"]
+    rf_grc = sum(1 for r in rf if r["grc"])
+    add("recent", dated_ok and bool(rf), "status history missing, or no first authorizations in the last 30 days",
+        lambda: (str(len(rf)), "first-time 20x authorizations in 30 days", "Momentum", P,
+                 f'{len(rf)} products received their first 20x authorization in the 30 days to {asof}, '
+                 + ("none of them from a GRC or compliance-automation vendor." if rf_grc == 0 else
+                    f'{rf_grc} of them from GRC or compliance-automation vendors.')
+                 + f' Examples: {", ".join(r["product"] for r in sorted(rf, key=lambda r: r["tl"]["first_cert"], reverse=True)[:3])}.',
+                 "timeline", ""))
+    # 4. Demand.
+    add("queue", dated_ok and pipe["n"] > 0, "queue empty or its entry dates missing",
+        lambda: (f'{pipe["n"]}', "products in the 20x queue", "Demand", P,
+                 f'{pipe["n"]} cloud products are working toward a 20x authorization, '
+                 f'{a["pipeline_recent"]} of them added in the last 30 days.', "pipeline", ""))
+    # 5. Share of new authorizations.
     tot_new = ns["Rev5"] + ns["20x"]
+    n_dated = sum(1 for r in tw_cert if r["date"])
     if tot_new:
-        share = ns["20x"] / tot_new
-        frac = "1 in 4" if .22 <= share < .28 else ("1 in 3" if .3 <= share < .37 else ("1 in 5" if .18 <= share < .22 else f'{share:.0%}'))
-        slides.append((frac, "new FedRAMP authorizations came through 20x", "Share of new authorizations", P,
-                       f'{ns["20x"]} of the {tot_new} products authorized since {first} took the 20x route.', "compare"))
-    mod = a["x20_moderate"]
-    if mod:
-        n_open = sum(1 for r in mod if r["cert_type"] != "20x Pilot")
-        slides.append((f'{len(mod)}', "20x authorizations at Moderate", "Beyond Low", P,
-                       f'20x is not only for Low-impact systems: {len(mod)} products hold a Moderate 20x authorization'
-                       + (f', {n_open} of them outside the pilot.' if n_open else '.'), "by-class"))
+        sh = ns["20x"] / tot_new
+        frac = "1 in 4" if .22 <= sh < .28 else ("1 in 3" if .3 <= sh < .37 else ("1 in 5" if .18 <= sh < .22 else f'{sh:.0%}'))
+        add("share", share(n_dated, len(tw_cert)) >= .9, "certified dates missing on 20x listings",
+            lambda: (frac, "new FedRAMP authorizations came through 20x", "Share of new authorizations", N,
+                     f'{ns["20x"]} of the {tot_new} products authorized since {first} took the 20x route.', "compare", ""))
+    # 6. Class C (the class FedRAMP's data pairs with Moderate).
+    cc = a["x20_class_c"]
+    add("class_c", share(a["x20_classed"], len(tw_cert)) >= .8 and bool(cc), "class missing on many 20x listings",
+        lambda: (str(len(cc)), "20x authorizations at Class C", "Beyond Low", N,
+                 f'{len(cc)} of the {len(tw_cert)} authorized 20x products hold Class C, the class FedRAMP\'s records pair with '
+                 f'Moderate impact. {sum(1 for r in cc if r["pilot"])} of them were first authorized in the pilot.', "by-class", ""))
+    # 7. Agency adopters. Agencies whose only 20x ATO FedRAMP no longer publishes are marked *.
     ad = a["agency_adopters"]
+    def kept_only(d):
+        return all(d["agency"] in r["kept_agencies"] for r in d["x20"])
     if ad:
-        heavy = max(ad, key=lambda d: d["rev5"])
-        others = [d["agency"] for d in ad if d is not heavy]
-        slides.append((f'{len(ad)}', "agencies already rely on 20x products", "First agency adopters", P,
-                       f'The {heavy["agency"]}, the heaviest FedRAMP user on the marketplace with {heavy["rev5"]} traditional ATOs, '
-                       f'relies on a 20x product' + (f', as {"does" if len(others) == 1 else "do"} '
-                                                     f'{" and ".join("the " + o for o in others)}.' if others else '.'),
-                       "agencies"))
+        cur = [d for d in ad if not kept_only(d)]
+        old = [d for d in ad if kept_only(d)]
+        def names(ds):
+            ns_ = ["the " + d["agency"] for d in ds]
+            return ns_[0] if len(ns_) == 1 else ", ".join(ns_[:-1]) + " and " + ns_[-1]
+        def adopters():
+            body = (f'{names(cur)[0].upper() + names(cur)[1:]} {"relies" if len(cur) == 1 else "rely"} on 20x products.' if cur
+                    else 'No agency ATO on a 20x product is in FedRAMP\'s current data.')
+            if old:
+                body += (f' FedRAMP\'s earlier data also showed {names(old)}'
+                         + (f', the heaviest FedRAMP user with {old[0]["rev5"]} traditional ATOs,' if len(old) == 1 and old[0]["rev5"] >= max(d["rev5"] for d in ad) else '')
+                         + ' on one*.')
+            return (f'{len(ad)}', "agencies have relied on a 20x product" + (f' ({len(old)}*)' if old else ''),
+                    "Agency adopters", N, body, "agencies",
+                    '* FedRAMP published this ATO only in its old marketplace feed and no longer publishes it.' if old else "")
+        add("adopters", ledger, "ATO ledger not available", adopters)
+    # 8. Pilots still waiting.
+    if tm["pilot_n"]:
+        add("pilots", ledger and tm["pilot_wait_n"] > 0, "ATO ledger not available, or every pilot listing has an agency",
+            lambda: (f'{tm["pilot_wait_n"]} of {tm["pilot_n"]}', "pilot authorizations without an agency ATO", "Pilot follow-through", A,
+                     f'{tm["pilot_wait_n"]} of the {tm["pilot_n"]} products first authorized in the 20x pilot have no agency ATO on record, '
+                     f'a median {round(tm["pilot_since_median"])} days after authorization.', "timeline", ""))
+    # 9. AI in the queue.
     if pipe["n"]:
-        slides.append((f'{a["pipeline_ai"]} of {pipe["n"]}', "products in the 20x queue are AI", "What is coming", N,
-                       f'Providers tag {a["pipeline_ai"]} of the {pipe["n"]} products in the 20x queue as artificial intelligence. '
-                       f'The first wave of 20x was dominated by compliance tools.', "pipeline"))
-    slides.append((f'{grc["with"]} of {grc["n"]}', "GRC vendors' 20x authorizations with an agency customer", "GRC tools",
-                   A if grc["with"] == 0 else N,
-                   f'The compliance-automation vendors selling 20x readiness hold {grc["n"]} 20x authorizations. '
-                   f'{"None has" if grc["with"] == 0 else str(grc["with"]) + (" has" if grc["with"] == 1 else " have")} an agency customer on it yet.',
-                   "grc-adoption"))
+        add("ai", share(a["pipeline_tagged"], pipe["n"]) >= .8, "business categories missing on the queue",
+            lambda: (f'{a["pipeline_ai"]} of {pipe["n"]}', "products in the 20x queue are AI", "What is coming", N,
+                     f'Providers tag {a["pipeline_ai"]} of the {pipe["n"]} products in the 20x queue as artificial intelligence. '
+                     f'The first wave of 20x was dominated by compliance tools.', "pipeline", ""))
+    # 10. GRC vendors.
+    add("grc", ledger and grc["n"] > 0, "ATO ledger not available",
+        lambda: (f'{grc["with"]} of {grc["n"]}', "GRC vendors' 20x authorizations with an agency customer", "GRC tools",
+                 A if grc["with"] == 0 else N,
+                 f'The compliance-automation vendors selling 20x readiness hold {grc["n"]} 20x authorizations. '
+                 f'{"None has" if grc["with"] == 0 else str(grc["with"]) + (" has" if grc["with"] == 1 else " have")} an agency customer on it yet.',
+                 "grc-adoption", ""))
+    # 11. FedRAMP at scale. ATOs filled from FedRAMP's earlier data are counted and marked *.
     top = mk["top"]
-    slides.append((f'{mk["atos"]:,}', f'agency ATOs across {mk["products"]} authorized products', "FedRAMP at scale", N,
-                   f'The most relied-on product on the marketplace is {top["product"]} ({top["csp"]}), '
-                   f'with {top["n_agencies"]} agencies.', "agencies"))
+    add("scale", mk["atos"] > 0, "no agency ATOs in the export",
+        lambda: (f'{mk["atos"]:,}', f'agency ATOs across {mk["products"]} authorized products', "FedRAMP at scale", N,
+                 f'The most relied-on product on the marketplace is {top["product"]} ({top["csp"]}), with {top["n_agencies"]} agencies.'
+                 + (f' {mk["legacy_atos"]:,} of the ATOs are kept from FedRAMP\'s earlier data*.' if mk["legacy_atos"] else ''),
+                 "agencies",
+                 f'* The marketplace export stopped publishing these on November 3, 2026; they are its last published values.' if mk["legacy_atos"] else ""))
+    # 12. Attrition: real removals only (relisted, superseded and brief appearances are not counted).
     rm20 = [r for r in a.get("removed", []) if r["track"] == "20x" and r["kind"] == "removed"]
     if rm20:
-        slides.append((str(len(rm20)), "20x listings removed from the marketplace", "Attrition", A,
-                       f'{len(rm20)} 20x listings have dropped off the marketplace since tracking began, '
-                       f'{sum(1 for r in rm20 if r["certified"])} of them after authorization.', "removed"))
+        add("removed", True, "",
+            lambda: (str(len(rm20)), "20x listing removed from the marketplace" if len(rm20) == 1 else "20x listings removed from the marketplace",
+                     "Attrition", A,
+                     (f'One 20x listing, {rm20[0]["product"]}, has dropped off the marketplace since tracking began, '
+                      + ('after authorization.' if rm20[0]["certified"] else 'before authorization.') if len(rm20) == 1 else
+                      f'{len(rm20)} 20x listings have dropped off the marketplace since tracking began, '
+                      f'{sum(1 for r in rm20 if r["certified"])} of them after authorization.')
+                     + ' Listings re-issued under a new marketplace ID are not counted.',
+                     "removed", ""))
+
+    store = {}
+    if store_path and store_path.exists():
+        store = json.loads(store_path.read_text(encoding="utf-8")).get("cards", {})
+    held, slides = [], []
+    for key, ok, reason, build in cards:
+        if ok:
+            big, sub, title, tone, body, anchor, note = build()
+            store[key] = {"as_of": a["snapshot"], "slide": [big, sub, title, tone, body, anchor, note]}
+            slides.append((big, sub, title, tone, body, anchor, note, a["snapshot"], False))
+        elif key in store:
+            v = store[key]
+            slides.append((*v["slide"], v["as_of"], True))
+            held.append({"card": key, "reason": reason, "showing": v["as_of"]})
+        else:
+            held.append({"card": key, "reason": reason, "showing": None})
+    if store_path:
+        store_path.write_text(json.dumps({"cards": store}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if held_report:
+        held_report.write_text("\n".join(
+            [f"- **{h['card']}**: {h['reason']}. " + (f"Showing the version from {h['showing']}." if h["showing"] else "Left out: no earlier version.")
+             for h in held]) + ("\n" if held else ""), encoding="utf-8")
+    for h in held:
+        print(f"build_page: carousel card '{h['card']}' held ({h['reason']})", file=sys.stderr)
 
     items = []
-    for i, (big, sub, title, tone, body, anchor) in enumerate(slides):
+    page = PAGE_PATH
+    for i, (big, sub, title, tone, body, anchor, note, when, was_held) in enumerate(slides):
+        src = f'{SRC} · as of {fmt_date(when)}' + (' · not updated since: the current export lacks the data' if was_held else '')
         items.append(
             f'<div class="x20-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(slides)}">'
             f'<div class="x20-big{" " + tone if tone else ""}">{esc(big)}<small>{esc(sub)}</small></div>'
             f'<div><h3>{esc(title)}</h3><p>{esc(body)}</p>'
             f'<p><a href="{page}#{anchor}">See the data</a></p>'
-            f'<p class="x20-src">FedRAMP Marketplace export · as of {asof}</p></div></div>')
+            + (f'<p class="x20-src">{esc(note)}</p>' if note else '') +
+            f'<p class="x20-src">{esc(src)}</p></div></div>')
     return (f'{FEATURE_START}\n'
             f'<section class="x20-data" aria-labelledby="x20-data-h">\n'
             f'  <div class="x20-data-head"><h2 id="x20-data-h">20x, by the numbers</h2>'
@@ -2460,6 +2617,8 @@ def main() -> None:
     ap.add_argument("--legacy", type=Path, help="frozen traditional fields from freeze_legacy.py (data/fedramp/legacy/)")
     ap.add_argument("--ato-ledger", type=Path, help="data/fedramp/ato-ledger.json, for the PMO's own authorization dates")
     ap.add_argument("--old-feed-20x", type=Path, help="data/fedramp/legacy/20x-old-feed-listings.json")
+    ap.add_argument("--carousel-store", type=Path, help="last good version of each carousel card (data/fedramp/carousel.json)")
+    ap.add_argument("--carousel-held", type=Path, help="write a Markdown list of carousel cards held back to this file")
     ap.add_argument("--checked", help="date the marketplace was last checked (YYYY-MM-DD); defaults to the snapshot date")
     args = ap.parse_args()
 
@@ -2508,7 +2667,7 @@ def main() -> None:
     write_pipeline_csv(a, args.out / "20x-pipeline.csv")
     write_og_card(a, args.out / "og.png")
     if args.feature_target:
-        inject_feature(args.feature_target, render_feature(a))
+        inject_feature(args.feature_target, render_feature(a, args.carousel_store, args.carousel_held))
     if args.history:
         update_history(a, digest, args.history)
 

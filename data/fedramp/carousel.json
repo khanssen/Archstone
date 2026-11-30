@@ -1,0 +1,148 @@
+{
+ "cards": {
+  "time": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "11 of 35",
+    "authorized within 90 days",
+    "Time to authorize",
+    "",
+    "Of the 2026-program 20x listings in the process at least 90 days, 11 of 35 were authorized within 90. 24 are still waiting, and none has been authorized after day 89. Pilot listings are left out; the pilot ran to a fixed window.",
+    "timeline",
+    ""
+   ]
+  },
+  "fastest": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "22 days",
+    "fastest 20x authorization",
+    "Fastest to authorize",
+    "pos",
+    "Files.com went from entering the 20x process to authorization in 22 days.",
+    "timeline",
+    ""
+   ]
+  },
+  "recent": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "8",
+    "first-time 20x authorizations in 30 days",
+    "Momentum",
+    "pos",
+    "8 products received their first 20x authorization in the 30 days to Nov 25, 2026, none of them from a GRC or compliance-automation vendor. Examples: Pinecone, Linear, IronWiFi Cloud RADIUS and Wi-Fi Authentication Platform.",
+    "timeline",
+    ""
+   ]
+  },
+  "queue": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "120",
+    "products in the 20x queue",
+    "Demand",
+    "pos",
+    "120 cloud products are working toward a 20x authorization, 40 of them added in the last 30 days.",
+    "pipeline",
+    ""
+   ]
+  },
+  "share": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "1 in 4",
+    "new FedRAMP authorizations came through 20x",
+    "Share of new authorizations",
+    "",
+    "41 of the 157 products authorized since Jul 25, 2025 took the 20x route.",
+    "compare",
+    ""
+   ]
+  },
+  "class_c": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "16",
+    "20x authorizations at Class C",
+    "Beyond Low",
+    "",
+    "16 of the 41 authorized 20x products hold Class C, the class FedRAMP's records pair with Moderate impact. 15 of them were first authorized in the pilot.",
+    "by-class",
+    ""
+   ]
+  },
+  "adopters": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "3",
+    "agencies have relied on a 20x product (1*)",
+    "Agency adopters",
+    "",
+    "The Election Assistance Commission and the Department of Agriculture rely on 20x products. FedRAMP's earlier data also showed the Department of Veterans Affairs, the heaviest FedRAMP user with 121 traditional ATOs, on one*.",
+    "agencies",
+    "* FedRAMP published this ATO only in its old marketplace feed and no longer publishes it."
+   ]
+  },
+  "pilots": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "21 of 24",
+    "pilot authorizations without an agency ATO",
+    "Pilot follow-through",
+    "gap",
+    "21 of the 24 products first authorized in the 20x pilot have no agency ATO on record, a median 355 days after authorization.",
+    "timeline",
+    ""
+   ]
+  },
+  "ai": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "53 of 120",
+    "products in the 20x queue are AI",
+    "What is coming",
+    "",
+    "Providers tag 53 of the 120 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
+    "pipeline",
+    ""
+   ]
+  },
+  "grc": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "0 of 13",
+    "GRC vendors' 20x authorizations with an agency customer",
+    "GRC tools",
+    "gap",
+    "The compliance-automation vendors selling 20x readiness hold 13 20x authorizations. None has an agency customer on it yet.",
+    "grc-adoption",
+    ""
+   ]
+  },
+  "scale": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "2,454",
+    "agency ATOs across 564 authorized products",
+    "FedRAMP at scale",
+    "",
+    "The most relied-on product on the marketplace is Microsoft 365 Government Community Cloud & Supporting Services (Microsoft), with 52 agencies. 40 of the ATOs are kept from FedRAMP's earlier data*.",
+    "agencies",
+    "* The marketplace export stopped publishing these on November 3, 2026; they are its last published values."
+   ]
+  },
+  "removed": {
+   "as_of": "2026-11-25",
+   "slide": [
+    "1",
+    "20x listing removed from the marketplace",
+    "Attrition",
+    "gap",
+    "One 20x listing, Lemma (GovCloud), has dropped off the marketplace since tracking began, before authorization. Listings re-issued under a new marketplace ID are not counted.",
+    "removed",
+    ""
+   ]
+  }
+ }
+}
