@@ -1,19 +1,19 @@
 {
  "cards": {
   "time": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
-    "11 of 35",
+    "12 of 40",
     "authorized within 90 days",
     "Time to authorize",
     "",
-    "Of the 2026-program 20x listings in the process at least 90 days, 11 of 35 were authorized within 90. 24 are still waiting, and none has been authorized after day 89. Pilot listings are left out; the pilot ran to a fixed window.",
+    "Of the 2026-program 20x listings in the process at least 90 days, 12 of 40 were authorized within 90. 28 are still waiting, and none has been authorized after day 89. Pilot listings are left out; the pilot ran to a fixed window.",
     "timeline",
     ""
    ]
   },
   "fastest": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "22 days",
     "fastest 20x authorization",
@@ -25,31 +25,31 @@
    ]
   },
   "recent": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
-    "8",
+    "7",
     "first-time 20x authorizations in 30 days",
     "Momentum",
     "pos",
-    "8 products received their first 20x authorization in the 30 days to Nov 25, 2026, none of them from a GRC or compliance-automation vendor. Examples: Pinecone, Linear, IronWiFi Cloud RADIUS and Wi-Fi Authentication Platform.",
+    "7 products received their first 20x authorization in the 30 days to Nov 30, 2026, none of them from a GRC or compliance-automation vendor. Examples: Pinecone, Linear, IronWiFi Cloud RADIUS and Wi-Fi Authentication Platform.",
     "timeline",
     ""
    ]
   },
   "queue": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
-    "120",
+    "123",
     "products in the 20x queue",
     "Demand",
     "pos",
-    "120 cloud products are working toward a 20x authorization, 40 of them added in the last 30 days.",
+    "123 cloud products are working toward a 20x authorization, 37 of them added in the last 30 days.",
     "pipeline",
     ""
    ]
   },
   "share": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "1 in 4",
     "new FedRAMP authorizations came through 20x",
@@ -61,7 +61,7 @@
    ]
   },
   "class_c": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "16",
     "20x authorizations at Class C",
@@ -73,7 +73,7 @@
    ]
   },
   "adopters": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "3",
     "agencies have relied on a 20x product (1*)",
@@ -85,43 +85,43 @@
    ]
   },
   "pilots": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "21 of 24",
     "pilot authorizations without an agency ATO",
     "Pilot follow-through",
     "gap",
-    "21 of the 24 products first authorized in the 20x pilot have no agency ATO on record, a median 355 days after authorization.",
+    "21 of the 24 products first authorized in the 20x pilot have no agency ATO on record, a median 360 days after authorization.",
     "timeline",
     ""
    ]
   },
   "ai": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
-    "53 of 120",
+    "54 of 123",
     "products in the 20x queue are AI",
     "What is coming",
     "",
-    "Providers tag 53 of the 120 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
+    "Providers tag 54 of the 123 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
     "pipeline",
     ""
    ]
   },
   "grc": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
-    "0 of 13",
+    "0 of 12",
     "GRC vendors' 20x authorizations with an agency customer",
     "GRC tools",
     "gap",
-    "The compliance-automation vendors selling 20x readiness hold 13 20x authorizations. None has an agency customer on it yet.",
+    "The compliance-automation vendors selling 20x readiness hold 12 20x authorizations. None has an agency customer on it yet.",
     "grc-adoption",
     ""
    ]
   },
   "scale": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "2,454",
     "agency ATOs across 564 authorized products",
@@ -133,7 +133,7 @@
    ]
   },
   "removed": {
-   "as_of": "2026-11-25",
+   "as_of": "2026-11-30",
    "slide": [
     "1",
     "20x listing removed from the marketplace",

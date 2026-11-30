@@ -20,6 +20,7 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-11-30,FR2704735996,"Danti AI, Inc.",Danti,20x,Initial Implementation,2026-11-18,,
 2026-11-30,FR2704735984,"Certiv, Inc.",Certiv AI Agent Assurance Platform,20x,Initial Implementation,2026-11-18,,
 2026-11-30,FR2704556609,FedSpire LLC,FedSpire GRC,20x,Initial Implementation,2026-11-16,,
+2026-11-30,FR2516072131,Ramp,Ramp for Government (RampGov),20x,Initial Implementation,2026-11-13,Coalfire,
 2026-11-30,FR2704258922,CIPHER Platforms Incorporated,"Cybersecurity Intelligence & Provenance for Hybrid Enterprise Risk (CIPHER) Governance, Risk, and Compliance (GRC)",20x,Initial Implementation,2026-11-13,,
 2026-11-30,FR2704160168,Abbott Diabetes Care Inc.,LibreView,20x,Initial Implementation,2026-11-12,Kratos,
 2026-11-30,FR2704160211,Knowtex Inc.,Knowtex,Traditional,Initial Implementation,2026-11-12,Prescient Security,"Labeled traditional, no sponsor"
@@ -142,4 +143,3 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-11-30,FR2628647239,Advent Business Company Inc.,Enablement®,Traditional,Initial Implementation,2026-07-17,SteelToad,"Labeled traditional, no sponsor"
 2026-11-30,FR2628647233,"Dispel, LLC",Dispel Zero Trust Engine (DZTE) For Government,Traditional,Initial Implementation,2026-07-17,,"Labeled traditional, no sponsor"
 2026-11-30,FR2531940362,Sand Solutions Limited Co.,Sand Solutions Government Cloud (SGC2),Traditional,Initial Implementation,2025-09-16,A-LIGN,"Labeled traditional, no sponsor"
-2026-11-30,FR2516072131,Ramp,Ramp for Government (RampGov),20x,Initial Implementation,2025-06-24,Coalfire,
