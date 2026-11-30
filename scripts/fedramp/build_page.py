@@ -2490,6 +2490,7 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
              for h in held]) + ("\n" if held else ""), encoding="utf-8")
     for h in held:
         print(f"build_page: carousel card '{h['card']}' held ({h['reason']})", file=sys.stderr)
+    a["cards_held"] = [h["card"] for h in held]
 
     items = []
     page = PAGE_PATH
@@ -2578,10 +2579,36 @@ def write_pipeline_csv(a: dict, path: Path) -> None:
     path.write_text(buf.getvalue(), encoding="utf-8")
 
 
+# Carousel figures recorded per snapshot, so diff_snapshots.py can flag one that moves overnight.
+CARD_FIELDS = ["card_time_k", "card_time_n", "card_time_waiting", "card_fastest_days", "card_recent_first",
+               "card_share_20x", "card_share_total", "card_class_c", "card_adopters", "card_adopters_legacy",
+               "card_pilots_waiting", "card_pilots_n", "card_queue_ai", "card_scale_atos", "card_scale_legacy_atos",
+               "cards_held"]
+
+
+def card_values(a: dict) -> dict:
+    coh, tm, ns = a["timing"]["cohort"], a["timing"], a["new_since"]
+    open_rows = [d for d in a["tl_rows"] if not d["r"]["pilot"]]
+    ad = a["agency_adopters"]
+    legacy_ad = sum(1 for d in ad if all(d["agency"] in r["kept_agencies"] for r in d["x20"]))
+    return {
+        "card_time_k": coh["k"], "card_time_n": coh["n"], "card_time_waiting": coh["waiting"],
+        "card_fastest_days": min((d["to_auth"] for d in open_rows), default=""),
+        "card_recent_first": len(a["recent_first"]),
+        "card_share_20x": ns["20x"], "card_share_total": ns["Rev5"] + ns["20x"],
+        "card_class_c": len(a["x20_class_c"]),
+        "card_adopters": len(ad), "card_adopters_legacy": legacy_ad,
+        "card_pilots_waiting": tm["pilot_wait_n"], "card_pilots_n": tm["pilot_n"],
+        "card_queue_ai": a["pipeline_ai"],
+        "card_scale_atos": a["market"]["atos"], "card_scale_legacy_atos": a["market"]["legacy_atos"],
+        "cards_held": ";".join(a.get("cards_held", [])),
+    }
+
+
 def update_history(a: dict, digest: str, path: Path) -> None:
     fields = ["snapshot", "sha256", "records", "x20_authorized", "x20_with_agency", "x20_agency_atos",
               "grc_authorized", "grc_with_agency", "x20_in_process", "rev5_since_first_20x",
-              "rev5_since_with_agency", "x20_removed_total"]
+              "rev5_since_with_agency", "x20_removed_total"] + CARD_FIELDS
     rows = []
     if path.exists():
         with path.open(newline="", encoding="utf-8") as f:
@@ -2593,11 +2620,12 @@ def update_history(a: dict, digest: str, path: Path) -> None:
         "grc_with_agency": a["grc_stats"]["with"], "x20_in_process": a["pipeline"]["n"],
         "rev5_since_first_20x": a["rev5_since"]["n"], "rev5_since_with_agency": a["rev5_since"]["with"],
         "x20_removed_total": sum(1 for r in a.get("removed", []) if r["track"] == "20x" and r["kind"] == "removed"),
+        **card_values(a),
     })
     rows.sort(key=lambda r: r["snapshot"])
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n", restval="")   # older rows predate the card columns
         w.writeheader()
         w.writerows(rows)
 

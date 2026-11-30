@@ -48,6 +48,57 @@ METRICS = [
 ]
 
 
+# Carousel figures on fedramp.html (build_page.py CARD_FIELDS), shown in the issue when they change.
+CARD_METRICS = [
+    ("card_time_k", "Time to authorize: authorized within 90 days"),
+    ("card_time_n", "Time to authorize: listings 90+ days in"),
+    ("card_time_waiting", "Time to authorize: still waiting past 90 days"),
+    ("card_fastest_days", "Fastest 20x authorization (days)"),
+    ("card_recent_first", "First-time 20x authorizations, last 30 days"),
+    ("card_share_20x", "New authorizations via 20x"),
+    ("card_share_total", "New authorizations, both tracks"),
+    ("card_class_c", "20x at Class C"),
+    ("card_adopters", "Agencies that have relied on 20x"),
+    ("card_adopters_legacy", "  … of which only in FedRAMP's earlier data*"),
+    ("card_pilots_waiting", "Pilot authorizations without an agency ATO"),
+    ("card_pilots_n", "Pilot authorizations"),
+    ("card_queue_ai", "AI products in the 20x queue"),
+    ("card_scale_atos", "Agency ATOs, all authorized products"),
+    ("card_scale_legacy_atos", "  … of which from FedRAMP's earlier data*"),
+]
+
+
+def card_jumps(old: dict, new: dict) -> list[str]:
+    """Carousel figures that moved in a way the market can't explain overnight: usually FedRAMP changed
+    its data. Each is a claim on fedramp.html to re-read before trusting the rebuilt card."""
+    def v(r, k):
+        x = (r or {}).get(k, "")
+        return int(x) if str(x).lstrip("-").isdigit() else None
+    out = []
+    def chk(k, cond, msg):
+        a, b = v(old, k), v(new, k)
+        if a is not None and b is not None and cond(a, b):
+            out.append(f"- **{msg}** ({a} → {b})")
+    chk("card_adopters", lambda a, b: a != b, "Agency adopters card changed: check which agency was added or dropped")
+    chk("card_adopters_legacy", lambda a, b: a != b,
+        "An agency moved between FedRAMP's current and earlier data on the adopters card (the * marking)")
+    chk("card_class_c", lambda a, b: b < a, "Fewer 20x authorizations at Class C: a class was downgraded or blanked")
+    chk("card_time_n", lambda a, b: b < a,
+        "Fewer listings counted on the time-to-authorize card: listings dropped out or their entry dates changed")
+    chk("card_time_k", lambda a, b: b < a,
+        "Fewer listings authorized within 90 days: authorization or entry dates changed")
+    chk("card_pilots_n", lambda a, b: a != b, "The set of pilot authorizations changed; it should be fixed")
+    chk("card_share_total", lambda a, b: b < a, "Fewer products authorized since the first 20x: authorizations lost or re-dated")
+    chk("card_scale_atos", lambda a, b: abs(b - a) >= 0.05 * max(a, 1),
+        "Agency ATO total moved 5% or more overnight")
+    held_a = set(filter(None, (old or {}).get("cards_held", "").split(";")))
+    held_b = set(filter(None, (new or {}).get("cards_held", "").split(";")))
+    if held_b - held_a:
+        out.append(f"- **Carousel cards now held back** (showing their last good version): {', '.join(sorted(held_b - held_a))}. "
+                   "See the `carousel-held` issue.")
+    return out
+
+
 def label(r: dict) -> str:
     return f'**{r["product"]}** ({r["csp"]})'
 
@@ -150,7 +201,7 @@ def main() -> None:
 
     # ---- Headline numbers ---------------------------------------------------
     h_old, h_new = history_rows(args.history, d_old, d_new)
-    metric_rows, headline = [], False
+    metric_rows, card_rows, headline = [], [], False
     if h_old and h_new:
         for key, name in METRICS:
             a, b = int(h_old[key]), int(h_new[key])
@@ -163,6 +214,14 @@ def main() -> None:
             sec["headline"].append("- **A GRC vendor's 20x authorization now has an agency customer.** "
                                    "The lede's \"zero have an agency customer\" is no longer true; "
                                    "the build rewrites the number, but read the surrounding argument.")
+        for key, name in CARD_METRICS:
+            a, b = h_old.get(key, ""), h_new.get(key, "")
+            if a != "" and b != "" and a != b:
+                card_rows.append(f"| {name} | {a} | {b} | {int(b) - int(a):+d} |")
+        jumps = card_jumps(h_old, h_new)
+        if jumps:
+            headline = True
+            sec["headline"] += jumps
         if int(h_new["x20_with_agency"]) > int(h_old["x20_with_agency"]):
             headline = True
             sec["headline"].append("- **A new 20x product has an agency ATO.** Check the "
@@ -177,7 +236,7 @@ def main() -> None:
                                   f"on {d_old}, {cov(pn):.0%} on {d_new}). The build carries the last known category "
                                   "forward and says so on the page; check whether the marketplace restores them.")
 
-    material = any(sec[k] for k in ("agency20", "new20", "changed20", "gone20", "rev5")) or bool(metric_rows)
+    material = any(sec[k] for k in ("agency20", "new20", "changed20", "gone20", "rev5")) or bool(metric_rows) or bool(card_rows)
 
     # ---- Body ---------------------------------------------------------------
     out = [f"The FedRAMP Marketplace export changed between **{d_old}** and **{d_new}**. "
@@ -195,6 +254,9 @@ def main() -> None:
     if metric_rows:
         out += ["### Headline numbers", "", "| Metric | Before | After | Δ |", "|---|--:|--:|--:|",
                 *metric_rows, ""]
+    if card_rows:
+        out += ["### Carousel figures (fedramp.html)", "", "| Figure | Before | After | Δ |", "|---|--:|--:|--:|",
+                *card_rows, ""]
     for k, title in blocks:
         if sec[k]:
             out += [f"### {title}", "", *sec[k], ""]
