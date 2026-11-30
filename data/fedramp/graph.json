@@ -1,10 +1,14 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-11-25.json.gz",
+ "snapshot": "products-2026-11-30.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2705661903",
+     "use": "AWS US East: compute, networking, and security monitoring for all production workloads (EC2, ECS, VPC, Application Load Balancer, Inspector, GuardDuty, CloudWatch)."
+    },
     {
      "id": "FR2704958443",
      "use": "Provides the cloud infrastructure platform and services supporting the Zendesk for Government trust boundary. Zendesk inherits IaaS/PaaS controls from AWS according to its Customer Responsibility Matrix."
@@ -28,6 +32,10 @@
     {
      "id": "FR2700555844",
      "use": "Cloud services and AI model inference for Linear AI features."
+    },
+    {
+     "id": "FR2122150307",
+     "use": "Hosts production MongoDB database clusters (Class C/Moderate impact level)"
     },
     {
      "id": "FR2703860264",
@@ -177,7 +185,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 38
+   "platform_dependents": 40
   },
   "AGENCYNITCIAAS": {
    "built_on": [],
@@ -390,6 +398,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2705661910",
+     "use": "Google Workspace: provides staff sign-in (SSO), email, documents, and Calendar."
+    },
+    {
      "id": "FR2704958436",
      "use": "Google Workspace provides workforce identity federated to AWS IAM Identity Center."
     },
@@ -400,6 +412,10 @@
     {
      "id": "FR2700555844",
      "use": "Employee identity and single sign-on for administrative access to production systems."
+    },
+    {
+     "id": "FR2122150307",
+     "use": "Internal operations"
     },
     {
      "id": "FR2631258135",
@@ -423,7 +439,7 @@
     },
     {
      "id": "FR2631054539",
-     "use": "Google Workspace (High, JAB authorized). Corporate productivity, email, and collaboration suite."
+     "use": "Provides a cloud-based suite of productivity, collaboration, and communication tools including corporate email, cloud storage, and shared document management. Enables distributed teams to securely create files, manage schedules, and conduct video conferencing within an integrated ecosystem"
     },
     {
      "id": "FR2632054491",
@@ -3557,6 +3573,10 @@
      "use": "Provides centralized identity and access management for Zendesk employees with access to the trust boundary."
     },
     {
+     "id": "FR2122150307",
+     "use": "Customer authentication and sign-in"
+    },
+    {
      "id": "FR2628943630",
      "use": "The CARTN FedRAMP SaaS offering uses Okta Identity-as-a-Service (IDaaS) Regulated Cloud to provide user authentication and authorization for the CARTN web portal and mobile application. Okta manages end-user identities, enforces multi-factor authentication, and applies access policies that govern which users may access CARTN and the data and functions available to them, providing centralized and auditable identity management for the service."
     },
@@ -4308,6 +4328,10 @@
      "use": "Cloud infrastructure hosting the Bland service."
     },
     {
+     "id": "FR2122150307",
+     "use": "Hosts production MongoDB database clusters (Class D/High impact level)"
+    },
+    {
      "id": "FR2704160211",
      "use": "AWS GovCloud (US) us-gov-east-1 provides the underlying IaaS infrastructure; Knowtex inherits controls as a leveraged authorization."
     },
@@ -4396,6 +4420,10 @@
      "use": "AWS GovCloud (US) hosts the eGain Suite infrastructure (compute, storage, networking)."
     },
     {
+     "id": "FR2003061248",
+     "use": "IaaS provider"
+    },
+    {
      "id": "FR1818161169",
      "use": "MuleSoft uses AWS GovCloud as its IaaS provider."
     }
@@ -4403,7 +4431,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 26
+   "platform_dependents": 28
   },
   "F1603077867": {
    "built_on": [
@@ -4453,6 +4481,14 @@
   "F1603087869": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2515673452",
+     "use": "Provides the government cloud infrastructure supporting CTME, including virtual desktop hosting, networking, compute, and associated enclave infrastructure."
+    },
+    {
+     "id": "FR2122150307",
+     "use": "Hosts production MongoDB database clusters (Class D/High impact level)"
+    },
     {
      "id": "FR2703461005",
      "use": "Hosting platform. AKS, Azure SQL Database, Cosmos DB, Storage, Key Vault, Load Balancer, Private Link, NSGs, DDoS Protection, Backup, Monitor, Log Analytics, Application Insights, Sentinel (SIEM), Defender for Cloud and Endpoint, Entra ID, Azure Virtual Desktop, Azure DNS."
@@ -4857,7 +4893,7 @@
      "text": "FedRAMP's page lists 66 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
     }
    ],
-   "platform_dependents": 77
+   "platform_dependents": 79
   },
   "F1603297883": {
    "built_on": [],
@@ -6408,6 +6444,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2705661903",
+     "use": "Google Cloud Platform: data layer hosting for the Atlas dataset (BigQuery, Cloud Storage)."
+    },
+    {
      "id": "FR2704958436",
      "use": "Google Cloud Firebase Authentication signs users in and issues tokens."
     },
@@ -6420,6 +6460,10 @@
      "use": "Primary hosting infrastructure: compute, databases, storage, networking, logging, and AI model inference."
     },
     {
+     "id": "FR2122150307",
+     "use": "Hosts production MongoDB database clusters (Class D/High impact level)"
+    },
+    {
      "id": "FR2704160183",
      "use": "Google Cloud Platform (FedRAMP High) — all production compute (Kubernetes), managed PostgreSQL, object storage, networking, and Security Command Center monitoring in us-central1. Physical security, hypervisor isolation, and hardware controls are inherited from this authorization."
     },
@@ -6429,7 +6473,7 @@
     },
     {
      "id": "FR2631258135",
-     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI at location global (not US-only) in a peer Google Cloud project, specbook-production, outside Assured Workloads. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. It does not handle federal customer data. A founder-run project-clone tool is built to copy a production project into the founder's local development environment on their laptop for debugging, not into this project (a full clone does not check that its object store is local), so a founder's laptop may hold customer content of organizations not in CUI mode. Specset enables CUI mode on any tenant provisioned for a federal customer before federal content is uploaded; the clone tool refuses any organization in CUI mode, for a full clone since 2026-10-12 and for a re-copy of an already-cloned project's files since 2026-10-13, and no organization now in CUI mode has been cloned. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project."
+     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI at location global (not US-only) in a peer Google Cloud project, specbook-production, outside Assured Workloads, with location us in the same project as the fallback for their embeddings. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. It does not handle federal customer data. A founder-run project-clone tool is built to copy a production project into the founder's local development environment on their laptop for debugging, not into this project (a full clone does not check that its object store is local), so a founder's laptop may hold customer content of organizations not in CUI mode. Specset enables CUI mode on any tenant provisioned for a federal customer before federal content is uploaded; the clone tool refuses any organization in CUI mode, for a full clone since 2026-10-12 and for a re-copy of an already-cloned project's files since 2026-10-13, and no organization now in CUI mode has been cloned. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project."
     },
     {
      "id": "FR2604643715",
@@ -6453,7 +6497,7 @@
     },
     {
      "id": "FR2631054539",
-     "use": "Google Cloud Platform (High Impact, JAB authorized). Primary cloud infrastructure provider hosting the Mycroft GRC Platform."
+     "use": "Provides a comprehensive suite of cloud computing services, including scalable infrastructure, data storage, and advanced analytics. Enables organizations to build, deploy, and manage applications securely on Google's global infrastructure."
     },
     {
      "id": "FR2628647238",
@@ -6499,7 +6543,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 22
+   "platform_dependents": 24
   },
   "FR1807853629A": {
    "built_on": [
@@ -6855,8 +6899,16 @@
    ],
    "used_by": [
     {
+     "id": "FR2705661910",
+     "use": "GitHub (GitHub Enterprise Cloud, for gov workloads only): hosts source code, Actions CI/CD, and deploy secrets."
+    },
+    {
      "id": "FR2704958436",
      "use": "GitHub Enterprise Cloud hosts source code and supports code review."
+    },
+    {
+     "id": "FR2122150307",
+     "use": "Software source code"
     },
     {
      "id": "FR2631258135",
@@ -6884,7 +6936,7 @@
     },
     {
      "id": "FR2631054539",
-     "use": "GitHub Enterprise Cloud (Low, Agency authorized). Source code management and CI/CD for platform development."
+     "use": "Source code repository and version control platform. Stores proprietary code, development workflows, and technical documentation."
     },
     {
      "id": "FR2632755834",
@@ -8500,6 +8552,10 @@
      "use": "Internal collaboration and customer support channels."
     },
     {
+     "id": "FR2122150307",
+     "use": "Customer support and internal operations"
+    },
+    {
      "id": "FR2631258135",
      "use": "Slack — operational alerting and change-notification channel for the provider (infrastructure change notifications, security alerts), and delivery of prospect inquiries from the public website's contact form. Resource metadata and prospect contact details only; no customer content or customer-user data."
     },
@@ -8517,7 +8573,7 @@
     },
     {
      "id": "FR2631054539",
-     "use": "Slack (Moderate, Agency authorized). Internal team communication and collaboration."
+     "use": "Team communication and collaboration platform. Facilitates internal messaging, file sharing, and workflow integrations."
     },
     {
      "id": "FR2618542150",
@@ -8915,6 +8971,10 @@
   "FR1824057433": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2515673452",
+     "use": "Provides government cloud productivity and collaboration capabilities supporting CTME, including identity integration, email, document storage, and secure file collaboration."
+    },
     {
      "id": "FR2602138115",
      "use": "Microsoft 365 (M365) Government Community Cloud-High (GCC-H) is a product family of cloud-hosted messaging and collaboration services. These cloud-based services are designed to provide organizations with streamlined communication, high availability, comprehensive security, and simplified information technology (IT) management. M365 GCC-H provides the interactivity of on-premises client and server applications with the flexibility and scalability of web-based services. M365 leverages Azure as the IaaS/PaaS for the underlying infrastructure and hardware. Therefore, M365 relies on Azure-inherited services. For more information on these Azure services, refer to the Azure ATO package. Federal agencies interested in collaborative continuous monitoring with Microsoft should reach out to: M365CollabConMon@microsoft.com"
@@ -10744,6 +10804,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2705661910",
+     "use": "Cloudflare (Cloudflare for Government, for gov workloads only): hosts the Workers, D1, R2, DNS, tunnels, and staff access for the whole platform."
+    },
+    {
      "id": "FR2633957417",
      "use": "Provides network and web security capabilities supporting protection of CSO services."
     },
@@ -10823,6 +10887,10 @@
      "use": "Cloudflare is a cloud monitoring provider used for edge network and security infrastructure. DDoS and WAF protection for the public apex zone."
     },
     {
+     "id": "FR2631054539",
+     "use": "Provides cloud-based web security, content delivery network (CDN), and distributed domain name server (DNS) services. Optimizes website performance while protecting digital infrastructure from distributed denial-of-service (DDoS) attacks and malicious traffic."
+    },
+    {
      "id": "FR2532557612",
      "use": "WAF and sole network ingress point (Cloudflare for Government)"
     }
@@ -10830,7 +10898,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 2
+   "platform_dependents": 3
   },
   "FR2000939520": {
    "built_on": [
@@ -11045,11 +11113,28 @@
    "flags": []
   },
   "FR2003061248": {
-   "built_on": [],
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "IaaS provider",
+     "resolved": "id",
+     "listed": true
+    }
+   ],
    "used_by": [
+    {
+     "id": "FR2122150307",
+     "use": "Customer support ticketing"
+    },
     {
      "id": "FR2602138115",
      "use": "Salesforce is the #1 CRM, enabling public sector organizations to modernize service. Salesforce helps public sector organizations to transform digital service delivery, achieve faster time to value, and improve mission success with automation tools, purpose-built solutions, and smart insights that help move the mission forward - all within a compliant cloud environment. Government Cloud Plus is a dedicated instance of Salesforce's industry leading Platform as a Service (PaaS) and Software as a Service (SaaS) applications, enabling organizations to scale and secure apps on an authorized government cloud so they can accelerate mission success. Government Cloud Plus has been designed to provide high levels of performance, reliability, and security. Learn more at Salesforce.com/Government A list of current in-scope Salesforce products included in the authorization boundary is available at: https://help.salesforce.com/s/articleView?id=000384503&type=1"
+    },
+    {
+     "id": "FR2631054539",
+     "use": "Customer relationship management platform. Manages sales, customer data, marketing automation, and business processes."
     },
     {
      "id": "FR2633957417",
@@ -11059,7 +11144,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 2
+   "platform_dependents": 4
   },
   "FR2004146362": {
    "built_on": [
@@ -13460,6 +13545,107 @@
   "FR2122150307": {
    "built_on": [
     {
+     "id": "F1603047866",
+     "as_declared": "AWS GovCloud",
+     "certified": true,
+     "use": "Hosts production MongoDB database clusters (Class D/High impact level)",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AWS US East/West",
+     "certified": true,
+     "use": "Hosts production MongoDB database clusters (Class C/Moderate impact level)",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "F1603087869",
+     "as_declared": "Azure Government (includes Dynamics 365)",
+     "certified": true,
+     "use": "Hosts production MongoDB database clusters (Class D/High impact level)",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "FR1805751477",
+     "as_declared": "Google Services (Google Cloud Platform Products and underlying Infrastructure)",
+     "certified": true,
+     "use": "Hosts production MongoDB database clusters (Class D/High impact level)",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "F1512167750",
+     "as_declared": "Okta IDaaS Regulated Cloud",
+     "certified": true,
+     "use": "Customer authentication and sign-in",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "FR2003061248",
+     "as_declared": "Salesforce Government Cloud Plus",
+     "certified": true,
+     "use": "Customer support ticketing",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "FR1823447014",
+     "as_declared": "Slack",
+     "certified": true,
+     "use": "Customer support and internal operations",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "F1206081364",
+     "as_declared": "Google Workspace",
+     "certified": true,
+     "use": "Internal operations",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "GitHub Enterprise Cloud",
+     "certified": true,
+     "use": "Software source code",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": "FR2310974411",
+     "as_declared": "PagerDuty Operations Cloud",
+     "certified": true,
+     "use": "On-call alerting",
+     "resolved": "name",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Let's Encrypt",
+     "provider": "Internet Security Research Group",
+     "certified": false,
+     "use": "Trusted TLS certificates"
+    },
+    {
+     "id": null,
+     "as_declared": "Sentry",
+     "provider": "Functional Software, Inc.",
+     "certified": false,
+     "use": "Stack trace and error debugging"
+    },
+    {
+     "id": null,
+     "as_declared": "SAP SuccessFactors",
+     "provider": "SAP SE",
+     "certified": false,
+     "use": "Internal human resources operations"
+    },
+    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -13478,88 +13664,11 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [
-    {
-     "id": "FR2431264500",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2430123303",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2523656707",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2306445868",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2414718666",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2234963115",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2406651384",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2322855016",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2313477206",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2230451369",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2213647361",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2215045786",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2125561001",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2525556241XM",
-     "use": "",
-     "source": "former_dependents"
-    }
-   ],
+   "used_by": [],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 14,
-     "text": "FedRAMP's page lists 14 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ],
-   "platform_dependents": 14
+   "flags": [],
+   "platform_dependents": 0
   },
   "FR2125059322": {
    "built_on": [
@@ -13607,15 +13716,6 @@
   },
   "FR2125561001": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1206081364",
      "as_declared": null,
@@ -14786,15 +14886,6 @@
   "FR2213647361": {
    "built_on": [
     {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1919071020A",
      "as_declared": null,
      "certified": true,
@@ -14943,15 +15034,6 @@
   },
   "FR2215045786": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR2131856836",
      "as_declared": null,
@@ -15656,6 +15738,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2705661910",
+     "use": "Slack (GovSlack, for gov workloads only): receives internal deal-room alerts and the chat transcript mirror."
+    },
+    {
      "id": "FR2513256853",
      "use": "GovSlack provides operations notifications and alerts for privileged infrastructure users."
     },
@@ -15691,15 +15777,6 @@
   },
   "FR2230451369": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1807853629A",
      "as_declared": null,
@@ -15983,15 +16060,6 @@
   "FR2234963115": {
    "built_on": [
     {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2016131254",
      "as_declared": null,
      "certified": true,
@@ -16198,15 +16266,6 @@
   },
   "FR2306445868": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1206081364",
      "as_declared": null,
@@ -16514,6 +16573,10 @@
    ],
    "used_by": [
     {
+     "id": "FR2122150307",
+     "use": "On-call alerting"
+    },
+    {
      "id": "FR2618542150",
      "use": "The PagerDuty Operations Cloud is a comprehensive platform that enables automated detection, diagnosis, and response to a wide range of events, including customer support alerts, suspicious or abnormal behavior, system disruptions, and performance-impacting incidents. By leveraging advanced event orchestration and intelligent aggregation features, PagerDuty enhances the signal-to-noise ratio, allowing organizations to prioritize critical alerts while minimizing distractions from less significant events. With automated actions, the platform can trigger predefined workflows before human intervention is needed, accelerating resolution times and ensuring seamless incident management. On-call scheduling capabilities ensure continuous 24/7 coverage of critical activities, empowering teams to swiftly triage events, including customer support tickets, system alerts, and operational disruptions, and effectively mobilize the appropriate responders to manage incident resolution and recovery. Real-time status updates and external-facing status pages keep stakeholders informed throughout the resolution process."
     },
@@ -16706,15 +16769,6 @@
   },
   "FR2313477206": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1305072116",
      "as_declared": null,
@@ -17177,15 +17231,6 @@
   },
   "FR2322855016": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1919071020A",
      "as_declared": null,
@@ -18260,15 +18305,6 @@
   "FR2406651384": {
    "built_on": [
     {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2406651384",
      "as_declared": null,
      "certified": true,
@@ -18682,15 +18718,6 @@
   },
   "FR2414718666": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1206081364",
      "as_declared": null,
@@ -19508,15 +19535,6 @@
   "FR2430123303": {
    "built_on": [
     {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2201340492",
      "as_declared": null,
      "certified": true,
@@ -19622,15 +19640,6 @@
   },
   "FR2431264500": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1206081364",
      "as_declared": null,
@@ -20232,6 +20241,30 @@
    "hosted_in": [],
    "flags": []
   },
+  "FR2515673452": {
+   "built_on": [
+    {
+     "id": "F1603087869",
+     "as_declared": "F1603087869",
+     "certified": true,
+     "use": "Provides the government cloud infrastructure supporting CTME, including virtual desktop hosting, networking, compute, and associated enclave infrastructure.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1824057433",
+     "as_declared": "FR1824057433",
+     "certified": true,
+     "use": "Provides government cloud productivity and collaboration capabilities supporting CTME, including identity integration, email, document storage, and secure file collaboration.",
+     "resolved": "id",
+     "listed": true
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
   "FR2516365096": {
    "built_on": [
     {
@@ -20577,15 +20610,6 @@
   "FR2523656707": {
    "built_on": [
     {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2518163100",
      "as_declared": null,
      "certified": true,
@@ -20848,15 +20872,6 @@
   },
   "FR2525556241XM": {
    "built_on": [
-    {
-     "id": "FR2122150307",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1807853629A",
      "as_declared": null,
@@ -22608,18 +22623,18 @@
   "FR2631054539": {
    "built_on": [
     {
-     "id": "FR1805751477",
-     "as_declared": "FR1805751477",
+     "id": "FR2000863987A",
+     "as_declared": "FR2000863987A",
      "certified": true,
-     "use": "Google Cloud Platform (High Impact, JAB authorized). Primary cloud infrastructure provider hosting the Mycroft GRC Platform.",
+     "use": "Provides cloud-based web security, content delivery network (CDN), and distributed domain name server (DNS) services. Optimizes website performance while protecting digital infrastructure from distributed denial-of-service (DDoS) attacks and malicious traffic.",
      "resolved": "id",
      "listed": true
     },
     {
-     "id": "F1206081364",
-     "as_declared": "F1206081364",
+     "id": "FR1805751477",
+     "as_declared": "FR1805751477",
      "certified": true,
-     "use": "Google Workspace (High, JAB authorized). Corporate productivity, email, and collaboration suite.",
+     "use": "Provides a comprehensive suite of cloud computing services, including scalable infrastructure, data storage, and advanced analytics. Enables organizations to build, deploy, and manage applications securely on Google's global infrastructure.",
      "resolved": "id",
      "listed": true
     },
@@ -22627,7 +22642,23 @@
      "id": "FR1812058188",
      "as_declared": "FR1812058188",
      "certified": true,
-     "use": "GitHub Enterprise Cloud (Low, Agency authorized). Source code management and CI/CD for platform development.",
+     "use": "Source code repository and version control platform. Stores proprietary code, development workflows, and technical documentation.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1206081364",
+     "as_declared": "F1206081364",
+     "certified": true,
+     "use": "Provides a cloud-based suite of productivity, collaboration, and communication tools including corporate email, cloud storage, and shared document management. Enables distributed teams to securely create files, manage schedules, and conduct video conferencing within an integrated ecosystem",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2003061248",
+     "as_declared": "FR2003061248",
+     "certified": true,
+     "use": "Customer relationship management platform. Manages sales, customer data, marketing automation, and business processes.",
      "resolved": "id",
      "listed": true
     },
@@ -22635,86 +22666,51 @@
      "id": "FR1823447014",
      "as_declared": "FR1823447014",
      "certified": true,
-     "use": "Slack (Moderate, Agency authorized). Internal team communication and collaboration.",
+     "use": "Team communication and collaboration platform. Facilitates internal messaging, file sharing, and workflow integrations.",
      "resolved": "id",
      "listed": true
-    },
-    {
-     "id": null,
-     "as_declared": "Cloudflare (Business plan)",
-     "provider": "Cloudflare, Inc.",
-     "certified": false,
-     "use": "Managed web application firewall in front of production. Mycroft is moving to Cloudflare for Government (FR2000863987A), planned by 2026-12-31."
     },
     {
      "id": null,
      "as_declared": "1Password",
      "provider": "1Password",
      "certified": false,
-     "use": "Password manager."
-    },
-    {
-     "id": null,
-     "as_declared": "Linear",
-     "provider": "Linear",
-     "certified": false,
-     "use": "Project management software."
-    },
-    {
-     "id": null,
-     "as_declared": "Resend",
-     "provider": "Resend",
-     "certified": false,
-     "use": "Transactional email provider."
-    },
-    {
-     "id": null,
-     "as_declared": "Twilio SendGrid",
-     "provider": "Twilio",
-     "certified": false,
-     "use": "Transactional email provider."
-    },
-    {
-     "id": null,
-     "as_declared": "PropelAuth",
-     "provider": "PropelAuth",
-     "certified": false,
-     "use": "Authentication gateway."
-    },
-    {
-     "id": null,
-     "as_declared": "PostHog",
-     "provider": "PostHog",
-     "certified": false,
-     "use": "Product analytics."
-    },
-    {
-     "id": null,
-     "as_declared": "Mycroft",
-     "provider": "Mycroft Technologies Inc",
-     "certified": false,
-     "use": "Compliance automation and technology stack."
-    },
-    {
-     "id": null,
-     "as_declared": "Pylon",
-     "provider": "Pylon",
-     "certified": false,
-     "use": "Customer support ticket management."
-    },
-    {
-     "id": null,
-     "as_declared": "Turbopuffer",
-     "provider": "Turbopuffer",
-     "certified": false,
-     "use": "Document index for documents uploaded to Mycroft and for the CISO knowledge base."
+     "use": "Password management and credential storage solution. Secures and manages organizational passwords and secrets."
     },
     {
      "id": null,
      "as_declared": "Clickhouse",
      "provider": "Clickhouse",
      "certified": false,
-     "use": "Risk operations centre data warehouse."
+     "use": "For the risk operations centre data warehouse"
+    },
+    {
+     "id": null,
+     "as_declared": "FleetDM",
+     "provider": "FleetDM",
+     "certified": false,
+     "use": "Provides open-source endpoint management and security monitoring powered by osquery. Enables security and IT operations teams to track asset inventory, query device states, and maintain real-time compliance across laptops, servers, and cloud infrastructure."
+    },
+    {
+     "id": null,
+     "as_declared": "Humi (by Employment Hero)",
+     "provider": "Humi (by Employment Hero)",
+     "certified": false,
+     "use": "Provides a cloud-based human resources information system (HRIS), payroll, and benefits administration platform built specifically for Canadian businesses (acquired by Employment Hero in 2025). Enables organizations to centralize employee records, automate compliant payroll processing and tax remittances across provinces, manage recruiting and onboarding workflows, and track time, attendance, and performance."
+    },
+    {
+     "id": null,
+     "as_declared": "PostHog",
+     "provider": "PostHog",
+     "certified": false,
+     "use": "Product analytics and feature management platform. Tracks user behavior, A/B testing, and product insights."
+    },
+    {
+     "id": null,
+     "as_declared": "PropelAuth",
+     "provider": "PropelAuth",
+     "certified": false,
+     "use": "Authentication and user management for B2B applications. Provides multi-tenant auth, SSO, and user provisioning."
     }
    ],
    "used_by": [
@@ -22964,7 +22960,7 @@
      "id": "FR1805751477",
      "as_declared": "FR1805751477",
      "certified": true,
-     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI at location global (not US-only) in a peer Google Cloud project, specbook-production, outside Assured Workloads. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. It does not handle federal customer data. A founder-run project-clone tool is built to copy a production project into the founder's local development environment on their laptop for debugging, not into this project (a full clone does not check that its object store is local), so a founder's laptop may hold customer content of organizations not in CUI mode. Specset enables CUI mode on any tenant provisioned for a federal customer before federal content is uploaded; the clone tool refuses any organization in CUI mode, for a full clone since 2026-10-12 and for a re-copy of an already-cloned project's files since 2026-10-13, and no organization now in CUI mode has been cloned. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project.",
+     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI at location global (not US-only) in a peer Google Cloud project, specbook-production, outside Assured Workloads, with location us in the same project as the fallback for their embeddings. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. It does not handle federal customer data. A founder-run project-clone tool is built to copy a production project into the founder's local development environment on their laptop for debugging, not into this project (a full clone does not check that its object store is local), so a founder's laptop may hold customer content of organizations not in CUI mode. Specset enables CUI mode on any tenant provisioned for a federal customer before federal content is uploaded; the clone tool refuses any organization in CUI mode, for a full clone since 2026-10-12 and for a re-copy of an already-cloned project's files since 2026-10-13, and no organization now in CUI mode has been cloned. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project.",
      "resolved": "id",
      "listed": true
     },
@@ -23044,7 +23040,7 @@
      "as_declared": "Google Generative AI (AI Studio)",
      "provider": "Google LLC",
      "certified": false,
-     "use": "Gemini API path outside the Google Cloud FedRAMP boundary, used as the embedding provider for organizations not in CUI mode; prompts may include customer document text. Never used for organizations in CUI mode, whose embeddings run on Vertex AI in the Assured Workloads project. Retirement is planned before the Class C application."
+     "use": "Gemini API path outside the Google Cloud FedRAMP boundary. Retired on 2026-11-24: the application no longer calls it, and that day its key was removed from the application's secrets and its hostname from the egress allow-list. It was the embedding provider for organizations not in CUI mode until 2026-11-20, when their embeddings moved to Vertex AI (commercial route, project specbook-production), and from then until its retirement a monitored fallback that served no call; it last received text on 2026-11-20. Prompts could include customer document text, which Google may retain for up to 55 days, so this entry stays listed until about 2027-01-14. Embedding calls for an organization in CUI mode took the assured Vertex AI route in the Assured Workloads project; since 2026-10-21 a call with no organization in its context has too."
     },
     {
      "id": null,
@@ -26262,6 +26258,147 @@
      "provider": "Cloudflare, Inc.",
      "certified": false,
      "use": "Zendesk's edge proxy layer. Performs DNS, TLS termination, WAF, and rate limiting for customer traffic."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2705661903": {
+   "built_on": [
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
+     "use": "AWS US East: compute, networking, and security monitoring for all production workloads (EC2, ECS, VPC, Application Load Balancer, Inspector, GuardDuty, CloudWatch).",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1805751477",
+     "as_declared": "FR1805751477",
+     "certified": true,
+     "use": "Google Cloud Platform: data layer hosting for the Atlas dataset (BigQuery, Cloud Storage).",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Red Hat 3scale API Management",
+     "provider": "Red Hat, Inc.",
+     "certified": false,
+     "use": "API management and authentication layer."
+    },
+    {
+     "id": null,
+     "as_declared": "Zuplo",
+     "provider": "Zuplo, Inc.",
+     "certified": false,
+     "use": "API gateway and authentication layer."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2705661910": {
+   "built_on": [
+    {
+     "id": "FR2000863987",
+     "as_declared": "FR2000863987",
+     "certified": true,
+     "use": "Cloudflare (Cloudflare for Government, for gov workloads only): hosts the Workers, D1, R2, DNS, tunnels, and staff access for the whole platform.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1206081364",
+     "as_declared": "F1206081364",
+     "certified": true,
+     "use": "Google Workspace: provides staff sign-in (SSO), email, documents, and Calendar.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "FR1812058188",
+     "certified": true,
+     "use": "GitHub (GitHub Enterprise Cloud, for gov workloads only): hosts source code, Actions CI/CD, and deploy secrets.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2230252267",
+     "as_declared": "FR2230252267",
+     "certified": true,
+     "use": "Slack (GovSlack, for gov workloads only): receives internal deal-room alerts and the chat transcript mirror.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Hugging Face",
+     "provider": "Hugging Face",
+     "certified": false,
+     "use": "Distributes model weights to machines."
+    },
+    {
+     "id": null,
+     "as_declared": "npm",
+     "provider": "npm",
+     "certified": false,
+     "use": "Publishes the CLI package."
+    },
+    {
+     "id": null,
+     "as_declared": "Anthropic Claude",
+     "provider": "Anthropic",
+     "certified": false,
+     "use": "Chat assistant requests are routed to Claude via OpenRouter."
+    },
+    {
+     "id": null,
+     "as_declared": "OpenRouter",
+     "provider": "OpenRouter",
+     "certified": false,
+     "use": "Routes chat-assistant requests to the AI model provider, Anthropic."
+    },
+    {
+     "id": null,
+     "as_declared": "Telegram",
+     "provider": "Telegram",
+     "certified": false,
+     "use": "Sends chat-assistant messages to users."
+    },
+    {
+     "id": null,
+     "as_declared": "Stripe",
+     "provider": "Stripe, Inc.",
+     "certified": false,
+     "use": "Handles hosted checkout and payment rails for machine purchases and invoices."
+    },
+    {
+     "id": null,
+     "as_declared": "BILL",
+     "provider": "BILL (Bill.com)",
+     "certified": false,
+     "use": "Handles hosted checkout and payment rails for machine purchases and invoices."
+    },
+    {
+     "id": null,
+     "as_declared": "Airwallex",
+     "provider": "Airwallex",
+     "certified": false,
+     "use": "Handles hosted checkout and payment rails for machine purchases and invoices."
+    },
+    {
+     "id": null,
+     "as_declared": "Coinbase",
+     "provider": "Coinbase",
+     "certified": false,
+     "use": "Handles hosted checkout and payment rails for machine purchases and invoices."
     }
    ],
    "used_by": [],
