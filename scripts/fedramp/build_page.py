@@ -29,7 +29,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 PMO = "Federal Risk and Authorization Management Program"
@@ -744,6 +744,13 @@ h1{margin:0}
 .cls-val .pc.zero{color:var(--gap)}
 .cls-val .of{font-size:var(--t-small);color:var(--ink-soft)}
 @media (max-width:640px){.cls-row{grid-template-columns:1fr auto}.cls-row .track{grid-column:1/-1;grid-row:2}}
+details.more{margin:var(--s-3) 0 0;border-top:1px solid var(--rule)}
+details.more>summary{cursor:pointer;padding:var(--s-2) 0;font-size:var(--t-small);font-weight:600;color:var(--ink);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";display:inline-block;width:0;height:0;margin:0 .55em .1em 0;border-left:.4em solid currentColor;border-top:.3em solid transparent;border-bottom:.3em solid transparent;transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more>summary:hover{color:var(--referent)}
+#buyers .pn{color:var(--ink-soft);font-size:var(--t-micro);font-weight:400}
 h3.sub{font-size:var(--t-body);margin:var(--s-4) 0 var(--s-2)}
 .fill.grc{background:var(--gap)}
 .track.grc{background:var(--manual-fill);border-color:var(--rule-strong)}
@@ -979,6 +986,43 @@ def legend_swatch(kind: str) -> str:
         return '<svg width="10" height="14" aria-hidden="true"><line x1="5" x2="5" y1="0" y2="14" class="recert"/></svg>'
     return (f'<svg width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" '
             f'class="{kind}"/></svg>')
+
+
+def fold(summary: str, inner: str) -> str:
+    """Long tables and lists start collapsed; the figure's headline numbers and chart stay visible."""
+    return f'<details class="more"><summary>{summary}</summary>{inner}</details>'
+
+
+def sam_section(sam: dict | None) -> str:
+    """What buyers ask for: SAM.gov notices that cite FedRAMP, from the solicitations tracker's data."""
+    if not sam or not sam.get("ok") or not sam.get("periods"):
+        return ""
+    since = fmt_date(sam["since"])
+    rows = ""
+    for p in sam["periods"]:
+        label = f'<a href="{esc(p["source"])}">{esc(p["label"])}</a>' if p["source"] else esc(p["label"])
+        note = f'<div class="pn">{esc(p["note"])}</div>' if p["note"] else ""
+        bold = ' style="font-weight:600"' if p["start"] == sam["since"] else ""
+        rows += (f'<tr{bold}><td>{label}{note}</td>'
+                 f'<td class="n">{fmt_date(p["start"])} – {fmt_date(p["last"])}{" (so far)" if p["open"] else ""}</td>'
+                 f'<td class="n">{p["fr"]}</td><td class="n">{p["fr"] * 30 / p["days"]:.1f}</td>'
+                 f'<td class="n">{p["lvl"]}</td><td class="n">{p["x"]}</td></tr>')
+    table = ('<div class="tbl"><table><thead><tr><th>Period</th><th class="n">Dates</th><th class="n">Cite FedRAMP</th>'
+             '<th class="n">Cite FedRAMP per 30 days</th><th class="n">Name a level</th><th class="n">Mention 20x</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div>')
+    return f"""<section class="fig wide" id="buyers">
+      <h2>What buyers ask for</h2>
+      <div class="big">
+        <div><span class="num">{sam["fr"]}</span><span class="lbl">SAM.gov opportunities citing FedRAMP since {since}</span></div>
+        <div><span class="num{" gap" if sam["x"] == 0 else ""}">{sam["x"]}</span><span class="lbl">of them mention 20x</span></div>
+        <div><span class="num">{sam["lvl"]}</span><span class="lbl">name an impact level, most often {esc(sam["top_level"])}</span></div>
+      </div>
+      <p class="note">Contract opportunities on SAM.gov whose notice text cites FedRAMP, since {since}, when 20x became obtainable at Moderate; the latest notice in the data was posted {fmt_date(sam["last"])}. Notices are grouped into opportunities, and each opportunity is counted under the strongest language any of its notices used. This is what agencies write into solicitations, not what they have authorized.</p>
+      {fold("Before and after, by FedRAMP milestone", table)}
+      <p class="note" style="margin-top:var(--s-3)"><a href="/fedramp-solicitations/">Every opportunity, the wording used and the full method</a></p>
+      <div class="prov"><span><b>Source</b> SAM.gov Contract Opportunities, data generated {fmt_date(sam["as_of"])}</span><span><b>Basis</b> {sam["all"]["fr"]:,} opportunities citing FedRAMP since {fmt_date(sam["start"])}</span></div>
+    </section>
+"""
 
 
 def prov(a: dict, digest: str, basis: str) -> str:
@@ -1480,6 +1524,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         <thead><tr><th>Product</th><th>Track</th><th>Status when last seen</th><th class="n">Authorized</th><th class="n">Agencies</th><th class="n">Last seen</th></tr></thead>
         <tbody>{rows_rm}</tbody>
       </table></div>""" if rm else "")
+        main_tbl = fold(f'Show the {len(rm)} removed {"listing" if len(rm) == 1 else "listings"}', main_tbl) if rm else ""
 
         def why(r):
             if r["kind"] == "superseded":
@@ -1509,12 +1554,11 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             if n_tr:
                 parts.append(f'<b>Brief appearance ({n_tr}):</b> the listing was not in the export when tracking began and was gone again within {TRANSIENT_DAYS} days. Most are "In Process" records whose last recorded update is years old.')
             rows_o = "".join(rm_row(r, f'<td>{why(r)}</td>') for r in sorted(other, key=lambda r: (r["kind"], r["product"].lower())))
-            other_html = f"""<h3>Not counted as removals ({len(other)})</h3>
-      <p class="note">These listings are missing from the current export but are not counted as removals. {" ".join(parts)} The export does not say why a listing appears or is withdrawn, and this page does not infer either; open a row's history for the evidence.</p>
+            other_html = fold(f"Not counted as removals ({len(other)})", f"""<p class="note">These listings are missing from the current export but are not counted as removals. {" ".join(parts)} The export does not say why a listing appears or is withdrawn, and this page does not infer either; open a row's history for the evidence.</p>
       <div class="tbl"><table>
         <thead><tr><th>Product</th><th>Track</th><th>Status when last seen</th><th class="n">Authorized</th><th class="n">Agencies</th><th>Why not counted</th><th class="n">Last seen</th></tr></thead>
         <tbody>{rows_o}</tbody>
-      </table></div>"""
+      </table></div>""")
 
         removed_html = f"""<section class="fig wide" id="removed">
       <h2>Removed from the marketplace</h2>
@@ -1619,23 +1663,22 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         <thead><tr><th>Agency</th><th>20x products it relies on</th><th class="n">20x ATOs</th><th class="n">Traditional ATOs</th></tr></thead>
         <tbody>{adopter_rows or '<tr><td colspan="4">No agency other than the FedRAMP PMO is listed on any 20x product.</td></tr>'}</tbody>
       </table></div>
-      <h3 class="sub">The ten heaviest users of traditional FedRAMP</h3>
-      <div class="tbl"><table>
+      {fold("The ten heaviest users of traditional FedRAMP", f'''<div class="tbl"><table>
         <thead><tr><th>Agency</th><th class="n">Traditional ATOs</th><th class="n">20x ATOs</th></tr></thead>
         <tbody>{top_rows}</tbody>
-      </table></div>
+      </table></div>''')}
       {prov(a, digest, "Agencies listed on FedRAMP Certified products; each agency counted once per product")}
     </section>
 
+    {sam_section(a.get("sam"))}
     <section class="fig wide" id="grc-share">
       <h2>How much of 20x is GRC tooling</h2>
       <p class="note">Share of products that are governance, risk and compliance tools, counted two ways. The <b>self-declared tag</b> is the "Governance, Risk, and Compliance (GRC)" business category providers choose for their own marketplace listing; it applies to both tracks the same way. The <b>classification feed</b> is a separately maintained list of providers whose product is compliance automation (feed data as of {fmt_date(a["grc_date"])}); it catches vendors that did not tag themselves, and is applied here to authorized 20x products only.{carry_note}</p>
       <div class="cls">{grc_rows}</div>
-      <h3 class="sub">Authorized 20x products counted as GRC, by either method</h3>
-      <div class="list tbl" data-filter><table>
+      {fold("Authorized 20x products counted as GRC, by either method", f'''<div class="list tbl" data-filter><table>
         <thead><tr><th>Product</th><th class="hide-sm">Provider</th><th class="n" data-sort data-sort-on="1">Authorized</th><th class="ck">Self-tagged</th><th class="ck">Classified</th><th class="n">Agencies</th></tr></thead>
         <tbody>{grc_prod_rows}</tbody>
-      </table></div>
+      </table></div>''')}
       {prov(a, digest, f'business categories each provider chose for its listing; GRC classification feed, {fmt_date(a["grc_date"])}')}
     </section>
 
@@ -1646,9 +1689,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <p class="note">One block per authorized GRC product, on a common scale. Filled blocks have at least one agency ATO; open blocks have none. A traditional agency-path authorization has a sponsoring agency by definition, so that row is filled by construction. Hover a block for the product.</p>
       <div class="legend"><span>{legend_swatch("sb-has")}With an agency ATO</span><span>{legend_swatch("sb-none")}No agency ATO</span></div>
       <div class="sbs gbwrap">{grc_by_type()}</div>
-      <h3 class="sub">Every GRC product, one square per agency ATO</h3>
-      <p class="note">Hover a square for the agency.</p>
-      <div class="tracks">{grc_track_html}</div>
+      {fold("Every GRC product, one square per agency ATO", f'''<p class="note">Hover a square for the agency.</p>
+      <div class="tracks">{grc_track_html}</div>''')}
       {prov(a, digest, f'FedRAMP Certified products from providers in the GRC classification feed, {fmt_date(a["grc_date"])}')}
     </section>
 
@@ -1680,10 +1722,10 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         <div><span class="num">{len(ua)}</span><span class="lbl">authorized 20x products list no recognized assessor</span></div>
       </div>
       <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. For listings still in process the name is the provider's own statement and can change before authorization. "With agency ATO" excludes the FedRAMP PMO.</p>
-      <div class="list tbl" data-filter><table>
+      {fold("Every assessor and the products it assessed", f'''<div class="list tbl" data-filter><table>
         <thead><tr><th>3PAO</th><th class="n" data-sort data-sort-type="num" data-sort-on="-1">20x authorized</th><th class="n">With agency ATO</th><th class="n" data-sort data-sort-type="num">GRC-vendor clients</th><th class="n" data-sort data-sort-type="num">In process</th><th class="hide-sm">Authorized products</th></tr></thead>
         <tbody>{asr_rows or '<tr><td colspan="6">No 20x listing names a recognized assessor.</td></tr>'}</tbody>
-      </table></div>
+      </table></div>''')}
       {asr_note_html}
       {prov(a, digest, asr_basis)}
     </section>
@@ -1711,20 +1753,20 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     <section class="fig wide" id="list">
       <h2>All authorized 20x products</h2>
       <p class="note">Products with an agency ATO first, then by authorization date.</p>
-      <div class="list tbl" data-filter><table>
+      {fold(f'Show all {len(list_rows)} products', f'''<div class="list tbl" data-filter><table>
         <thead><tr><th class="n" data-sort="Agency ATO first">Authorized</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Track</th><th class="hide-sm">Class</th><th class="hide-sm">Impact</th><th class="n">Agencies</th><th class="hide-sm">Which</th><th class="hide-sm">Assessor</th></tr></thead>
         <tbody>{"".join(list_rows)}</tbody>
-      </table></div>
+      </table></div>''')}
       {prov(a, digest, "20x and 20x Pilot products with FedRAMP Certified status")}
     </section>
 
     <section class="fig wide" id="pipeline-list">
       <h2>Every listing in the 20x queue</h2>
       <p class="note">The {a["pipeline"]["n"]} listings on the 20x track that are in intake or review{f", plus the {n_amb_rows} intake listings the marketplace labels traditional with no sponsoring agency" if n_amb_rows else ""}. Newest first by the date each entered the process. Class and impact level are not set on any listing until authorization, so they are left out.</p>
-      <div class="list tbl" data-filter><table>
+      {fold(f'Show all {len(pipe_rows)} listings', f'''<div class="list tbl" data-filter><table>
         <thead><tr><th class="n" data-sort data-sort-on="-1">Entered</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Marketplace label</th><th class="hide-sm">Status</th><th class="hide-sm">Assessor</th><th class="hide-sm">Notes</th></tr></thead>
         <tbody>{"".join(pipe_rows)}</tbody>
-      </table></div>
+      </table></div>''')}
       {prov(a, digest, f"{n_pipe} listings: 20x not yet certified, excluding Legacy FedRAMP Ready, plus traditional-labeled Initial Implementation listings with no agency")}
     </section>
   </div>
@@ -1756,6 +1798,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
 </main>
 {NAV_JS}
 {FILTER_JS}
+{FOLD_JS}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "bbb997af2e1e46c4bfc0f95ebff155db"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -2190,6 +2233,21 @@ def find_removed(raw_dir: Path, current: Path, products: list[dict], grc: set[st
 FEATURE_START = "<!-- 20x-feature:start (generated by scripts/fedramp/build_page.py; do not edit by hand) -->"
 FEATURE_END = "<!-- 20x-feature:end -->"
 
+FOLD_JS = """<script>
+(function () {
+  function openTo(id) {
+    var el = id && document.getElementById(id);
+    for (; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+  }
+  openTo(decodeURIComponent(location.hash.slice(1)));
+  window.addEventListener('hashchange', function () { openTo(decodeURIComponent(location.hash.slice(1))); });
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('details.more'), function (d) { d.open = true; });
+  });
+})();
+</script>"""
+
+
 FILTER_JS = """<script>
 (function () {
   function vals(td) {
@@ -2563,20 +2621,37 @@ def sam_stats(path: Path | None, today: str) -> dict | None:
         return bad(f"SAM.gov data is more than three weeks old (generated {as_of or 'unknown'})", as_of)
     rank = {b: i for i, b in enumerate(d["buckets"])}
     since = d.get("post20x") or "2026-08-31"
-    opps = {}
-    for r in d["rows"]:
-        n = dict(zip(d["fields"], r))
-        if n["PostedDate"] < since or n["Bucket"] not in rank:
-            continue
-        o = opps.setdefault(n["OpportunityKey"], {"b": n["Bucket"], "lv": set()})
-        if rank[n["Bucket"]] < rank[o["b"]]:
-            o["b"] = n["Bucket"]
-        o["lv"] |= {x for x in (n["FedRAMPLevels"] or "").split(";") if x}
-    fr = [o for o in opps.values() if o["b"].startswith("FedRAMP")]
-    lv = Counter(x for o in fr for x in o["lv"])
-    return {"ok": True, "why": "", "as_of": as_of, "since": since, "fr": len(fr),
-            "lvl": sum(1 for o in fr if o["lv"]), "x": sum(1 for o in fr if o["b"] == "FedRAMP 20x"),
-            "top_level": (lv.most_common(1)[0][0].capitalize() if lv else "")}
+    notices = [dict(zip(d["fields"], r)) for r in d["rows"]]
+    notices = [n for n in notices if n["Bucket"] in rank]
+
+    def count(lo: str, hi: str = "9999-12-31") -> dict:
+        opps = {}
+        for n in notices:
+            if not (lo <= n["PostedDate"] < hi):
+                continue
+            o = opps.setdefault(n["OpportunityKey"], {"b": n["Bucket"], "lv": set()})
+            if rank[n["Bucket"]] < rank[o["b"]]:
+                o["b"] = n["Bucket"]
+            o["lv"] |= {x for x in (n["FedRAMPLevels"] or "").split(";") if x}
+        fr = [o for o in opps.values() if o["b"].startswith("FedRAMP")]
+        return {"fr": len(fr), "lvl": sum(1 for o in fr if o["lv"]), "x": sum(1 for o in fr if o["b"] == "FedRAMP 20x"),
+                "sig": sum(1 for o in opps.values() if o["b"] != "Cloud/SaaS, no framework"),
+                "levels": Counter(x for o in fr for x in o["lv"])}
+
+    last = max(n["PostedDate"] for n in notices)
+    per = [p for p in (d.get("periods") or []) if p.get("start") and p["start"] <= as_of]
+    periods = []
+    for i, p in enumerate(per):
+        end = per[i + 1]["start"] if i + 1 < len(per) else "9999-12-31"
+        # same end date as /fedramp-solicitations/: the day before the next period, or the data date if still open
+        last_day = as_of if end > as_of else (datetime.fromisoformat(end) - timedelta(days=1)).strftime("%Y-%m-%d")
+        days = max(1, (datetime.fromisoformat(last_day) - datetime.fromisoformat(p["start"])).days + 1)
+        periods.append({**{k: p.get(k, "") for k in ("label", "note", "source", "start")},
+                        "last": last_day, "days": days, "open": end > as_of, **count(p["start"], end)})
+    w = count(since)
+    return {"ok": True, "why": "", "as_of": as_of, "since": since, "last": last, "fr": w["fr"], "lvl": w["lvl"],
+            "x": w["x"], "sig": w["sig"], "top_level": (w["levels"].most_common(1)[0][0].capitalize() if w["levels"] else ""),
+            "all": count(d.get("startDate") or "0000"), "start": d.get("startDate") or "", "periods": periods}
 
 
 def inject_feature(target: Path, html_: str) -> bool:
@@ -2752,13 +2827,13 @@ def main() -> None:
     a["tracking_since"] = snapshot_date(snaps[0]) if snaps else ""
 
     built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    a["sam"] = sam_stats(args.sam_data, built[:10])
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "index.html").write_text(render(a, digest, built, read_nav(args.nav_source)), encoding="utf-8")
     write_csv(a, args.out / "20x-products.csv")
     write_pipeline_csv(a, args.out / "20x-pipeline.csv")
     write_og_card(a, args.out / "og.png")
     if args.feature_target:
-        a["sam"] = sam_stats(args.sam_data, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
         inject_feature(args.feature_target, render_feature(a, args.carousel_store, args.carousel_held))
     if args.history:
         update_history(a, digest, args.history)
