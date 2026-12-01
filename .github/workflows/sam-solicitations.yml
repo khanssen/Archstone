@@ -1,0 +1,63 @@
+name: SAM.gov solicitations page
+# Copies the SAM.gov tracker's data (khanssen/sam-fedramp-tracker, refreshed Mondays at 11:17 UTC) into
+# /fedramp-solicitations/, rebuilds the page in the site's layout, and redeploys. build_sam_page.py refuses
+# data that lacks the page's fields, has far fewer rows, or is older than the published copy; the job then
+# fails and nothing is published.
+
+on:
+  schedule:
+    - cron: "47 13 * * 1"   # Mondays, 2.5 hours after the tracker's run
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/sam/**", ".github/workflows/sam-solicitations.yml"]
+
+permissions:
+  contents: write
+  actions: write   # start the Pages deploy (pushes made with GITHUB_TOKEN don't trigger it)
+
+concurrency:
+  group: sam-solicitations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download the tracker's data
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/data.json" \
+            https://raw.githubusercontent.com/khanssen/sam-fedramp-tracker/main/docs/data.json
+
+      - name: Build the page
+        run: python scripts/sam/build_sam_page.py --data "$RUNNER_TEMP/data.json" --nav-source index.html --out fedramp-solicitations
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- fedramp-solicitations; then
+            echo "No change."; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          GEN=$(python -c "import json;print(json.load(open('fedramp-solicitations/data.json'))['generated'][:10])")
+          git add fedramp-solicitations
+          git commit -m "SAM.gov solicitations data $GEN"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git pull --rebase origin main; sleep $((attempt * 5))
+          done
+          echo "::error::Could not push after 3 attempts."; exit 1
+
+      - name: Deploy site
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
