@@ -2402,12 +2402,15 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
         add("share", share(n_dated, len(tw_cert)) >= .9, "certified dates missing on 20x listings",
             lambda: (frac, "new FedRAMP authorizations came through 20x", "Share of new authorizations", N,
                      f'{ns["20x"]} of the {tot_new} products authorized since {first} took the 20x route.', "compare", ""))
-    # 6. Class C (the class FedRAMP's data pairs with Moderate).
+    # 6. Class C. Classes are not impact levels (CR26: "Agencies should not treat Certification Classes as
+    # one-for-one replacements for Low, Moderate, or High impact levels"), so the card states the class only.
     cc = a["x20_class_c"]
+    class_top = "the highest class any 20x product holds" if not any(r["cls"] == "Class D" for r in tw_cert) else "one of the upper classes"
     add("class_c", share(a["x20_classed"], len(tw_cert)) >= .8 and bool(cc), "class missing on many 20x listings",
-        lambda: (str(len(cc)), "20x authorizations at Class C", "Beyond Low", N,
-                 f'{len(cc)} of the {len(tw_cert)} authorized 20x products hold Class C, the class FedRAMP\'s records pair with '
-                 f'Moderate impact. {sum(1 for r in cc if r["pilot"])} of them were first authorized in the pilot.', "by-class", ""))
+        lambda: (str(len(cc)), "20x authorizations at Class C", "Highest class issued", N,
+                 f'{len(cc)} of the {len(tw_cert)} authorized 20x products hold Class C, {class_top}. '
+                 f'{sum(1 for r in cc if r["pilot"])} of them were first authorized in the pilot. '
+                 'FedRAMP says a class indicates the level of assurance, not an impact level.', "by-class", ""))
     # 7. Agency adopters. Agencies whose only 20x ATO FedRAMP no longer publishes are marked *.
     ad = a["agency_adopters"]
     def kept_only(d):
