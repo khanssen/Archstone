@@ -180,6 +180,7 @@ jobs:
             --feature-target fedramp.html \
             --carousel-store data/fedramp/carousel.json \
             --carousel-held "$RUNNER_TEMP/carousel-held.md" \
+            --sam-data fedramp-solicitations/data.json \
             --checked "$CHECKED"
 
       - name: Note carousel cards held back

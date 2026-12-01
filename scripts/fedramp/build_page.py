@@ -2359,10 +2359,10 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
     open_rows = [d for d in a["tl_rows"] if not d["r"]["pilot"]]
     dated_ok = share(coh["open_n"], coh["open_n"] + sum(1 for r in tw_cert if not r["pilot"] and not r["tl"]["start"])) >= .8
     SRC = "FedRAMP Marketplace export"
-    cards = []   # (key, ok, reason, builder) ; builder returns (big, sub, title, tone, body, anchor, src_note)
+    cards = []   # (key, ok, reason, builder, where) ; builder returns (big, sub, title, tone, body, anchor, src_note)
 
-    def add(key, ok, reason, build):
-        cards.append((key, ok, reason, build))
+    def add(key, ok, reason, build, page=None, src=SRC, as_of=None):
+        cards.append((key, ok, reason, build, {"page": page or PAGE_PATH, "src": src, "as_of": as_of or a["snapshot"]}))
 
     # 1. Time to authorization, counted so that products still waiting count.
     add("time", dated_ok and coh["n"] >= 10, "status history missing on many 20x listings, or fewer than 10 listings old enough",
@@ -2472,18 +2472,41 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
                      + ' Listings re-issued under a new marketplace ID are not counted.',
                      "removed", ""))
 
+    # 13-14. What buyers ask for: SAM.gov notices since 20x Moderate became obtainable. These link to the
+    # solicitations page and carry their own source and date.
+    sam = a.get("sam")
+    if sam is not None:
+        sam_ok = sam["ok"] and sam["fr"] >= 20
+        sam_why = sam["why"] or "fewer than 20 opportunities citing FedRAMP since the window opened"
+        since = fmt_date(sam["since"])
+        sam_kw = dict(page="/fedramp-solicitations/", src="SAM.gov Contract Opportunities", as_of=sam["as_of"])
+        add("sam_20x", sam_ok, sam_why,
+            lambda: (f'{sam["x"]} of {sam["fr"]}', "SAM.gov opportunities citing FedRAMP mention 20x", "What buyers ask for",
+                     A if sam["x"] == 0 else N,
+                     f'Since {since}, when 20x became obtainable at Moderate, {sam["fr"]} contract opportunities on SAM.gov '
+                     f'cited FedRAMP in the notice text. '
+                     + ("None mentioned 20x." if sam["x"] == 0 else f'{sam["x"]} mentioned 20x.'),
+                     "since-20x", ""), **sam_kw)
+        add("sam_level", sam_ok, sam_why,
+            lambda: (f'{sam["lvl"]} of {sam["fr"]}', "name a FedRAMP impact level", "How buyers word it", N,
+                     f'Of the {sam["fr"]} SAM.gov opportunities citing FedRAMP in the notice text since {since}, '
+                     f'{sam["lvl"]} named an impact level, most often {sam["top_level"]}. '
+                     f'The other {sam["fr"] - sam["lvl"]} asked for FedRAMP without saying which.',
+                     "since-20x", ""), **sam_kw)
+
     store = {}
     if store_path and store_path.exists():
         store = json.loads(store_path.read_text(encoding="utf-8")).get("cards", {})
     held, slides = [], []
-    for key, ok, reason, build in cards:
+    for key, ok, reason, build, where in cards:
         if ok:
             big, sub, title, tone, body, anchor, note = build()
-            store[key] = {"as_of": a["snapshot"], "slide": [big, sub, title, tone, body, anchor, note]}
-            slides.append((big, sub, title, tone, body, anchor, note, a["snapshot"], False))
+            store[key] = {"as_of": where["as_of"], "slide": [big, sub, title, tone, body, anchor, note],
+                          "page": where["page"], "src": where["src"]}
+            slides.append((big, sub, title, tone, body, anchor, note, where["as_of"], False, where["page"], where["src"]))
         elif key in store:
             v = store[key]
-            slides.append((*v["slide"], v["as_of"], True))
+            slides.append((*v["slide"], v["as_of"], True, v.get("page", where["page"]), v.get("src", where["src"])))
             held.append({"card": key, "reason": reason, "showing": v["as_of"]})
         else:
             held.append({"card": key, "reason": reason, "showing": None})
@@ -2498,9 +2521,9 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
     a["cards_held"] = [h["card"] for h in held]
 
     items = []
-    page = PAGE_PATH
-    for i, (big, sub, title, tone, body, anchor, note, when, was_held) in enumerate(slides):
-        src = f'{SRC} · as of {fmt_date(when)}' + (' · not updated since: the current export lacks the data' if was_held else '')
+    for i, (big, sub, title, tone, body, anchor, note, when, was_held, page, source) in enumerate(slides):
+        src = f'{source} · as of {fmt_date(when)}' + ((' · not updated since: the current export lacks the data' if source == SRC else
+                                                      ' · not updated since: the current data fails its check') if was_held else '')
         items.append(
             f'<div class="x20-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(slides)}">'
             f'<div class="x20-big{" " + tone if tone else ""}">{esc(big)}<small>{esc(sub)}</small></div>'
@@ -2518,8 +2541,42 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
             f'<div class="x20-nav"><button type="button" data-prev aria-label="Previous figure">Previous</button>'
             f'<button type="button" data-next aria-label="Next figure">Next</button></div></div>\n'
             f'  </div>\n'
-            f'  <p class="x20-more"><a href="{page}">All of the 20x adoption data, with method notes and a CSV download</a></p>\n'
+            f'  <p class="x20-more"><a href="{PAGE_PATH}">All of the 20x adoption data, with method notes and a CSV download</a></p>\n'
             f'</section>\n{CAROUSEL_JS}\n{FEATURE_END}')
+
+
+def sam_stats(path: Path | None, today: str) -> dict | None:
+    """Figures for the SAM.gov carousel cards, counted the way /fedramp-solicitations/ counts them: notices
+    posted on or after the tracker's post-20x date, grouped into opportunities, each opportunity taking the
+    strongest language any of its notices used. Returns ok=False with a reason when the data can't be trusted."""
+    if not path:
+        return None
+    bad = lambda why, as_of="": {"ok": False, "why": why, "as_of": as_of, "since": "", "fr": 0, "lvl": 0, "x": 0, "top_level": ""}
+    if not path.exists():
+        return bad("SAM.gov data file missing")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    as_of = (d.get("generated") or "")[:10]
+    need = {"Bucket", "FedRAMPLevels", "PostedDate", "OpportunityKey"}
+    if need - set(d.get("fields") or []) or not d.get("rows") or not d.get("buckets"):
+        return bad("SAM.gov data lacks the fields the cards read", as_of)
+    if not as_of or (datetime.fromisoformat(today) - datetime.fromisoformat(as_of)).days > 21:
+        return bad(f"SAM.gov data is more than three weeks old (generated {as_of or 'unknown'})", as_of)
+    rank = {b: i for i, b in enumerate(d["buckets"])}
+    since = d.get("post20x") or "2026-08-31"
+    opps = {}
+    for r in d["rows"]:
+        n = dict(zip(d["fields"], r))
+        if n["PostedDate"] < since or n["Bucket"] not in rank:
+            continue
+        o = opps.setdefault(n["OpportunityKey"], {"b": n["Bucket"], "lv": set()})
+        if rank[n["Bucket"]] < rank[o["b"]]:
+            o["b"] = n["Bucket"]
+        o["lv"] |= {x for x in (n["FedRAMPLevels"] or "").split(";") if x}
+    fr = [o for o in opps.values() if o["b"].startswith("FedRAMP")]
+    lv = Counter(x for o in fr for x in o["lv"])
+    return {"ok": True, "why": "", "as_of": as_of, "since": since, "fr": len(fr),
+            "lvl": sum(1 for o in fr if o["lv"]), "x": sum(1 for o in fr if o["b"] == "FedRAMP 20x"),
+            "top_level": (lv.most_common(1)[0][0].capitalize() if lv else "")}
 
 
 def inject_feature(target: Path, html_: str) -> bool:
@@ -2652,6 +2709,7 @@ def main() -> None:
     ap.add_argument("--old-feed-20x", type=Path, help="data/fedramp/legacy/20x-old-feed-listings.json")
     ap.add_argument("--carousel-store", type=Path, help="last good version of each carousel card (data/fedramp/carousel.json)")
     ap.add_argument("--carousel-held", type=Path, help="write a Markdown list of carousel cards held back to this file")
+    ap.add_argument("--sam-data", type=Path, help="fedramp-solicitations/data.json, for the SAM.gov carousel cards")
     ap.add_argument("--checked", help="date the marketplace was last checked (YYYY-MM-DD); defaults to the snapshot date")
     args = ap.parse_args()
 
@@ -2700,6 +2758,7 @@ def main() -> None:
     write_pipeline_csv(a, args.out / "20x-pipeline.csv")
     write_og_card(a, args.out / "og.png")
     if args.feature_target:
+        a["sam"] = sam_stats(args.sam_data, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
         inject_feature(args.feature_target, render_feature(a, args.carousel_store, args.carousel_held))
     if args.history:
         update_history(a, digest, args.history)

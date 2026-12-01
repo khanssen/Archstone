@@ -10,7 +10,9 @@
     "Of the 2026-program 20x listings in the process at least 90 days, 12 of 40 were authorized within 90. 28 are still waiting, and none has been authorized after day 89. Pilot listings are left out; the pilot ran to a fixed window.",
     "timeline",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "fastest": {
    "as_of": "2026-11-30",
@@ -22,7 +24,9 @@
     "Files.com went from entering the 20x process to authorization in 22 days.",
     "timeline",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "recent": {
    "as_of": "2026-11-30",
@@ -34,7 +38,9 @@
     "7 products received their first 20x authorization in the 30 days to Nov 30, 2026, none of them from a GRC or compliance-automation vendor. Examples: Pinecone, Linear, IronWiFi Cloud RADIUS and Wi-Fi Authentication Platform.",
     "timeline",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "queue": {
    "as_of": "2026-11-30",
@@ -46,7 +52,9 @@
     "123 cloud products are working toward a 20x authorization, 37 of them added in the last 30 days.",
     "pipeline",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "share": {
    "as_of": "2026-11-30",
@@ -58,7 +66,9 @@
     "41 of the 157 products authorized since Jul 25, 2025 took the 20x route.",
     "compare",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "class_c": {
    "as_of": "2026-11-30",
@@ -70,7 +80,9 @@
     "16 of the 41 authorized 20x products hold Class C, the highest class any 20x product holds. 15 of them were first authorized in the pilot. FedRAMP says a class indicates the level of assurance, not an impact level.",
     "by-class",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "adopters": {
    "as_of": "2026-11-30",
@@ -82,7 +94,9 @@
     "The Election Assistance Commission and the Department of Agriculture rely on 20x products. FedRAMP's earlier data also showed the Department of Veterans Affairs, the heaviest FedRAMP user with 121 traditional ATOs, on one*.",
     "agencies",
     "* FedRAMP published this ATO only in its old marketplace feed and no longer publishes it."
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "pilots": {
    "as_of": "2026-11-30",
@@ -94,7 +108,9 @@
     "21 of the 24 products first authorized in the 20x pilot have no agency ATO on record, a median 360 days after authorization.",
     "timeline",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "ai": {
    "as_of": "2026-11-30",
@@ -106,7 +122,9 @@
     "Providers tag 54 of the 123 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
     "pipeline",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "grc": {
    "as_of": "2026-11-30",
@@ -118,7 +136,9 @@
     "The compliance-automation vendors selling 20x readiness hold 12 20x authorizations. None has an agency customer on it yet.",
     "grc-adoption",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "scale": {
    "as_of": "2026-11-30",
@@ -130,7 +150,9 @@
     "The most relied-on product on the marketplace is Microsoft 365 Government Community Cloud & Supporting Services (Microsoft), with 52 agencies. 40 of the ATOs are kept from FedRAMP's earlier data*.",
     "agencies",
     "* The marketplace export stopped publishing these on November 3, 2026; they are its last published values."
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
   },
   "removed": {
    "as_of": "2026-11-30",
@@ -142,7 +164,37 @@
     "One 20x listing, Lemma (GovCloud), has dropped off the marketplace since tracking began, before authorization. Listings re-issued under a new marketplace ID are not counted.",
     "removed",
     ""
-   ]
+   ],
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export"
+  },
+  "sam_20x": {
+   "as_of": "2026-12-01",
+   "slide": [
+    "0 of 51",
+    "SAM.gov opportunities citing FedRAMP mention 20x",
+    "What buyers ask for",
+    "gap",
+    "Since Aug 31, 2026, when 20x became obtainable at Moderate, 51 contract opportunities on SAM.gov cited FedRAMP in the notice text. None mentioned 20x.",
+    "since-20x",
+    ""
+   ],
+   "page": "/fedramp-solicitations/",
+   "src": "SAM.gov Contract Opportunities"
+  },
+  "sam_level": {
+   "as_of": "2026-12-01",
+   "slide": [
+    "16 of 51",
+    "name a FedRAMP impact level",
+    "How buyers word it",
+    "",
+    "Of the 51 SAM.gov opportunities citing FedRAMP in the notice text since Aug 31, 2026, 16 named an impact level, most often Moderate. The other 35 asked for FedRAMP without saying which.",
+    "since-20x",
+    ""
+   ],
+   "page": "/fedramp-solicitations/",
+   "src": "SAM.gov Contract Opportunities"
   }
  }
 }
