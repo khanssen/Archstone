@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FedRAMP in SAM.gov solicitations | Archstone Security</title>
+<meta name="description" content="How federal contract notices on SAM.gov describe FedRAMP, FedRAMP 20x, FISMA, DoD impact levels and cloud requirements, by FedRAMP milestone. Updated weekly.">
+<link rel="canonical" href="https://www.archstonesecurity.com/fedramp-solicitations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archstone Security">
+<meta property="og:title" content="FedRAMP in SAM.gov solicitations">
+<meta property="og:description" content="What federal solicitations actually ask for: FedRAMP, 20x, impact levels and FISMA in SAM.gov notices. Updated weekly.">
+<meta property="og:url" content="https://www.archstonesecurity.com/fedramp-solicitations/">
+<meta name="data-generated" content="2026-12-01T00:06+00:00">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="preload" href="/font/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:var(--s-6) max(20px,env(safe-area-inset-right,0px)) var(--s-7) max(20px,env(safe-area-inset-left,0px))}
+/* Site navigation: mirrors the Bootstrap header on the rest of the site (css/style.css). */
+.snav{background:linear-gradient(to bottom,#fff 0%,#fff 25%,#bdced7 100%);border-bottom:3px solid #455359;position:relative;z-index:50;font-family:"Fira Sans",sans-serif}
+.snav-in{max-width:1140px;margin:0 auto;padding:0 12px;display:flex;align-items:center;min-height:93px}
+.snav-brand{flex:none;margin-right:16px}
+.snav-brand img{display:block;height:76px;width:auto}
+.snav-list{list-style:none;margin:0;padding:0;display:flex;align-items:stretch}
+.snav-list>li{position:relative;max-width:none}
+.snav-list>li>a,.snav-list>li>button{display:flex;align-items:center;gap:7px;padding:34px 30px;font:700 20px/25px "Fira Sans",sans-serif;color:#455359;background:none;border:0;cursor:pointer;text-decoration:none}
+.snav-list>li>a:hover,.snav-list>li>button:hover{color:#16556f}
+.snav-list>li>button{position:relative}
+.snav .chev{position:absolute;right:11px;top:50%;margin-top:-6px;transition:transform .15s}
+.snav .menu{display:none;position:absolute;left:0;top:100%;min-width:220px;margin:3px 0 0;padding:0;list-style:none;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.25)}
+.snav button[aria-expanded="true"]+.menu{display:block}
+.snav .menu li+li{border-top:1px solid #ececec}
+.snav .menu a{display:block;padding:7px 15px;font:600 15px/25px "Fira Sans",sans-serif;color:#455359;text-decoration:none}
+.snav .menu a:hover{background:#f3f6f8;color:#16556f}
+.snav-toggle{display:none;margin-left:auto;background:none;border:0;padding:8px;color:#455359;cursor:pointer}
+@media (max-width:991px){.snav-list>li>a,.snav-list>li>button{font-size:18px;padding:34px 18px}.snav .chev{right:-1px}}
+@media (max-width:767px){
+  .snav-in{flex-wrap:wrap;min-height:72px}
+  .snav-brand img{height:56px}
+  .snav-toggle{display:block}
+  .snav-list{display:none;flex-basis:100%;flex-direction:column;margin:0;padding-bottom:12px}
+  .snav-toggle[aria-expanded="true"]+.snav-list{display:flex}
+  .snav-list>li>a,.snav-list>li>button{padding:12px 12px;font-size:18px;width:100%}
+  .snav .menu{position:static;box-shadow:none;margin:0 0 6px 12px;background:transparent}
+  .snav .chev{position:static;margin:0}
+}
+.eyebrow{margin:0 0 var(--s-3)}
+.lkup{margin-top:var(--s-5);background:var(--referent-fill);border:1px solid var(--rule);border-left:4px solid var(--referent);border-radius:10px;padding:var(--s-4) var(--s-5);display:grid;gap:var(--s-3)}
+.lkup label{display:grid;gap:var(--s-1);max-width:none}
+.lkup .lkup-q{font-size:var(--t-title);font-weight:600;line-height:1.25;color:var(--ink)}
+.lkup .lkup-sub{font-size:var(--t-lede);color:var(--ink-soft)}
+.lkup div{display:flex;gap:var(--s-2)}
+@media (max-width:560px){.lkup{padding:var(--s-3) var(--s-4)}.lkup .lkup-q{font-size:19px}.lkup div{flex-direction:column}}
+.lkup input{flex:1 1 auto;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper);color:var(--ink)}
+.lkup button{font:inherit;font-size:17px;font-weight:600;padding:12px 22px;border:0;border-radius:8px;background:var(--referent);color:#fff;cursor:pointer;min-height:48px;white-space:nowrap}
+h1{margin:0}
+.lede{font-size:var(--t-lede);color:var(--ink-soft);margin:var(--s-4) 0 0;max-width:none}
+.lede b{color:var(--ink);font-weight:600}
+.intro{font-size:var(--t-lede);color:var(--ink-soft);margin:var(--s-4) 0 0;max-width:none}
+.intro b{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-top:var(--s-4);padding-top:var(--s-3);border-top:1px solid var(--rule);font-size:var(--t-small);color:var(--ink-soft)}
+.meta b{color:var(--ink);font-weight:600}
+.figs{display:grid;gap:var(--s-4);grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s-5)}
+@media (max-width:720px){.figs{grid-template-columns:1fr}}
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:var(--s-4);min-width:0}
+.fig.wide{grid-column:1/-1}
+.fig h2{margin:0 0 var(--s-2)}
+.fig .note{margin:0 0 var(--s-3);color:var(--ink-soft);font-size:var(--t-small);max-width:none}
+.big{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);align-items:flex-start;margin:var(--s-2) 0 var(--s-2)}
+.big div{display:grid;gap:2px}
+.big .num{font-size:var(--t-display);font-weight:600;line-height:1;letter-spacing:-0.02em}
+.big .num.gap{color:var(--gap)}
+.big .lbl{font-size:var(--t-small);color:var(--ink-soft);max-width:22ch}
+.cls{display:grid;gap:var(--s-3);margin:var(--s-2) 0 0}
+.cls-row{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr 13rem;gap:var(--s-2) var(--s-4);align-items:center}
+.cls-row.total{border-top:1px solid var(--rule);padding-top:var(--s-3)}
+.cls-name{font-weight:600}
+.cls-name small{display:block;font-weight:400;font-size:var(--t-small);color:var(--ink-soft)}
+.track{height:28px;background:var(--gap-fill);border:1px solid var(--gap);border-radius:4px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--referent)}
+.cls-val{display:flex;align-items:baseline;gap:var(--s-2);font-variant-numeric:tabular-nums}
+.cls-val .pc{font-size:var(--t-title);font-weight:600;min-width:4.4ch;text-align:right}
+.cls-val .pc.zero{color:var(--gap)}
+.cls-val .of{font-size:var(--t-small);color:var(--ink-soft)}
+@media (max-width:640px){.cls-row{grid-template-columns:1fr auto}.cls-row .track{grid-column:1/-1;grid-row:2}}
+h3.sub{font-size:var(--t-body);margin:var(--s-4) 0 var(--s-2)}
+.fill.grc{background:var(--gap)}
+.track.grc{background:var(--manual-fill);border-color:var(--rule-strong)}
+.cls-row.sep{border-top:1px solid var(--rule);padding-top:var(--s-3)}
+td.ck{text-align:center;font-family:var(--mono)}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-5);margin-top:var(--s-3)}
+@media (max-width:720px){.tracks{grid-template-columns:1fr}}
+.trk h3{margin:0 0 var(--s-1);font-size:var(--t-title)}
+.trk .tot{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);font-size:var(--t-small);color:var(--ink-soft);margin:0 0 var(--s-3);padding-bottom:var(--s-2);border-bottom:1px solid var(--rule-strong)}
+.trk .tot b{font-size:var(--t-lede);color:var(--ink);font-weight:600}
+.trk .tot b.zero{color:var(--gap)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s-3);padding:var(--s-2) 0;border-bottom:1px solid var(--rule)}
+.prow .pn{font-weight:600;font-size:var(--t-small);min-width:0}
+.prow .pn small{display:block;font-weight:400;color:var(--ink-soft)}
+.prow .pc{font-variant-numeric:tabular-nums;font-weight:600;align-self:start}
+.prow .pc.zero{color:var(--gap)}
+.units{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;min-height:14px}
+.u{width:14px;height:14px;border-radius:3px;background:var(--referent)}
+.u.none{width:auto;height:auto;background:none;border:0;font-size:var(--t-micro);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gap)}
+.b-r5{fill:var(--referent)}
+.b-20{fill:var(--gap)}
+.gb .val{font-size:15px;font-weight:600;fill:var(--ink)}
+.gb .val.zero{fill:var(--gap)}
+.gb .glabel{font-size:13px;font-weight:600;fill:var(--ink)}
+.gbwrap{margin-bottom:var(--s-5)}
+.sbs{display:grid;gap:var(--s-3)}
+.sb-row{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr 13rem;gap:var(--s-2) var(--s-4);align-items:center}
+.sb-row.total{border-top:1px solid var(--rule);padding-top:var(--s-3)}
+.sb-track{min-width:0}
+.sb{display:flex;gap:3px;height:34px}
+.sb .seg{flex:1 1 0;border-radius:3px;min-width:0}
+.sb .seg.has,.sb-has{fill:var(--referent);background:var(--referent)}
+.sb .seg.none{background:var(--gap-fill);box-shadow:inset 0 0 0 1.5px var(--gap)}
+.sb-none{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1.5}
+.sb-val{font-size:var(--t-small);color:var(--ink-soft);line-height:1.35}
+.sb-val b{font-size:var(--t-title);color:var(--ink);font-weight:600;margin-right:4px}
+.sb-val .zero{color:var(--gap);font-weight:600}
+.sb-val small{display:block;font-size:var(--t-micro);font-family:var(--mono)}
+@media (max-width:640px){.sb-row{grid-template-columns:1fr auto}.sb-row .sb-track{grid-column:1/-1;grid-row:2}}
+.tl text{font-family:var(--sans)}
+.tl .gridline{stroke:var(--grid);stroke-width:1}
+.tl .today{stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:2 3}
+.tl .tick{fill:var(--ink-soft);font-size:11px}
+.tl .tln{fill:var(--ink);font-size:12px}
+.proc{fill:var(--manual)}
+.r5band{fill:var(--referent-fill)}
+.r5med{stroke:var(--referent);stroke-width:2}
+.tl .r5lab{fill:var(--referent);font-size:12px;font-weight:600}
+.tl .r5sub{fill:var(--referent);font-size:11px}
+.endpt{fill:var(--gap)}
+.endpt.has{fill:var(--referent)}
+.proc.pil{fill:var(--manual-fill);stroke:var(--manual);stroke-width:1}
+.tl .tlg{fill:var(--ink);font-size:12px;font-weight:600;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tl .tlgl{stroke:var(--rule-strong);stroke-width:1}
+.auth{fill:var(--ink)}
+.tail{stroke:var(--gap);stroke-width:2;stroke-dasharray:5 4}
+.tail-has{stroke:var(--referent);stroke-width:3}
+.recert{stroke:var(--ink);stroke-width:2}
+.tl .tlv{fill:var(--gap);font-size:11px;font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.tl .tlv.has{fill:var(--referent)}
+.tl .tlhit{fill:transparent}
+.tl .tlr:hover .tlhit,.tl .tlr:focus .tlhit{fill:var(--ink);fill-opacity:.04}
+.tl .tlr:focus{outline:none}
+.scroll .tl{min-width:760px;display:block}
+.stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--s-3) var(--s-5);margin:var(--s-2) 0 var(--s-3)}
+.stats3 div{display:grid;gap:2px;align-content:start}
+.stats3 .num{font-size:var(--t-display);font-weight:600;line-height:1;letter-spacing:-.02em}
+.stats3 .num small{font-size:var(--t-lede);font-weight:600;margin-left:3px}
+.stats3 .num.gap{color:var(--gap)}
+.stats3 .lbl{font-size:var(--t-small);color:var(--ink-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);font-size:var(--t-small);color:var(--ink-soft);margin:0 0 var(--s-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+svg text{font-family:var(--sans)}
+.scroll{overflow-x:auto}
+.scroll .bars{min-width:560px;display:block}
+.bars .gridline{stroke:var(--grid);stroke-width:1}
+.bars .axis{stroke:var(--rule-strong);stroke-width:1}
+.bars .tick{fill:var(--ink-soft);font-size:11px}
+.bars .tick.yr{font-family:var(--mono)}
+.seg-grc{fill:var(--gap)}
+.seg-other{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
+.seg-agency{fill:var(--referent)}
+.bars .hit{fill:transparent}
+.bars .hit:hover,.bars .hit:focus{fill:var(--ink);fill-opacity:.05;outline:none}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--t-small);background:var(--surface)}
+th{text-align:left;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--rule-strong);padding:var(--s-2) var(--s-2);vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:var(--s-2) var(--s-2);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.zero{color:var(--gap);font-weight:600}
+td.small{font-size:var(--t-small);color:var(--ink-soft)}
+tr.grp td{font-weight:600;color:var(--ink);border-bottom-color:var(--rule-strong);padding-top:var(--s-3)}
+.lg{color:inherit;text-decoration:none;font-weight:600;margin-left:1px;vertical-align:super;font-size:.75em;line-height:0}
+.tag{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.tag.grc{color:var(--gap)}
+.tag.ag{color:var(--referent)}
+.list{max-height:34rem;overflow:auto;border:1px solid var(--rule);border-radius:6px}
+.list th{position:sticky;top:0;background:var(--surface);z-index:1}
+[data-filter] table{min-width:640px}
+[data-filter] .hide-sm{display:table-cell}
+[data-filter] td.small{min-width:20rem}
+[data-filter] td[data-v*="|"]{min-width:12rem}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);margin:var(--s-3) 0 var(--s-2);font-size:var(--t-small);color:var(--ink-soft)}
+.fbar button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:2px 10px;cursor:pointer}
+.fbar button[hidden]{display:none}
+th .flt{display:block;width:100%;min-width:4.5rem;margin-top:var(--s-1);font:inherit;font-weight:400;font-size:var(--t-micro);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:2px 4px}
+th.n .flt{text-align:left}
+th .flt.on{border-color:var(--ink);font-weight:600}
+th .flt.srt{min-width:8.5rem}
+a.card-lk{color:inherit;text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:2px}
+a.card-lk:hover{text-decoration-color:currentColor}
+.hist-btn{margin-top:var(--s-1);font:inherit;font-size:var(--t-micro);font-family:var(--mono);letter-spacing:.04em;color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:1px 8px;cursor:pointer}
+.hist-btn::after{content:" ▸"}
+.hist-btn[aria-expanded="true"]::after{content:" ▾"}
+tr.hist>td{background:var(--bg,transparent);padding:var(--s-3)}
+.hist-body{position:sticky;left:0;max-width:calc(100vw - 7rem)}
+.hist-body p{margin:0 0 var(--s-2)}
+.hist-body h4{margin:0 0 var(--s-1);font-size:var(--t-small);font-weight:600}
+.hist-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-4)}
+@media (max-width:760px){.hist-grid{grid-template-columns:1fr}}
+.hist-t{font-size:var(--t-micro)}
+.hist-t td,.hist-t th{padding:2px var(--s-2)}
+.hist-body .abs{color:var(--ink-soft);font-style:italic}
+.hist-body ul.ev{margin:0;padding-left:1rem;font-size:var(--t-micro);display:grid;gap:2px}
+.hist-body .d{font-family:var(--mono)}
+.hist-body .src{font-size:var(--t-micro);color:var(--ink-soft);margin-top:var(--s-2)}
+section.read{margin-top:var(--s-6)}
+section.read h2{margin:0 0 var(--s-3)}
+section.read ul{margin:0;padding-left:1.1rem;display:grid;gap:var(--s-2);color:var(--ink-soft)}
+section.read li b{color:var(--ink);font-weight:600}
+footer{margin-top:var(--s-6);padding-top:var(--s-3);border-top:1px solid var(--rule);font-size:var(--t-small);color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}
+footer a{color:var(--ink-soft)}
+@media (max-width:640px){.hide-sm{display:none}[data-filter] .hide-sm{display:table-cell}}
+
+.sam{--bg:var(--paper);--panel:var(--surface);--muted:var(--ink-soft);--line:var(--rule);--accent:var(--referent);
+  --b0:#c2255c;--b1:#33586e;--b2:#6f93a8;--b3:#2b8a6e;--b4:#b7791f;--b5:#8a5aa8;--b6:#b9b39f;--b7:#dcd8cc}
+.sam h1{font-size:var(--t-display);line-height:1.1;margin:0 0 var(--s-2)}
+.sam h2{font-size:var(--t-title);margin:0 0 var(--s-3)}
+.sam .sub{color:var(--muted);font-size:var(--t-lede);margin:0 0 var(--s-5);max-width:none}
+.sam .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:var(--s-4);margin:0 0 var(--s-4)}
+.sam .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 var(--s-4)}
+.sam .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.sam .kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sam .kpi .l{color:var(--muted);font-size:13px}
+.sam .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.sam .legend span{display:inline-flex;align-items:center;gap:6px}
+.sam .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sam .chart{width:100%;overflow-x:auto}
+.sam svg text{fill:var(--muted);font-size:11px}
+.sam .controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sam .controls input[type=search],.sam .controls select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.sam .controls label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.sam .tablewrap{overflow-x:auto}
+.sam table{width:100%;border-collapse:collapse;font-size:14px;background:transparent}
+.sam th,.sam td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sam th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.sam td.n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:left}
+.sam td.n.r,.sam th.r{text-align:right}
+.sam a{color:var(--accent)}
+.sam .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap;color:#fff}
+.sam .tags{color:var(--muted);font-size:12px}
+.sam .snip{color:var(--muted);font-size:12.5px;margin-top:3px}
+.sam .bars div{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.sam .bars .track{background:var(--line);border:0;border-radius:4px;height:10px;position:static;overflow:visible}
+.sam .bars .fill{position:static;inset:auto;background:var(--accent);border-radius:4px;height:10px}
+.sam .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+@media (max-width:760px){.sam .grid2{grid-template-columns:1fr}}
+.sam .pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--muted)}
+.sam .pager button{font:inherit;padding:4px 10px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sam .empty{color:var(--muted);font-style:italic}
+.sam .lede{font-size:var(--t-lede);color:var(--ink);margin:0 0 14px;max-width:62em}
+.sam .lede b{font-variant-numeric:tabular-nums}
+.sam .window{border-color:var(--referent);border-left:4px solid var(--referent);background:var(--referent-fill)}
+.sam .window .kpis.in .kpi{background:var(--surface)}
+.sam .window>h2{font-size:var(--t-title)}
+.sam .eyebrow2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--referent);font-weight:600;margin:0 0 4px}
+.sam .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-4);margin:0 0 var(--s-4)}
+.sam .grid3 h3{font-size:14px;margin:0 0 8px}
+.sam .kpis.in{margin:0 0 var(--s-4)}
+.sam .kpis.in .kpi{background:var(--paper)}
+.sam footer{color:var(--muted);font-size:13px}
+.sam footer li{margin:4px 0}
+.sam .xlink{margin:0 0 var(--s-5);font-size:var(--t-body);color:var(--ink-soft)}
+@media (max-width:560px){.sam .bars div{grid-template-columns:110px 1fr 34px}.sam .panel{padding:var(--s-3)}.sam .kpis{grid-template-columns:1fr 1fr;gap:8px}.sam .kpi .v{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="snav">
+  <div class="snav-in">
+    <a class="snav-brand" href="/"><img src="/images/logo-1200.png" alt="Archstone Security" width="270" height="76"></a>
+    <button type="button" class="snav-toggle" aria-expanded="false" aria-controls="snav-list" aria-label="Toggle navigation">
+      <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 1h24M0 9h24M0 17h24" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <ul class="snav-list" id="snav-list"><li class="dd"><button type="button" aria-expanded="false" aria-controls="snav-m0">Frameworks<svg class="chev" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul id="snav-m0" class="menu"><li><a href="/nist-800-171.html">NIST SP 800-171</a></li><li><a href="/fedramp.html">FedRAMP</a></li><li><a href="/govramp.html">GovRAMP</a></li></ul></li><li class="dd"><button type="button" aria-expanded="false" aria-controls="snav-m1">Practice<svg class="chev" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul id="snav-m1" class="menu"><li><a href="/compliance-as-infrastructure.html">Compliance as Infrastructure</a></li><li><a href="/services.html">Services</a></li><li><a href="/about_us.html">About Us</a></li><li><a href="/faqs.html">FAQs</a></li></ul></li><li><a href="/research">Research</a></li><li><a href="/blog.html">Blog</a></li><li><a href="mailto:contact@archstonesecurity.com">Contact</a></li></ul>
+  </div>
+</header>
+<main class="wrap sam">
+  <p class="eyebrow">Archstone Security · Research · FedRAMP</p>
+  <h1>FedRAMP in SAM.gov solicitations</h1>
+  <p class="sub">How federal contract notices describe FedRAMP, FISMA, DoD impact levels and cloud requirements. The top section covers notices posted once FedRAMP 20x could be obtained at Moderate; the rest covers everything since 20x was announced (<span id="start"></span>) for comparison. Updated weekly. <span id="gen"></span></p>
+  <p class="xlink">The other side of the market: <a href="/fedramp-20x-adoption/">which products hold 20x authorizations, and which agencies use them</a>.</p>
+
+  <section class="panel window">
+    <p class="eyebrow2">Post-20x</p>
+    <h2>Language going out since <span id="wstart"></span></h2>
+    <p class="tags" style="margin-top:-6px">FedRAMP opened the 20x Class B and Class C (Moderate) pipelines on <span class="wd"></span> (<a href="https://www.fedramp.gov/2026-06-25-propelling-change-fedramp-launches-consolidated-rules-for-2026/" target="_blank" rel="noopener">FedRAMP</a>). Before then, a notice could not reasonably ask for 20x at Moderate. Each opportunity here is classified only by the notices it posted on or after that date.</p>
+    <p class="lede" id="wlede"></p>
+    <div class="kpis in" id="wkpis"></div>
+    <div class="grid3">
+      <div><h3>Strongest language used</h3><div class="bars" id="wbuckets"></div></div>
+      <div><h3>Words used with “FedRAMP”</h3><div class="bars" id="wstatus"></div></div>
+      <div><h3>FedRAMP levels named</h3><div class="bars" id="wlevels"></div></div>
+    </div>
+    <h3 style="font-size:14px;margin:0 0 8px">Every opportunity citing FedRAMP, DoD IL or FISMA since <span class="wd"></span></h3>
+    <div class="tablewrap" id="wtable"></div>
+    <div class="pager" id="wpager"></div>
+  </section>
+
+  <section class="panel">
+    <h2>New in the last 7 days</h2>
+    <div class="tablewrap" id="newtable"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Open now</h2>
+    <p class="tags" style="margin-top:-6px">Opportunities citing FedRAMP, DoD IL or FISMA whose response deadline hasn't passed (based on today's date in your browser).</p>
+    <div class="tablewrap" id="opentable"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Before and after: by FedRAMP milestone</h2>
+    <p class="tags" style="margin-top:-6px">Each boundary is a date FedRAMP published. An opportunity that posted notices in two periods counts in both, classified by what it said in each. Rates are per 30 days so periods of different lengths compare.</p>
+    <div class="tablewrap" id="periods"></div>
+  </section>
+
+  <section class="panel">
+    <h2>All-time totals since 20x was announced</h2>
+    <div class="kpis in" id="kpis"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Opportunities per month, by strongest security language</h2>
+    <p class="tags" style="margin-top:-6px">Dashed lines mark the milestones in the table above.</p>
+    <label class="tags"><input type="checkbox" id="showCloud"> include “Cloud/SaaS, no framework”</label>
+    <div class="chart" id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel"><h2>FedRAMP levels named (all time)</h2><div class="bars" id="levels"></div></section>
+    <section class="panel"><h2>Words used with “FedRAMP” (all time)</h2><div class="bars" id="status"></div></section>
+  </div>
+
+  <section class="panel">
+    <h2>Explore all opportunities</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search title, agency, solicitation #, snippet…" size="34">
+      <select id="fPeriod"><option value="">All periods</option></select>
+      <select id="fBucket"><option value="">All categories</option></select>
+      <select id="fAgency"><option value="">All agencies</option></select>
+      <select id="fType"><option value="">All notice types</option></select>
+      <label><input type="checkbox" id="fIT"> IT NAICS/PSC only</label>
+      <label><input type="checkbox" id="fDfars"> hide DFARS-clause-only non-IT</label>
+    </div>
+    <div class="tablewrap" id="alltable"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <footer class="panel">
+    <h2>How this works</h2>
+    <ul>
+      <li>Source: SAM.gov's public Contract Opportunities bulk data (current file plus fiscal-year archives), downloaded weekly. <a href="data.json">data.json</a> · <a href="https://github.com/khanssen/sam-fedramp-tracker/blob/main/data/notices.csv">notices.csv</a> · <a href="https://github.com/khanssen/sam-fedramp-tracker">source and method</a></li>
+      <li>Only the notice <b>title and description text</b> are searched. Requirements that appear only in attachments (PWS, SOW, RFP PDFs) are not captured, so counts are a floor.</li>
+      <li>Classification is keyword-based. Each opportunity gets its most specific category: FedRAMP 20x &gt; FedRAMP with a level &gt; FedRAMP &gt; DoD IL &gt; FISMA level &gt; StateRAMP/GovRAMP &gt; FISMA &gt; cloud/SaaS with no framework. Mentions like “point cloud” or “cloud cover” are excluded.</li>
+      <li>Amendments and reposts are grouped into one opportunity by solicitation number and agency. Monthly counts use the first posted date. The post-20x section and the milestone table instead use the notices posted within each window, so an older opportunity that reposts with new language is counted by what it says now.</li>
+      <li>Milestones: CR26 launched 24 Jun 2026; 20x Class A (Low) pipeline opened 3 Aug; Class B and C (Moderate) pipelines opened 31 Aug; CR26 becomes mandatory 1 Jan 2027. Sources: <a href="https://www.fedramp.gov/2026-06-25-propelling-change-fedramp-launches-consolidated-rules-for-2026/">FedRAMP announcement</a>, <a href="https://preview.fedramp.gov/2026/reference/fedramp-certification/">CR26 FedRAMP Certification rules</a>. Solicitations are drafted weeks before they post, so expect a lag after each date.</li>
+      <li>“DFARS clause” marks notices citing DFARS 252.239-7010/7009 (DoD cloud computing). Some non-IT purchases include it as boilerplate.</li>
+      <li>Code: MIT. Data: public domain (U.S. government works; added classifications CC0). Not affiliated with GSA, FedRAMP or SAM.gov. Always check the notice on SAM.gov.</li>
+    </ul>
+  </footer>
+</main>
+<script>
+(async function(){
+  const COLORS={"FedRAMP 20x":"var(--b0)","FedRAMP + level":"var(--b1)","FedRAMP (no level)":"var(--b2)","DoD IL only":"var(--b3)",
+    "FISMA level only":"var(--b4)","StateRAMP/GovRAMP only":"var(--b5)","FISMA (no level) only":"var(--b6)","Cloud/SaaS, no framework":"var(--b7)"};
+  const SIG=b=>b!=="Cloud/SaaS, no framework";
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pill=b=>`<span class="pill" style="background:${COLORS[b]};${b==="Cloud/SaaS, no framework"||b==="FISMA (no level) only"?"color:var(--ink)":""}">${esc(b)}</span>`;
+  const ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, sg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+
+  const data=await (await fetch("data.json",{cache:"no-cache"})).json();
+  const B=data.buckets, rank=Object.fromEntries(B.map((b,i)=>[b,i]));
+  const notices=data.rows.map(r=>Object.fromEntries(data.fields.map((f,i)=>[f,r[i]])));
+  document.getElementById("start").textContent=data.startDate;
+  document.getElementById("gen").textContent="Data generated "+data.generated.replace("T"," ").replace("+00:00"," UTC")+".";
+
+  // Milestones (fallback if data.json predates them)
+  const POST=data.post20x||"2026-08-31";
+  const PER=(data.periods||[{id:"pre",start:data.startDate,label:"Pre-rules",note:""},{id:"low",start:"2026-06-24",label:"Rules final, Low only",note:""},
+    {id:"bc",start:"2026-08-31",label:"20x Moderate obtainable",note:""},{id:"mand",start:"2027-01-01",label:"CR26 mandatory",note:""}]);
+  PER.forEach((p,i)=>p.end=PER[i+1]?PER[i+1].start:"9999-12-31");
+  const periodOf=d=>PER.find(p=>d>=p.start&&d<p.end);
+  const fmt=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const prevDay=d=>new Date(new Date(d+"T00:00:00Z")-864e5).toISOString().slice(0,10);
+
+  // group notices into opportunities; bucket = strongest language among the notices given
+  function group(list){
+    const opps=new Map();
+    for(const n of list){
+      let o=opps.get(n.OpportunityKey);
+      if(!o){o={key:n.OpportunityKey,notices:[],bucket:n.Bucket,first:n.PostedDate,latest:n};opps.set(n.OpportunityKey,o)}
+      o.notices.push(n);
+      if(rank[n.Bucket]<rank[o.bucket])o.bucket=n.Bucket;
+      if(n.PostedDate<o.first)o.first=n.PostedDate;
+      if(n.PostedDate>=o.latest.PostedDate)o.latest=n;
+    }
+    for(const o of opps.values()){
+      const u=f=>[...new Set(o.notices.flatMap(n=>(n[f]||"").split(";").filter(Boolean)))].sort();
+      o.levels=u("FedRAMPLevels");o.status=u("FedRAMPStatusWords");o.il=u("DoDIL");o.fisma=u("FISMALevels");
+      o.due=o.notices.map(n=>n.ResponseDeadLine).filter(Boolean).sort().pop()||"";
+      o.it=o.notices.some(n=>n.IT==="Y");o.dfars=o.notices.some(n=>n.DFARSCloudClause==="Y");
+      o.snip=(o.notices.find(n=>n.Bucket===o.bucket)||o.latest).Snippet;
+      o.periods=new Set(o.notices.map(n=>(periodOf(n.PostedDate)||{}).id));
+    }
+    return [...opps.values()].sort((a,b)=>b.latest.PostedDate.localeCompare(a.latest.PostedDate));
+  }
+  const all=group(notices);
+  const today=new Date().toISOString().slice(0,10);
+  const genDay=data.generated.slice(0,10);
+  const stats=os=>{const sig=os.filter(o=>SIG(o.bucket)),fr=os.filter(o=>o.bucket.startsWith("FedRAMP"));
+    return {sig:sig.length,fr:fr.length,lvl:fr.filter(o=>o.levels.length).length,x:os.filter(o=>o.bucket==="FedRAMP 20x").length,
+      il:os.filter(o=>o.bucket==="DoD IL only").length,fisma:os.filter(o=>o.bucket.startsWith("FISMA")).length,open:sig.filter(o=>o.due>=today).length,all:os.length,frList:fr}};
+  const kpiHTML=kp=>kp.map(([v,l])=>`<div class="kpi"><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join("");
+  const pct=(a,b)=>b?Math.round(100*a/b)+"%":"—";
+
+  // KPIs (all time)
+  const S=stats(all),fr=S.frList;
+  document.getElementById("kpis").innerHTML=kpiHTML([[S.sig,"opportunities citing FedRAMP, IL or FISMA"],[S.fr,"cite FedRAMP"],
+    [S.lvl,"name a FedRAMP level"],[S.x,"mention FedRAMP 20x"],[S.open,"open now"],[S.all,"all cloud-related opportunities"]]);
+
+  // chart
+  const showCloud=document.getElementById("showCloud");showCloud.checked=sg("showCloud")==="1";
+  function drawChart(){
+    const bs=B.filter(b=>showCloud.checked||SIG(b));
+    const months=[];let d=new Date(data.startDate.slice(0,7)+"-01T00:00:00Z");const end=new Date(today.slice(0,7)+"-01T00:00:00Z");
+    while(d<=end){months.push(d.toISOString().slice(0,7));d.setUTCMonth(d.getUTCMonth()+1)}
+    const c=Object.fromEntries(months.map(m=>[m,Object.fromEntries(bs.map(b=>[b,0]))]));
+    for(const o of all){const m=o.first.slice(0,7);if(c[m]&&c[m][o.bucket]!==undefined)c[m][o.bucket]++}
+    const max=Math.max(1,...months.map(m=>bs.reduce((s,b)=>s+c[m][b],0)));
+    const W=Math.max(640,months.length*44),H=260,pl=34,pb=26,bw=(W-pl)/months.length;
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${Math.min(W,640)}px" role="img" aria-label="Monthly opportunities by category">`;
+    const step=Math.pow(10,Math.floor(Math.log10(max)));const tick=max/step>5?step*2:step;
+    for(let t=0;t<=max;t+=tick){const y=H-pb-(H-pb-10)*t/max;s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${t}</text>`}
+    months.forEach((m,i)=>{let y=H-pb;const x=pl+i*bw+bw*.15;
+      for(const b of bs){const v=c[m][b];if(!v)continue;const h=(H-pb-10)*v/max;y-=h;s+=`<rect x="${x}" y="${y}" width="${bw*.7}" height="${h}" fill="${COLORS[b]}"><title>${m} · ${b}: ${v}</title></rect>`}
+      if(i%2===0||months.length<14)s+=`<text x="${x+bw*.35}" y="${H-8}" text-anchor="middle">${m.slice(2).replace("-","/")}</text>`});
+    // milestone lines, placed proportionally within their month
+    PER.slice(1).forEach((p,pi)=>{const mi=months.indexOf(p.start.slice(0,7));if(mi<0)return;
+      const dim=new Date(Date.UTC(+p.start.slice(0,4),+p.start.slice(5,7),0)).getUTCDate();
+      const lx=pl+mi*bw+bw*(+p.start.slice(8,10)-1)/dim;
+      s+=`<line x1="${lx}" x2="${lx}" y1="4" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="3 3"><title>${esc(fmt(p.start))}: ${esc(p.label)}</title></line>`+
+        `<text x="${lx-4}" y="${12+pi*13}" text-anchor="end" style="fill:var(--ink)">${esc(p.label)}</text>`});
+    document.getElementById("chart").innerHTML=s+"</svg>";
+    document.getElementById("legend").innerHTML=bs.map(b=>`<span><i class="sw" style="background:${COLORS[b]}"></i>${esc(b)}</span>`).join("");
+  }
+  showCloud.onchange=()=>{ss("showCloud",showCloud.checked?"1":"0");drawChart()};drawChart();
+
+  const tags=o=>[o.levels.length?"FedRAMP "+o.levels.join("/"):"",o.status.join(", "),o.il.join(" "),o.fisma.length?"FISMA "+o.fisma.join("/"):"",o.dfars?"DFARS clause":""].filter(Boolean).join(" · ");
+  function table(rows,{snip=false}={}){
+    if(!rows.length)return `<p class="empty">Nothing here.</p>`;
+    return `<table><thead><tr><th>Category</th><th>Opportunity</th><th>Agency</th><th>Type</th><th>Posted</th><th>Due</th></tr></thead><tbody>`+
+      rows.map(o=>`<tr><td>${pill(o.bucket)}</td><td><a href="https://sam.gov/opp/${esc(o.latest.NoticeId)}/view" target="_blank" rel="noopener">${esc(o.latest.Title)}</a>
+      <div class="tags">${esc(o.latest.SolNumber)}${o.notices.length>1?` · ${o.notices.length} notices`:""}${tags(o)?" · "+esc(tags(o)):""}</div>
+      ${snip&&o.snip?`<div class="snip">…${esc(o.snip)}…</div>`:""}</td>
+      <td>${esc(o.latest.Agency)}${o.latest.SubTier&&o.latest.SubTier!==o.latest.Agency?`<div class="tags">${esc(o.latest.SubTier)}</div>`:""}</td><td>${esc(o.latest.Type)}</td><td class="n">${o.latest.PostedDate}</td><td class="n">${o.due||"—"}</td></tr>`).join("")+`</tbody></table>`;
+  }
+  function bars(id,counts,{color}={}){const e=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...e.map(x=>x[1]));
+    document.getElementById(id).innerHTML=e.length?e.map(([k,v])=>`<div><span>${esc(k)}</span><span class="track"><span class="fill" style="display:block;width:${100*v/m}%;${color?`background:${color(k)}`:""}"></span></span><span class="n">${v}</span></div>`).join(""):`<p class="empty">None.</p>`}
+  const tally=(os,f)=>os.flatMap(f).reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{});
+
+  // ---- Post-20x window: classified only by notices posted on/after POST ----
+  const win=group(notices.filter(n=>n.PostedDate>=POST)), W=stats(win), wsig=win.filter(o=>SIG(o.bucket));
+  document.getElementById("wstart").textContent=fmt(POST);
+  document.querySelectorAll(".wd").forEach(e=>e.textContent=fmt(POST));
+  const lastPosted=notices.reduce((m,n)=>n.PostedDate>m?n.PostedDate:m,"");
+  document.getElementById("wlede").innerHTML=`From ${esc(fmt(POST))} to ${esc(fmt(lastPosted))}, <b>${W.sig}</b> opportunities posted notices citing FedRAMP, DoD IL or FISMA. `+
+    `<b>${W.fr}</b> cited FedRAMP, and <b>${W.lvl}</b> of those named a level. `+
+    (W.x?`<b>${W.x}</b> mentioned FedRAMP 20x.`:`<b>None</b> mentioned FedRAMP 20x.`);
+  document.getElementById("wkpis").innerHTML=kpiHTML([[W.sig,"citing FedRAMP, IL or FISMA"],[W.fr,"cite FedRAMP"],[W.lvl,"name a FedRAMP level"],
+    [W.x,"mention FedRAMP 20x"],[W.il,"DoD IL, no FedRAMP"],[W.fisma,"FISMA, no FedRAMP"]]);
+  bars("wbuckets",tally(wsig,o=>[o.bucket]),{color:k=>COLORS[k]});
+  bars("wstatus",tally(win.filter(o=>o.bucket.startsWith("FedRAMP")),o=>o.status));
+  bars("wlevels",tally(win.filter(o=>o.bucket.startsWith("FedRAMP")),o=>o.levels));
+  let wpage=0;const WPS=25;
+  const wrows=wsig.slice().sort((a,b)=>rank[a.bucket]-rank[b.bucket]||b.latest.PostedDate.localeCompare(a.latest.PostedDate));
+  function renderW(){const pages=Math.max(1,Math.ceil(wrows.length/WPS));
+    document.getElementById("wtable").innerHTML=table(wrows.slice(wpage*WPS,wpage*WPS+WPS),{snip:true});
+    document.getElementById("wpager").innerHTML=pages>1?`${wrows.length} opportunities · page ${wpage+1} of ${pages} <button id="wpv" ${wpage?"":"disabled"}>Prev</button><button id="wnx" ${wpage<pages-1?"":"disabled"}>Next</button>`:"";
+    if(pages>1){document.getElementById("wpv").onclick=()=>{wpage--;renderW()};document.getElementById("wnx").onclick=()=>{wpage++;renderW()}}}
+  renderW();
+
+  // ---- Milestone comparison ----
+  const prow=PER.filter(p=>p.start<=genDay).map(p=>{
+    const os=group(notices.filter(n=>n.PostedDate>=p.start&&n.PostedDate<p.end)),st=stats(os);
+    const lastDay=p.end<=genDay?prevDay(p.end):genDay;
+    const days=Math.max(1,Math.round((new Date(lastDay)-new Date(p.start))/864e5)+1);
+    return {p,st,days,lastDay}});
+  const pend=PER.filter(p=>p.start>genDay);
+  document.getElementById("periods").innerHTML=`<table><thead><tr><th>Period</th><th>Dates</th><th class="r">Citing FedRAMP, IL or FISMA</th><th class="r">Per 30 days</th><th class="r">Cite FedRAMP</th><th class="r">…naming a level</th><th class="r">Mention 20x</th></tr></thead><tbody>`+
+    prow.map(({p,st,days,lastDay})=>`<tr${p.start===POST?' style="font-weight:600"':""}><td>${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.label)}</a>`:esc(p.label)}${p.note?`<div class="tags" style="font-weight:400">${esc(p.note)}</div>`:""}</td>`+
+      `<td class="n">${esc(fmt(p.start))} – ${esc(fmt(lastDay))}${p.end>genDay?" (so far)":""}</td><td class="n r">${st.sig}</td><td class="n r">${(st.sig*30/days).toFixed(1)}</td>`+
+      `<td class="n r">${st.fr} <span class="tags">(${pct(st.fr,st.sig)})</span></td><td class="n r">${st.lvl} <span class="tags">(${pct(st.lvl,st.fr)})</span></td><td class="n r">${st.x}</td></tr>`).join("")+
+    pend.map(p=>`<tr><td>${esc(p.label)}${p.note?`<div class="tags">${esc(p.note)}</div>`:""}</td><td class="n">from ${esc(fmt(p.start))}</td><td colspan="5" class="empty">Not started.</td></tr>`).join("")+`</tbody></table>`;
+
+  const wk=new Date(new Date(genDay+"T00:00:00Z")-7*864e5).toISOString().slice(0,10);
+  document.getElementById("newtable").innerHTML=table(all.filter(o=>SIG(o.bucket)&&o.latest.PostedDate>=wk).sort((a,b)=>rank[a.bucket]-rank[b.bucket]),{snip:true});
+  document.getElementById("opentable").innerHTML=table(all.filter(o=>SIG(o.bucket)&&o.due>=today).sort((a,b)=>a.due.localeCompare(b.due)));
+
+  bars("levels",tally(fr,o=>o.levels));bars("status",tally(fr,o=>o.status));
+
+  // explorer
+  const $=id=>document.getElementById(id);
+  const fill=(id,vals)=>$(id).insertAdjacentHTML("beforeend",vals.map(v=>`<option>${esc(v)}</option>`).join(""));
+  $("fPeriod").insertAdjacentHTML("beforeend",PER.filter(p=>p.start<=genDay).map(p=>`<option value="${esc(p.id)}">${esc(p.label)} (from ${esc(fmt(p.start))})</option>`).join(""));
+  fill("fBucket",B);fill("fAgency",[...new Set(all.map(o=>o.latest.Agency))].filter(Boolean).sort());fill("fType",[...new Set(all.map(o=>o.latest.Type))].filter(Boolean).sort());
+  let page=0;const PS=50;
+  function render(){
+    const q=$("q").value.trim().toLowerCase(),fp=$("fPeriod").value,fb=$("fBucket").value,fa=$("fAgency").value,ft=$("fType").value,it=$("fIT").checked,nd=$("fDfars").checked;
+    const rows=all.filter(o=>(!fp||o.periods.has(fp))&&(!fb||o.bucket===fb)&&(!fa||o.latest.Agency===fa)&&(!ft||o.latest.Type===ft)&&(!it||o.it)&&(!nd||o.it||!o.dfars||o.bucket==="FedRAMP 20x")&&
+      (!q||(o.latest.Title+" "+o.latest.Agency+" "+o.latest.SubTier+" "+o.latest.SolNumber+" "+o.snip).toLowerCase().includes(q)));
+    const pages=Math.max(1,Math.ceil(rows.length/PS));page=Math.min(page,pages-1);
+    $("alltable").innerHTML=table(rows.slice(page*PS,page*PS+PS),{snip:true});
+    $("pager").innerHTML=`${rows.length.toLocaleString()} opportunities · page ${page+1} of ${pages} <button id="pv" ${page?"":"disabled"}>Prev</button><button id="nx" ${page<pages-1?"":"disabled"}>Next</button>`;
+    $("pv").onclick=()=>{page--;render()};$("nx").onclick=()=>{page++;render()};
+  }
+  ["q","fPeriod","fBucket","fAgency","fType","fIT","fDfars"].forEach(id=>$(id).addEventListener("input",()=>{page=0;render()}));
+  render();
+})().catch(e=>{document.querySelector("main").insertAdjacentHTML("beforeend",`<p class="panel">Couldn't load data: ${String(e)}</p>`)});
+</script>
+<script>
+(function () {
+  var nav = document.querySelector('.snav');
+  if (!nav) return;
+  var toggle = nav.querySelector('.snav-toggle');
+  var dds = Array.prototype.slice.call(nav.querySelectorAll('.dd > button'));
+  function closeAll(except) {
+    dds.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  }
+  dds.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeAll(b);
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+  toggle.addEventListener('click', function () {
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (open) closeAll();
+  });
+  document.addEventListener('click', function () { closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
+</body>
+</html>
