@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-11-30.json.gz",
+ "snapshot": "products-2026-12-02.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
@@ -43,7 +43,7 @@
     },
     {
      "id": "FR2631258135",
-     "use": "AWS US East/West — supporting services: Amazon SES (outbound transactional email and, since 2026-10-29, email received for project addresses), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and received email), SQS (received-email notifications), GuardDuty (threat detection), and Amazon Bedrock (Claude model inference entered in us-west-2 through global cross-Region inference profiles, which may process requests in any AWS commercial Region; for organizations not in CUI mode only; prompts may include customer document text). For an organization not in CUI mode, notification bodies may carry project content, and a submittal-review notification attaches the marked-up review PDF (on unless the project turns it off) and the review spreadsheet (off unless the project turns it on). Since 2026-10-21 05:32 UTC an organization in CUI mode receives, in place of each notification that can carry project content, a notice with a link and no project content or attachment; the link resolves only for an authenticated member of the organization. Since 2026-10-29 Amazon SES also receives email for project addresses (projects.specset.com): SES accepts the message outside the boundary, scans it, writes it to a KMS-encrypted S3 bucket in the same account and notifies an encrypted SQS queue, and the workers read the queue and the object and delete them. Project addresses are only for organizations with the project email feature and never for organizations in CUI mode; no organization has the feature as of 2026-10-30, and the bucket deletes a message after four days."
+     "use": "AWS US East/West — supporting services: Amazon SES (transactional email), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and a legacy database-backup bucket from the pre-2026 hosting platform), GuardDuty (threat detection), and Amazon Bedrock (Claude model inference entered in us-west-2 through United States inference profiles, except Claude Sonnet 5.5, whose global profile may process requests in any AWS commercial Region; for organizations not in CUI mode only; prompts may include customer document text)."
     },
     {
      "id": "FR2632731472",
@@ -59,19 +59,11 @@
     },
     {
      "id": "FR2702852019",
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition)."
+     "use": "AWS infrastructure supporting application hosting, storage, containers, and\nnetworking."
     },
     {
      "id": "FR2702851992",
      "use": "Amazon Web Services (US East) hosts the whole Optifi cloud service: web hosting, API, compute, storage, databases, messaging, key management and email."
-    },
-    {
-     "id": "FR2604643715",
-     "use": "Amazon Bedrock is a cloud provider used for artificial intelligence research and deployment. Inference capacity, reliability, and model availability."
-    },
-    {
-     "id": "FR2604643715",
-     "use": "Amazon Web Services is a cloud provider used for cloud infrastructure and security. Core compute, infrastructure, account-level security, and production service availability."
     },
     {
      "id": "FR2702556365",
@@ -170,12 +162,16 @@
      "use": "Underlying IaaS. Vanta operates compute (ECS Fargate, Lambda, Batch), networking (VPC, ALB/NLB, CloudFront, WAF, API Gateway, PrivateLink, NAT Gateway, Route53), data services (Aurora, ElastiCache, S3), messaging (SQS, SNS, SES), key management (KMS), configuration (SSM Parameter Store), container registry (ECR), and monitoring (CloudWatch, GuardDuty)."
     },
     {
+     "id": "FR1913470600",
+     "use": "Leveraged as a FedRAMP Rev 5 Class C (Moderate) IaaS/PaaS provider hosting compute, object storage, and networking components for Moderate-impact telemetry, threat intelligence, and cloud services."
+    },
+    {
      "id": "FR1821856903",
      "use": "Provides the cloud infrastructure platform and services supporting the Zendesk for Government trust boundary. Zendesk inherits IaaS/PaaS controls from AWS according to its Customer Responsibility Matrix."
     },
     {
      "id": "F1605107898",
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition)."
+     "use": "AWS infrastructure supporting application hosting, storage, containers, and\nnetworking."
     },
     {
      "id": "F1206111371",
@@ -1392,7 +1388,7 @@
     },
     {
      "id": "FR2631258135",
-     "use": "Azure Commercial Cloud — Azure OpenAI (GPT model inference for organizations not in CUI mode; prompts may include customer document text. A route for organizations in CUI mode, to the US Data Zone deployments only, is provisioned and not enabled: the setting that turns it on is off, so no organization in CUI mode uses Azure OpenAI. By Microsoft's default, prompts and completions are stored for abuse monitoring in the account's US geography, and content the monitoring flags can be reviewed by authorized Microsoft employees; Specset plans to apply modified abuse monitoring to the deployments organizations in CUI mode would use by 2026-12-31, or to keep them off Azure OpenAI until it is applied), Microsoft Entra ID application registrations for customer 'Sign in with Microsoft' single sign-on, and a Windows evaluation lab in the same subscription, whose runbook allows public or synthetic files only (not technically enforced)."
+     "use": "Azure Commercial Cloud — Azure OpenAI (GPT model inference for organizations not in CUI mode; prompts may include customer document text) and Microsoft Entra ID application registrations for customer 'Sign in with Microsoft' single sign-on. No customer data is stored on Azure."
     },
     {
      "id": "FR2631654537",
@@ -2133,6 +2129,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2705956899",
+     "use": "ServiceNow Government Community Cloud - IT service management platform supporting the Customer Service Portal and Ticketing service."
+    },
+    {
      "id": "FR2633957417",
      "use": "Supports identity and access, change, incident response, and vulnerability management processes for the CSO."
     },
@@ -2281,7 +2281,7 @@
      "text": "FedRAMP's page lists 27 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
     }
    ],
-   "platform_dependents": 28
+   "platform_dependents": 29
   },
   "F1306282198A": {
    "built_on": [
@@ -2323,15 +2323,6 @@
     },
     {
      "id": "FR1918740338",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -3301,15 +3292,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -3579,6 +3561,10 @@
     {
      "id": "FR2628943630",
      "use": "The CARTN FedRAMP SaaS offering uses Okta Identity-as-a-Service (IDaaS) Regulated Cloud to provide user authentication and authorization for the CARTN web portal and mobile application. Okta manages end-user identities, enforces multi-factor authentication, and applies access policies that govern which users may access CARTN and the data and functions available to them, providing centralized and auditable identity management for the service."
+    },
+    {
+     "id": "FR1913470600",
+     "use": "Leveraged as a FedRAMP Rev 5 Class C (Moderate) SaaS identity provider (IdP) for centralized SSO and phishing-resistant MFA authentication of privileged boundary administrators; no customer data stored."
     },
     {
      "id": "FR1821856903",
@@ -4316,6 +4302,14 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2635930482",
+     "use": "AWS GovCloud (US) hosts VisualVault Cloud's infrastructure for the government-exclusive offering."
+    },
+    {
+     "id": "FR2705956899",
+     "use": "AWS GovCloud (US) - infrastructure and platform services hosting the StratGov Digital landing zone; StratGov Digital inherits applicable controls."
+    },
+    {
      "id": "FR2704958428",
      "use": "Primary production cloud infrastructure (AWS GovCloud (US)) hosting isolated per-tenant agency accounts, compute, managed PostgreSQL, object storage, KMS encryption, and centralized security logging."
     },
@@ -4334,10 +4328,6 @@
     {
      "id": "FR2704160211",
      "use": "AWS GovCloud (US) us-gov-east-1 provides the underlying IaaS infrastructure; Knowtex inherits controls as a leveraged authorization."
-    },
-    {
-     "id": "FR2631258135",
-     "use": "AWS GovCloud (US): Amazon Bedrock (Claude model inference) for organizations in CUI mode, with the IAM role the production application assumes for those calls, CloudTrail, KMS and GuardDuty. Not enabled: the setting that turns the route on is off, so no organization's data reaches it, and organizations in CUI mode use only Vertex AI in the Assured Workloads project for model calls."
     },
     {
      "id": "FR2602138115",
@@ -4362,10 +4352,6 @@
     {
      "id": "FR2700137029",
      "use": "Cloud Infrastructure."
-    },
-    {
-     "id": "FR2630354511",
-     "use": "AWS GovCloud (US) hosts VisualVault Cloud's infrastructure for the government-exclusive offering."
     },
     {
      "id": "FR2635050845",
@@ -4416,8 +4402,16 @@
      "use": "AWS GovCloud (US), FedRAMP High. Infrastructure hosting and, since 2026-11-11, model inference (Amazon Bedrock, Anthropic Claude models in us-gov-east-1 and us-gov-west-1; model invocation logging is not enabled). VulcanGov infrastructure and federal customer data reside in AWS GovCloud (US), apart from the disclosed cross-boundary resources listed here."
     },
     {
+     "id": "FR2317253567",
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting compute, storage, databases, and KMS for processing and storing federal security telemetry, logs, and configuration data."
+    },
+    {
      "id": "FR2023601671",
      "use": "AWS GovCloud (US) hosts the eGain Suite infrastructure (compute, storage, networking)."
+    },
+    {
+     "id": "FR1913470600",
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting compute, storage, databases, and KMS for processing and storing federal security telemetry, logs, and configuration data."
     },
     {
      "id": "FR2003061248",
@@ -4431,7 +4425,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 28
+   "platform_dependents": 30
   },
   "F1603077867": {
    "built_on": [
@@ -4482,6 +4476,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2635930482",
+     "use": "Microsoft Entra ID (via Azure Government) provides internal corporate single sign-on for personnel accessing VisualVault Cloud."
+    },
+    {
      "id": "FR2515673452",
      "use": "Provides the government cloud infrastructure supporting CTME, including virtual desktop hosting, networking, compute, and associated enclave infrastructure."
     },
@@ -4520,10 +4518,6 @@
     {
      "id": "FR2700754082",
      "use": "Microsoft Azure Government (FedRAMP High): all compute, storage, database, networking, key management, Azure OpenAI, email (Azure Communication Services), security monitoring and backup for ComplianceONE."
-    },
-    {
-     "id": "FR2630354511",
-     "use": "Microsoft Entra ID (via Azure Government) provides internal corporate single sign-on for personnel accessing VisualVault Cloud."
     },
     {
      "id": "FR2632755834",
@@ -5062,102 +5056,16 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition).",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR1823447014",
-     "as_declared": "FR1823447014",
-     "certified": true,
-     "use": "Operations alert visibility.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2428769635XL",
-     "as_declared": "FR2428769635XL",
-     "certified": true,
-     "use": "GRC platform and Trust Center.",
+     "use": "AWS infrastructure supporting application hosting, storage, containers, and\nnetworking.",
      "resolved": "id",
      "listed": true
     },
     {
      "id": null,
-     "as_declared": "CrowdStrike Falcon",
+     "as_declared": "CrowdStrike Falcon (Exposure Management / Cloud\nSecurity Posture Management)",
      "provider": "CrowdStrike, Inc.",
      "certified": false,
-     "use": "Endpoint detection and response, vulnerability management, container image scanning, CSPM and DSPM."
-    },
-    {
-     "id": null,
-     "as_declared": "Microsoft Entra ID",
-     "provider": "Microsoft Corporation",
-     "certified": false,
-     "use": "Workforce identity source for administrative access."
-    },
-    {
-     "id": null,
-     "as_declared": "GitHub Enterprise Cloud",
-     "provider": "GitHub, Inc.",
-     "certified": false,
-     "use": "Source control for software and infrastructure code deployed to production."
-    },
-    {
-     "id": null,
-     "as_declared": "Atlassian Jira",
-     "provider": "Atlassian Corporation",
-     "certified": false,
-     "use": "Change and work authorization."
-    },
-    {
-     "id": null,
-     "as_declared": "Salesforce",
-     "provider": "Salesforce, Inc.",
-     "certified": false,
-     "use": "Customer support cases and customer maintenance notifications."
-    },
-    {
-     "id": null,
-     "as_declared": "Qualys Policy Audit",
-     "provider": "Qualys, Inc.",
-     "certified": false,
-     "use": "Configuration compliance scanning."
-    },
-    {
-     "id": null,
-     "as_declared": "PagerDuty",
-     "provider": "PagerDuty, Inc.",
-     "certified": false,
-     "use": "On-call alerting."
-    },
-    {
-     "id": null,
-     "as_declared": "Site24x7",
-     "provider": "Zoho Corporation",
-     "certified": false,
-     "use": "External availability monitoring."
-    },
-    {
-     "id": null,
-     "as_declared": "Cobalt",
-     "provider": "Cobalt Labs, Inc.",
-     "certified": false,
-     "use": "Independent penetration testing."
-    },
-    {
-     "id": null,
-     "as_declared": "nOps Compute Copilot",
-     "provider": "nOps",
-     "certified": false,
-     "use": "Compute cost optimization for autoscaled capacity."
-    },
-    {
-     "id": null,
-     "as_declared": "Harness",
-     "provider": "Harness Inc.",
-     "certified": false,
-     "use": "Deployment orchestration."
+     "use": "Cloud security services - Vulnerability Management, Cloud Security Posture\nManagement"
     }
    ],
    "used_by": [],
@@ -5755,15 +5663,6 @@
    "built_on": [
     {
      "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -6473,11 +6372,7 @@
     },
     {
      "id": "FR2631258135",
-     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI at location global (not US-only) in a peer Google Cloud project, specbook-production, outside Assured Workloads, with location us in the same project as the fallback for their embeddings. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. It does not handle federal customer data. A founder-run project-clone tool is built to copy a production project into the founder's local development environment on their laptop for debugging, not into this project (a full clone does not check that its object store is local), so a founder's laptop may hold customer content of organizations not in CUI mode. Specset enables CUI mode on any tenant provisioned for a federal customer before federal content is uploaded; the clone tool refuses any organization in CUI mode, for a full clone since 2026-10-12 and for a re-copy of an already-cloned project's files since 2026-10-13, and no organization now in CUI mode has been cloned. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project."
-    },
-    {
-     "id": "FR2604643715",
-     "use": "Google Cloud is a cloud provider used for artificial intelligence research and deployment, including AI models like Gemini. Gemini models (including Gemini 3.1 Pro) are offered as selectable and default AI models within Perplexity's own products, including Search, Model Council, and Enterprise plans."
+     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI in a peer Google Cloud project, specbook-production, outside Assured Workloads. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. A founder-run project-clone tool can copy a production project's documents into that development environment for debugging, so development stores may hold customer content. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project. Gap: the clone tool does not yet exclude the projects of organizations in CUI mode. Plan: block cloning of CUI-mode organizations in the tool and record the rule in the production-access procedure before the 2026-12-01 Ongoing Certification Report."
     },
     {
      "id": "FR2631654537",
@@ -6536,6 +6431,14 @@
      "use": "Production authorization boundary and SIEM (Google Services / GCP)"
     },
     {
+     "id": "FR2317253567",
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting Kubernetes clusters, global backbone routing, storage, and analytics for inline SASE, CDSS, and cloud management."
+    },
+    {
+     "id": "FR1913470600",
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting Kubernetes clusters, global backbone routing, storage, and analytics for inline SASE, CDSS, and cloud management."
+    },
+    {
      "id": "F1206111371",
      "use": "Underlying IaaS for customer workloads."
     }
@@ -6543,7 +6446,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 24
+   "platform_dependents": 25
   },
   "FR1807853629A": {
    "built_on": [
@@ -6559,12 +6462,16 @@
    ],
    "used_by": [
     {
-     "id": "FR2702851998",
-     "use": "The primary purpose of the CrowdStrike Falcon Platform is to provide organizations with a comprehensive cybersecurity solution that encompasses the following system functions: Endpoint Security - Advanced endpoint security capabilities to protect laptops, desktops, servers, and virtual machines from various cyber threats. Threat Intelligence - Cloud-based intelligence engine to collect and analyze threat data from millions of endpoints worldwide. Managed Security - Managed security services with a team of security experts actively monitoring and responding to security events. Cloud Security - Cloud security capabilities to protect organizations' cloud environments. Security and IT Operations - Integration of security and IT operations for a unified view of security posture. Identity Protection - Identity protection capabilities to safeguard user identities and prevent unauthorized access. Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs. Charlotte AI - Delivers automated triage analysis for endpoint, identity and cloud detections and enables security teams to activate LLM inferencing within Falcon Fusion SOAR workflows."
+     "id": "FR2635930482",
+     "use": "CrowdStrike Falcon Platform for Government provides endpoint detection and response across VisualVault's corporate AWS and AWS GovCloud infrastructure, via separate subscriptions for each environment."
     },
     {
-     "id": "FR2630354511",
-     "use": "CrowdStrike Falcon Platform for Government provides endpoint detection and response across VisualVault's corporate AWS and AWS GovCloud infrastructure, via separate subscriptions for each environment."
+     "id": "FR2705956899",
+     "use": "Crowdstrike Falcon Platform for Government - Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs."
+    },
+    {
+     "id": "FR2702851998",
+     "use": "The primary purpose of the CrowdStrike Falcon Platform is to provide organizations with a comprehensive cybersecurity solution that encompasses the following system functions: Endpoint Security - Advanced endpoint security capabilities to protect laptops, desktops, servers, and virtual machines from various cyber threats. Threat Intelligence - Cloud-based intelligence engine to collect and analyze threat data from millions of endpoints worldwide. Managed Security - Managed security services with a team of security experts actively monitoring and responding to security events. Cloud Security - Cloud security capabilities to protect organizations' cloud environments. Security and IT Operations - Integration of security and IT operations for a unified view of security posture. Identity Protection - Identity protection capabilities to safeguard user identities and prevent unauthorized access. Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs. Charlotte AI - Delivers automated triage analysis for endpoint, identity and cloud detections and enables security teams to activate LLM inferencing within Falcon Fusion SOAR workflows."
     },
     {
      "id": "FR2635050845",
@@ -6662,10 +6569,6 @@
     {
      "id": "FR2704958443",
      "use": "Provides data warehousing and supports Analytics functionality of the Zendesk platform. Also serves as the SIEM for the trust boundary."
-    },
-    {
-     "id": "FR2604643715",
-     "use": "Snowflake is a data storage and processing provider used as a cloud data warehouse and analytics platform. Data warehouse/analytics and data movement, including the Polytomic Snowflake ↔ Salesforce workflow."
     },
     {
      "id": "FR2631654537",
@@ -8560,10 +8463,6 @@
      "use": "Slack — operational alerting and change-notification channel for the provider (infrastructure change notifications, security alerts), and delivery of prospect inquiries from the public website's contact form. Resource metadata and prospect contact details only; no customer content or customer-user data."
     },
     {
-     "id": "FR2702852019",
-     "use": "Operations alert visibility."
-    },
-    {
      "id": "FR2631654537",
      "use": "Slack (Moderate, Agency authorized). Internal team communication and collaboration."
     },
@@ -8952,10 +8851,6 @@
      "id": "FR2113557839",
      "use": "",
      "source": "former_dependents"
-    },
-    {
-     "id": "F1605107898",
-     "use": "Operations alert visibility."
     }
    ],
    "hosts": [],
@@ -9705,6 +9600,38 @@
   "FR1913470600": {
    "built_on": [
     {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting compute, storage, databases, and KMS for processing and storing federal security telemetry, logs, and configuration data.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
+     "use": "Leveraged as a FedRAMP Rev 5 Class C (Moderate) IaaS/PaaS provider hosting compute, object storage, and networking components for Moderate-impact telemetry, threat intelligence, and cloud services.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1805751477",
+     "as_declared": "FR1805751477",
+     "certified": true,
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting Kubernetes clusters, global backbone routing, storage, and analytics for inline SASE, CDSS, and cloud management.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1512167750",
+     "as_declared": "F1512167750",
+     "certified": true,
+     "use": "Leveraged as a FedRAMP Rev 5 Class C (Moderate) SaaS identity provider (IdP) for centralized SSO and phishing-resistant MFA authentication of privileged boundary administrators; no customer data stored.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -9714,107 +9641,10 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [
-    {
-     "id": "FR2125059322",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2328145448",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1308202329",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2411959145",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1718334757",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2029331613",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2406453618",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2129953050",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2225648574",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2332364851",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2224739070",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2234256499",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2002367706",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2134635186",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2334748657",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2421252644",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1509237360",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2103344623",
-     "use": "",
-     "source": "former_dependents"
-    }
-   ],
+   "used_by": [],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 18,
-     "text": "FedRAMP's page lists 18 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ]
+   "flags": []
   },
   "FR1913835324": {
    "built_on": [
@@ -10883,10 +10713,6 @@
    ],
    "used_by": [
     {
-     "id": "FR2604643715",
-     "use": "Cloudflare is a cloud monitoring provider used for edge network and security infrastructure. DDoS and WAF protection for the public apex zone."
-    },
-    {
      "id": "FR2631054539",
      "use": "Provides cloud-based web security, content delivery network (CDN), and distributed domain name server (DNS) services. Optimizes website performance while protecting digital infrastructure from distributed denial-of-service (DDoS) attacks and malicious traffic."
     },
@@ -10898,7 +10724,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 3
+   "platform_dependents": 2
   },
   "FR2000939520": {
    "built_on": [
@@ -11081,15 +10907,6 @@
    "built_on": [
     {
      "id": "FR1919071020A",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -11803,10 +11620,6 @@
      "use": "Datadog is an AI-powered observability and security platform that unifies metrics, traces, logs, security signals, and more across your stack into a single pane of glass. Observe any stack at any scale, secure applications from code to cloud, and act faster with automated workflows all in Datadog. Streamline collaboration between Development, Operations, and Security teams with AI-powered insights and automated remediation for faster troubleshooting and improved system health and security. Datadog for Government extends these capabilities to U.S. government agencies, educational institutions, and the organizations that support them. Hosted on AWS GovCloud, it supports hybrid, multi-cloud, and on-prem environments. Federal, state, and local teams can accelerate IT modernization, strengthen security posture, and support initiatives like Zero Trust and cloud migration-delivering secure, reliable digital services with confidence. The services in scope for Datadog for Government are: Infrastructure Metrics - Observe, analyze, and alert on metrics across hosts, containers, and cloud environments. Cloud Network Monitoring - Provide multi-cloud visibility into network flows in granular detail and enable users to aggregate and monitor that data. Network Device Monitoring - Monitor the health and performance of network devices such as routers, switches, and firewalls. Cloud Cost Management - Analyze and optimize cloud spend with visibility into resource usage and cost drivers. Application Performance Monitoring (APM) - Collect, search, and analyze traces across fully distributed architectures. Continuous Profiler - Continuously analyze code-level performance to identify resource bottlenecks and optimize application efficiency. Serverless Monitoring - Monitor the performance and execution of serverless functions across cloud environments. Database Monitoring - Provide visibility into database performance, query activity, and resource utilization. Log Management - Collect, enrich, monitor, and analyze logs from all systems for troubleshooting, auditing, visualization, and alerting. Error Tracking - Capture, visualize, and browse errors reported by services. Sensitive Data Scanner - Identify and monitor sensitive data within logs to support compliance and data protection requirements. Audit Trail - Track user activity and configuration changes for auditing and compliance purposes. Archive Search - Enable long-term retention and search of log data for compliance and forensic analysis. Cloud Security Monitoring - Enable real time threat detection and investigate security alerts across infrastructure metrics, distributed traces, and logs. This capability encompasses Cloud SIEM, Cloud Workload Security, Cloud Security Platform Monitoring, and Cloud Security Vulnerability Management. Real User Monitoring (RUM) - Collect user actions (e.g., button clicks) to understand user activity within a page. Session Replay - Reconstruct user sessions to visually analyze user behavior and troubleshoot issues. Synthetic Monitoring - Monitor applications and API endpoints via simulated user requests and browser rendering. Incident Management - Detect, manage, and respond to incidents with workflows for alerting, collaboration, and resolution. Mobile Application - Access the Datadog platform from mobile devices."
     },
     {
-     "id": "FR2604643715",
-     "use": "Datadog is a cloud monitoring provider used for cloud monitoring and observability. Operational monitoring and alerting of platform health and security/availability signals."
-    },
-    {
      "id": "FR2633841585",
      "use": "Datadog for Government (US1-FED) provides observability, security monitoring, incident investigation, and audit evidence."
     },
@@ -12049,15 +11862,6 @@
   },
   "FR2029331613": {
    "built_on": [
-    {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1816364586",
      "as_declared": null,
@@ -12645,25 +12449,7 @@
   "FR2103344623": {
    "built_on": [
     {
-     "id": "FR2317253567",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -13673,15 +13459,6 @@
   "FR2125059322": {
    "built_on": [
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -13910,15 +13687,6 @@
    "built_on": [
     {
      "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -14261,15 +14029,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -14475,16 +14234,16 @@
    ],
    "used_by": [
     {
+     "id": "FR2635930482",
+     "use": "KnowBe4 Platform provides security awareness training for VisualVault personnel."
+    },
+    {
      "id": "FR2602138115",
      "use": "The KnowBe4 Platform includes the following in-scope: KSAT Learning Management System and all included training content (ModStore, Compliance Plus), KSAT Simulated Phishing Platform, PhishER / PhishER Plus, Phish Alert Button, SecurityCoach (SCH) and AI Defense Agents (AIDA) (excluding AIDA Deepfakes). KnowBe4 products currently excluded from scope: Free Tools (SecondChance, RanSim, Password Exposure Test, Weak Password Test, Breached Password Test, Browser Password Inspector), AIDA Deepfakes, KCES (KnowBe4 Cloud Email Security of Defend / Prevent), Protect, Workspace and Webform. KSAT (KnowBe4 Security Awareness Training), which includes security awareness training and simulated phishing, is designed to provide users with an interactive platform to better manage IT security problems of social engineering, spear-phishing, and ransomware attacks. The ModStore and Compliance Plus are libraries of available training modules that can be used within the KSAT platform or in external learning management systems. PhishER (and its add-on PhishER Plus) is a Security Orchestration, Automation, and Response (SOAR) platform that can be used to manage emails that KSAT users report as suspicious or malicious. The purpose of this platform is to provide an organization with a way to evaluate suspicious emails making it through to the inbox of users. SecurityCoach (SCH) helps strengthen your organization's security culture by delivering immediate feedback to your users at the moment risky behavior occurs. AI Defense Agents (AIDA) is a suite of AI Agents for human risk management that continuously automates administration and content personalization so security teams can focus on strategic risk decisions rather than operational tasks. Each included AIDA Agent is optional to enable. The Phish Alert Button (PAB) is an optional component placed in the inbox of a customer end user. This allows end users to report a suspected phishing simulation and any suspicious email message to their security team. The PAB integrates with KSAT and PhishER / PhishER Plus. KnowBe4 products share a central configuration and authentication settings area located within the KnowBe4 Platform. This is included in scope and is used throughout the KnowBe4 suite of products."
     },
     {
      "id": "FR2700857472",
      "use": "Security awareness and role-based training for CLEATUS staff. It holds no system or customer data and has no connection to the boundary."
-    },
-    {
-     "id": "FR2630354511",
-     "use": "KnowBe4 Platform provides security awareness training for VisualVault personnel."
     },
     {
      "id": "FR2427142353",
@@ -15326,15 +15085,6 @@
   "FR2224739070": {
    "built_on": [
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1607057910",
      "as_declared": null,
      "certified": true,
@@ -15388,15 +15138,6 @@
     },
     {
      "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -15916,15 +15657,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -16215,6 +15947,18 @@
      "provider": "Continuous Compliance",
      "since": "2026-08-17",
      "own_listing": null
+    },
+    {
+     "name": "Asset Essentials for Defense",
+     "provider": "Brightly Software",
+     "since": "2026-11-30",
+     "own_listing": null
+    },
+    {
+     "name": "Invicti AppSec Platform",
+     "provider": "Invicti Security",
+     "since": "2026-11-30",
+     "own_listing": null
     }
    ],
    "hosted_in": [],
@@ -16234,6 +15978,14 @@
     {
      "kind": "hosted_without_listing",
      "text": "FutureFeed runs inside this platform's package and has no marketplace listing of its own"
+    },
+    {
+     "kind": "hosted_without_listing",
+     "text": "Asset Essentials for Defense runs inside this platform's package and has no marketplace listing of its own"
+    },
+    {
+     "kind": "hosted_without_listing",
+     "text": "Invicti AppSec Platform runs inside this platform's package and has no marketplace listing of its own"
     }
    ],
    "platform_dependents": 0
@@ -17167,33 +16919,28 @@
    "flags": []
   },
   "FR2317253567": {
-   "built_on": [],
-   "used_by": [
+   "built_on": [
     {
-     "id": "FR2406651384",
-     "use": "",
-     "source": "former_dependents"
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting compute, storage, databases, and KMS for processing and storing federal security telemetry, logs, and configuration data.",
+     "resolved": "id",
+     "listed": true
     },
     {
-     "id": "FR2516365096",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2103344623",
-     "use": "",
-     "source": "former_dependents"
+     "id": "FR1805751477",
+     "as_declared": "FR1805751477",
+     "certified": true,
+     "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting Kubernetes clusters, global backbone routing, storage, and analytics for inline SASE, CDSS, and cloud management.",
+     "resolved": "id",
+     "listed": true
     }
    ],
+   "used_by": [],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 3,
-     "text": "FedRAMP's page lists 3 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ]
+   "flags": []
   },
   "FR2317262742": {
    "built_on": [
@@ -17529,15 +17276,6 @@
      "resolved": "id",
      "listed": true,
      "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
     }
    ],
    "used_by": [],
@@ -17627,15 +17365,6 @@
     },
     {
      "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -17804,15 +17533,6 @@
   },
   "FR2334748657": {
    "built_on": [
-    {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1512167750",
      "as_declared": null,
@@ -18270,15 +17990,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -18315,15 +18026,6 @@
     },
     {
      "id": "FR1824057433",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2317253567",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -18603,15 +18305,6 @@
    "built_on": [
     {
      "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1913470600",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -19099,15 +18792,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1913470600",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
      "as_declared": null,
      "certified": true,
@@ -19418,10 +19102,6 @@
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
     },
     {
-     "id": "FR2702852019",
-     "use": "GRC platform and Trust Center."
-    },
-    {
      "id": "FR2700857472",
      "use": "Governance, risk, and compliance platform where CLEATUS maintains its security plan, certification package, and control evidence. It receives approved compliance evidence from in-boundary collectors and holds no customer data."
     },
@@ -19460,10 +19140,6 @@
     {
      "id": "FR2618542150",
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
-    },
-    {
-     "id": "F1605107898",
-     "use": "GRC platform and Trust Center."
     }
    ],
    "hosts": [],
@@ -20277,15 +19953,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR2317253567",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2120962552",
      "as_declared": null,
      "certified": true,
@@ -20855,7 +20522,7 @@
    "used_by": [
     {
      "id": "FR2631258135",
-     "use": "Vanta Trust Management Platform — continuous configuration monitoring of the production cloud accounts (read-only metadata), compliance evidence and policies, and the Specset Trust Center at trust.specset.com. Since 2026-10-29 its scanner holds, on the boundary project, custom roles with the permissions of Google's Security Reviewer role except those that list log entries, Data Access audit-log entries and bucket objects. Until then it held that role, which also let it read the boundary project's Data Access audit-log entries and list object names, both of which identify customer documents; whether Vanta read them is not known."
+     "use": "Vanta Trust Management Platform — continuous configuration monitoring of the production cloud accounts (read-only metadata), compliance evidence and policies, and the Specset Trust Center at trust.specset.com. No customer data."
     },
     {
      "id": "FR2701557038",
@@ -21469,10 +21136,6 @@
      "use": "AI model inference for Linear AI features."
     },
     {
-     "id": "FR2604643715",
-     "use": "OpenAI is a cloud provider used for artificial intelligence research and deployment. OpenAI models are offered as selectable third-party models."
-    },
-    {
      "id": "FR2632054530",
      "use": "OpenAI API Platform: primary summarization (GPT-4o / GPT-4.1) via the dedicated gov.api.openai.com endpoint."
     },
@@ -21586,127 +21249,7 @@
    ]
   },
   "FR2604643715": {
-   "built_on": [
-    {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
-     "certified": true,
-     "use": "Amazon Bedrock is a cloud provider used for artificial intelligence research and deployment. Inference capacity, reliability, and model availability.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
-     "certified": true,
-     "use": "Amazon Web Services is a cloud provider used for cloud infrastructure and security. Core compute, infrastructure, account-level security, and production service availability.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2000863987A",
-     "as_declared": "FR2000863987A",
-     "certified": true,
-     "use": "Cloudflare is a cloud monitoring provider used for edge network and security infrastructure. DDoS and WAF protection for the public apex zone.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2023864279A",
-     "as_declared": "FR2023864279A",
-     "certified": true,
-     "use": "Datadog is a cloud monitoring provider used for cloud monitoring and observability. Operational monitoring and alerting of platform health and security/availability signals.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR1805751477",
-     "as_declared": "FR1805751477",
-     "certified": true,
-     "use": "Google Cloud is a cloud provider used for artificial intelligence research and deployment, including AI models like Gemini. Gemini models (including Gemini 3.1 Pro) are offered as selectable and default AI models within Perplexity's own products, including Search, Model Council, and Enterprise plans.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2533155773",
-     "as_declared": "FR2533155773",
-     "certified": true,
-     "use": "OpenAI is a cloud provider used for artificial intelligence research and deployment. OpenAI models are offered as selectable third-party models.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR1809360201",
-     "as_declared": "FR1809360201",
-     "certified": true,
-     "use": "Snowflake is a data storage and processing provider used as a cloud data warehouse and analytics platform. Data warehouse/analytics and data movement, including the Polytomic Snowflake ↔ Salesforce workflow.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": null,
-     "as_declared": "Airbyte",
-     "provider": "Airbyte",
-     "certified": false,
-     "use": "Airbyte is a data ingestion platform used for data integration and movement. Data movement/CDC to the analytics warehouse; migrating the Stripe integration from Fivetran to Airbyte was considered as a cost-reduction option."
-    },
-    {
-     "id": null,
-     "as_declared": "Anthropic",
-     "provider": "Anthropic",
-     "certified": false,
-     "use": "Anthropic is a cloud provider used for artificial intelligence research and deployment, including AI models like Claude. Anthropic models are offered as selectable third-party models."
-    },
-    {
-     "id": null,
-     "as_declared": "Fivetran",
-     "provider": "Fivetran",
-     "certified": false,
-     "use": "Fivetran is a data ingestion platform used for data integration and movement. Data movement/integration for analytics, sales, and marketing."
-    },
-    {
-     "id": null,
-     "as_declared": "Loops.so",
-     "provider": "Loops.so",
-     "certified": false,
-     "use": "Loops.so is a marketing platform used for email marketing and automation. Lifecycle, upsell, churn-prevention, and resurrection email workflows."
-    },
-    {
-     "id": null,
-     "as_declared": "Merge",
-     "provider": "Merge",
-     "certified": false,
-     "use": "Merge is an integrations provider used as a third-party connector for the Perplexity AI platform. Merge connects a customer's third-party workspace (e.g., Linear) to Perplexity and handles the associated user authentication for that connection."
-    },
-    {
-     "id": null,
-     "as_declared": "Metronome",
-     "provider": "Metronome",
-     "certified": false,
-     "use": "Metronome is a finance and payments provider used for payment processing. Metronome is used to track and bill consumption of paid Perplexity products at the account and seat level, replacing manual usage reconciliation for enterprise and self-serve customers."
-    },
-    {
-     "id": null,
-     "as_declared": "Pipedream",
-     "provider": "Pipedream",
-     "certified": false,
-     "use": "Pipedream is an integrations provider used as a third-party connector for the Perplexity AI platform. Scale access to a large MCP/connector ecosystem."
-    },
-    {
-     "id": null,
-     "as_declared": "Polytomic",
-     "provider": "Polytomic",
-     "certified": false,
-     "use": "Polytomic is a data integration and movement provider. Trialed as an ETL/reverse-ETL alternative to Hightouch and Fivetran for sales and marketing."
-    },
-    {
-     "id": null,
-     "as_declared": "Stripe",
-     "provider": "Stripe",
-     "certified": false,
-     "use": "Stripe is a finance and payments provider used for payment processing. Billing/payment data integration/pipeline context is indicated by the Stripe-named pipeline."
-    }
-   ],
+   "built_on": [],
    "used_by": [
     {
      "id": "FR2631258135",
@@ -22481,46 +22024,6 @@
    "hosted_in": [],
    "flags": []
   },
-  "FR2630354511": {
-   "built_on": [
-    {
-     "id": "F1603047866",
-     "as_declared": "F1603047866",
-     "certified": true,
-     "use": "AWS GovCloud (US) hosts VisualVault Cloud's infrastructure for the government-exclusive offering.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "F1603087869",
-     "as_declared": "F1603087869",
-     "certified": true,
-     "use": "Microsoft Entra ID (via Azure Government) provides internal corporate single sign-on for personnel accessing VisualVault Cloud.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR1807853629A",
-     "as_declared": "FR1807853629A",
-     "certified": true,
-     "use": "CrowdStrike Falcon Platform for Government provides endpoint detection and response across VisualVault's corporate AWS and AWS GovCloud infrastructure, via separate subscriptions for each environment.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2201340492",
-     "as_declared": "FR2201340492",
-     "certified": true,
-     "use": "KnowBe4 Platform provides security awareness training for VisualVault personnel.",
-     "resolved": "id",
-     "listed": true
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "FR2630447318": {
    "built_on": [
     {
@@ -22960,7 +22463,7 @@
      "id": "FR1805751477",
      "as_declared": "FR1805751477",
      "certified": true,
-     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI at location global (not US-only) in a peer Google Cloud project, specbook-production, outside Assured Workloads, with location us in the same project as the fallback for their embeddings. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. It does not handle federal customer data. A founder-run project-clone tool is built to copy a production project into the founder's local development environment on their laptop for debugging, not into this project (a full clone does not check that its object store is local), so a founder's laptop may hold customer content of organizations not in CUI mode. Specset enables CUI mode on any tenant provisioned for a federal customer before federal content is uploaded; the clone tool refuses any organization in CUI mode, for a full clone since 2026-10-12 and for a re-copy of an already-cloned project's files since 2026-10-13, and no organization now in CUI mode has been cloned. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project.",
+     "use": "Google Cloud Platform (Google Services) — primary hosting of all production infrastructure in project specset-prod-assured (Assured Workloads): GKE Autopilot, Cloud SQL, Cloud Storage, Memorystore, Cloud KMS, Cloud Load Balancing and Cloud Armor, Cloud Logging and Monitoring, Secret Manager, Artifact Registry, and Vertex AI (Gemini) model inference, embeddings and Web Grounding for Enterprise. Organizations in CUI mode use Vertex AI in the Assured Workloads project at location us only; other organizations use Vertex AI in a peer Google Cloud project, specbook-production, outside Assured Workloads. Stores and processes customer data. A third Google Cloud project, specbook-development, holds the development user-content buckets, development service identity and development vendor-key secrets; it sits outside Assured Workloads and inside the assessment scope because it shares integration credentials and software delivery with production. A founder-run project-clone tool can copy a production project's documents into that development environment for debugging, so development stores may hold customer content. Two further Google Cloud projects are inside the assessment scope and hold no customer content: specset-dataroom, an investor data room with no connection to the offering, and vanta-scanner, which holds the compliance scanner's federated identity and read-only custom roles outside the boundary project. Gap: the clone tool does not yet exclude the projects of organizations in CUI mode. Plan: block cloning of CUI-mode organizations in the tool and record the rule in the production-access procedure before the 2026-12-01 Ongoing Certification Report.",
      "resolved": "id",
      "listed": true
     },
@@ -22968,15 +22471,7 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "AWS US East/West — supporting services: Amazon SES (outbound transactional email and, since 2026-10-29, email received for project addresses), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and received email), SQS (received-email notifications), GuardDuty (threat detection), and Amazon Bedrock (Claude model inference entered in us-west-2 through global cross-Region inference profiles, which may process requests in any AWS commercial Region; for organizations not in CUI mode only; prompts may include customer document text). For an organization not in CUI mode, notification bodies may carry project content, and a submittal-review notification attaches the marked-up review PDF (on unless the project turns it off) and the review spreadsheet (off unless the project turns it on). Since 2026-10-21 05:32 UTC an organization in CUI mode receives, in place of each notification that can carry project content, a notice with a link and no project content or attachment; the link resolves only for an authenticated member of the organization. Since 2026-10-29 Amazon SES also receives email for project addresses (projects.specset.com): SES accepts the message outside the boundary, scans it, writes it to a KMS-encrypted S3 bucket in the same account and notifies an encrypted SQS queue, and the workers read the queue and the object and delete them. Project addresses are only for organizations with the project email feature and never for organizations in CUI mode; no organization has the feature as of 2026-10-30, and the bucket deletes a message after four days.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "F1603047866",
-     "as_declared": "F1603047866",
-     "certified": true,
-     "use": "AWS GovCloud (US): Amazon Bedrock (Claude model inference) for organizations in CUI mode, with the IAM role the production application assumes for those calls, CloudTrail, KMS and GuardDuty. Not enabled: the setting that turns the route on is off, so no organization's data reaches it, and organizations in CUI mode use only Vertex AI in the Assured Workloads project for model calls.",
+     "use": "AWS US East/West — supporting services: Amazon SES (transactional email), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and a legacy database-backup bucket from the pre-2026 hosting platform), GuardDuty (threat detection), and Amazon Bedrock (Claude model inference entered in us-west-2 through United States inference profiles, except Claude Sonnet 5.5, whose global profile may process requests in any AWS commercial Region; for organizations not in CUI mode only; prompts may include customer document text).",
      "resolved": "id",
      "listed": true
     },
@@ -22984,7 +22479,7 @@
      "id": "F1209051525",
      "as_declared": "F1209051525",
      "certified": true,
-     "use": "Azure Commercial Cloud — Azure OpenAI (GPT model inference for organizations not in CUI mode; prompts may include customer document text. A route for organizations in CUI mode, to the US Data Zone deployments only, is provisioned and not enabled: the setting that turns it on is off, so no organization in CUI mode uses Azure OpenAI. By Microsoft's default, prompts and completions are stored for abuse monitoring in the account's US geography, and content the monitoring flags can be reviewed by authorized Microsoft employees; Specset plans to apply modified abuse monitoring to the deployments organizations in CUI mode would use by 2026-12-31, or to keep them off Azure OpenAI until it is applied), Microsoft Entra ID application registrations for customer 'Sign in with Microsoft' single sign-on, and a Windows evaluation lab in the same subscription, whose runbook allows public or synthetic files only (not technically enforced).",
+     "use": "Azure Commercial Cloud — Azure OpenAI (GPT model inference for organizations not in CUI mode; prompts may include customer document text) and Microsoft Entra ID application registrations for customer 'Sign in with Microsoft' single sign-on. No customer data is stored on Azure.",
      "resolved": "id",
      "listed": true
     },
@@ -23008,7 +22503,7 @@
      "id": "FR2525556241",
      "as_declared": "FR2525556241",
      "certified": true,
-     "use": "Vanta Trust Management Platform — continuous configuration monitoring of the production cloud accounts (read-only metadata), compliance evidence and policies, and the Specset Trust Center at trust.specset.com. Since 2026-10-29 its scanner holds, on the boundary project, custom roles with the permissions of Google's Security Reviewer role except those that list log entries, Data Access audit-log entries and bucket objects. Until then it held that role, which also let it read the boundary project's Data Access audit-log entries and list object names, both of which identify customer documents; whether Vanta read them is not known.",
+     "use": "Vanta Trust Management Platform — continuous configuration monitoring of the production cloud accounts (read-only metadata), compliance evidence and policies, and the Specset Trust Center at trust.specset.com. No customer data.",
      "resolved": "id",
      "listed": true
     },
@@ -23030,6 +22525,13 @@
     },
     {
      "id": null,
+     "as_declared": "Anthropic API (Claude, direct)",
+     "provider": "Anthropic, PBC",
+     "certified": false,
+     "use": "Direct Claude model inference for a small set of models not served through Amazon Bedrock, selectable only by Specset administrators; prompts may include customer document text. Never enabled for organizations in CUI mode."
+    },
+    {
+     "id": null,
      "as_declared": "Intercom",
      "provider": "Intercom, Inc.",
      "certified": false,
@@ -23040,7 +22542,7 @@
      "as_declared": "Google Generative AI (AI Studio)",
      "provider": "Google LLC",
      "certified": false,
-     "use": "Gemini API path outside the Google Cloud FedRAMP boundary. Retired on 2026-11-24: the application no longer calls it, and that day its key was removed from the application's secrets and its hostname from the egress allow-list. It was the embedding provider for organizations not in CUI mode until 2026-11-20, when their embeddings moved to Vertex AI (commercial route, project specbook-production), and from then until its retirement a monitored fallback that served no call; it last received text on 2026-11-20. Prompts could include customer document text, which Google may retain for up to 55 days, so this entry stays listed until about 2027-01-14. Embedding calls for an organization in CUI mode took the assured Vertex AI route in the Assured Workloads project; since 2026-10-21 a call with no organization in its context has too."
+     "use": "Gemini API path outside the Google Cloud FedRAMP boundary, used as the embedding provider for organizations not in CUI mode; prompts may include customer document text. Never used for organizations in CUI mode, whose embeddings run on Vertex AI in the Assured Workloads project. Retirement is planned before the Class C application."
     },
     {
      "id": null,
@@ -23082,42 +22584,35 @@
      "as_declared": "Claude Code (Anthropic) — engineering assistant",
      "provider": "Anthropic, PBC",
      "certified": false,
-     "use": "Coding assistant run on operator laptops by the two technical founders and, since 2026-10-23, a developer. It is in the assessment scope because what it reads is sent to the model provider and can include federal customer data. It acts with the operator's own access, and the operator is responsible for what it reads; as a developer, a person may mint only the read-only service account's tokens and holds no other Google Cloud access to production. Specset's rule since 2026-10-09 is that data of organizations in CUI mode must not reach an engineering assistant, and the tooling keeps its default reads inside that rule. Infrastructure reads go through a dedicated read-only service account with reader roles only, no secret values and no write permission on production; since 2026-10-10 it cannot read the database rows of organizations in CUI mode, credential tables or Data Access audit logs, and it sees those organizations' application log entries only as sanitized copies. Database rows are read through a time-limited tunnel whose start the person running the assistant approves each session, the same founder or developer, not a second person, with Cloud SQL IAM authentication and SELECT-only grants. Every tunnel start is recorded as an Admin Activity audit entry, and an alert fires if the account ever appears as the principal of a write."
+     "use": "Coding assistant used by the founders on operator laptops. It is in the assessment scope because what it reads can include federal customer data: production configuration, cluster state, metadata and application logs read as a dedicated read-only service account, and database rows read through a time-limited tunnel that a founder approves each session. What it reads is sent to the model provider. The service account holds reader roles only and has no write permission on production. Database reads use Cloud SQL IAM authentication with SELECT-only grants. Every tunnel start is recorded as an Admin Activity audit entry, and an alert fires if the account ever appears as the principal of a write. Gap: rows of organizations in CUI mode are not yet excluded from that read-only database role. Plan: enforce the exclusion with row-level security before the 2026-12-01 Ongoing Certification Report."
     },
     {
      "id": null,
      "as_declared": "OpenAI Codex — engineering assistant",
      "provider": "OpenAI",
      "certified": false,
-     "use": "Coding assistant run on operator laptops by the two technical founders and, since 2026-10-23, a developer, in the assessment scope on the same terms as Claude Code. It acts with the operator's own access, under the operator's responsibility for what it reads and the rule that data of organizations in CUI mode must not reach an engineering assistant. It reads the infrastructure as the same read-only service account, which has no write permission on production, and reads database rows through the same SELECT-only, time-limited tunnel once the person running it has started the tunnel from their own terminal or approved its start in Claude Code; Codex's hook refuses tunnel starts. Every tunnel start is recorded as an Admin Activity audit entry, and an alert fires on any write by that account. What it reads is sent to the model provider."
-    },
-    {
-     "id": null,
-     "as_declared": "Google Antigravity — engineering assistant",
-     "provider": "Google LLC",
-     "certified": false,
-     "use": "Coding assistant run on operator laptops, in the assessment scope on the same terms as Claude Code and OpenAI Codex; before 2026-11-10, one technical founder had used it, on code and documentation only. It acts with the operator's own access, under the operator's responsibility for what it reads and the rule that data of organizations in CUI mode must not reach an engineering assistant. A repository hook runs every shell command as the same read-only service account, which has no write permission on production, and refuses what the other assistants' guard refuses. It reads database rows through the same SELECT-only, time-limited tunnel once the person running it has started the tunnel from their own terminal or approved its start in Claude Code; the hook refuses tunnel starts in Antigravity, as Codex's does. Every tunnel start is recorded as an Admin Activity audit entry, and an alert fires on any write by that account. What it reads is sent to Google."
-    },
-    {
-     "id": null,
-     "as_declared": "Cursor (Anysphere) — coding agent",
-     "provider": "Anysphere, Inc.",
-     "certified": false,
-     "use": "Coding agent. Its GitHub App, installed on the marketing website repository only, has read that site's source and proposed changes to it since 2026-09-29; since 2026-10-23 a developer also uses its local agent on the application and infrastructure source. Model inference runs through Cursor's service. It was outside the assessment scope while it reached only the marketing website, and is in it since the local agent began, because its edits affect software integrity and because a script it writes could use the developer's own credentials. Specset's rule is that it works on code only and reads no customer data, and a fail-closed hook in the application and infrastructure repositories refuses the known paths to production, customer data and credentials, including the local development database, object store and vector database, which can hold projects cloned from production; what the developer's credentials reach is bounded by Google Cloud IAM (no production access beyond minting the read-only service account's tokens, and no grant on customer documents) and by the application. Changes reach the application, the infrastructure and www.specset.com only through pull requests that a founder approves under each repository's branch protection."
+     "use": "Coding assistant used by the founders on operator laptops. It is in the assessment scope under the same production-access protocol as Claude Code. It reads as the dedicated read-only service account with no write permission on production, and reads database rows only through the founder-approved, SELECT-only, time-limited tunnel. Every tunnel start is recorded as an Admin Activity audit entry, and an alert fires on any write. What it reads is sent to the model provider. The same planned exclusion of CUI-mode rows applies."
     },
     {
      "id": null,
      "as_declared": "Firecrawl",
      "provider": "Mendable Labs, Inc.",
      "certified": false,
-     "use": "Two dependencies on one vendor. The hosted scraper reads public bid-portal pages for specification research and receives the page URL together with the extraction instructions the assistant's model wrote, which may derive from a user's conversation; no document, embedding or database row is sent. The vendor's PDF parser is a pinned software dependency that runs inside the boundary on customer PDFs, so no customer document reaches the vendor through it. Since 2026-10-21 the hosted scraper refuses an organization in CUI mode; until then such an organization could reach it."
+     "use": "Two dependencies on one vendor. The hosted scraper reads public bid-portal pages for specification research and receives the page URL together with the extraction instructions the assistant's model wrote, which may derive from a user's conversation; no document, embedding or database row is sent. The vendor's PDF parser is a pinned software dependency that runs inside the boundary on customer PDFs, so no customer document reaches the vendor through it. Gap: the scrape tool is not gated on CUI mode, so an organization in CUI mode can reach this non-certified vendor. Plan: apply the integration CUI gate to the tool and its workflow activity before the 2026-12-01 Ongoing Certification Report."
+    },
+    {
+     "id": null,
+     "as_declared": "CARTO basemaps",
+     "provider": "CARTO, Inc.",
+     "certified": false,
+     "use": "Browser-side raster map tiles for one dashboard panel, the closeout facility map. The vendor receives the visitor's IP address and the requested tile coordinates, which disclose the approximate location of a project facility; no project name, address, identifier or document is sent, and no server-side path to the vendor exists. Gap: those tile requests are not gated on CUI mode. Plan: self-host the tiles and remove the egress before the 2026-12-01 Ongoing Certification Report."
     },
     {
      "id": null,
      "as_declared": "Customer single sign-on identity providers (Google Sign-In and customer-configured OpenID Connect providers)",
-     "provider": "The customer's own identity provider: Google Sign-In, or an OpenID Connect provider such as Okta that the customer configures and Specset enables by adding its hostnames to the egress allow-list",
+     "provider": "The customer's own identity provider (Google Sign-In, or any OpenID Connect provider a customer configures)",
      "certified": false,
-     "use": "Customer-chosen authentication for customer users. Specset receives the identity assertion and the claims the customer's provider releases; no project document or row leaves the boundary. A customer-configured provider is reachable only after Specset adds its hostnames to the egress allow-list at the organization's request; none had been added as of this edition. Each provider is the customer's own information resource under the customer's own administration, so its certification status is the customer's decision. Corporate Google single sign-on is enforced for Specset staff and superadmin access."
+     "use": "Customer-chosen authentication for customer users. Specset receives the identity assertion and the claims the customer's provider releases; no project document or row leaves the boundary. Each provider is the customer's own information resource under the customer's own administration, so its certification status is the customer's decision. Corporate Google single sign-on is enforced for Specset staff and superadmin access."
     }
    ],
    "used_by": [],
@@ -24298,6 +23793,46 @@
    "hosted_in": [],
    "flags": []
   },
+  "FR2635930482": {
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "AWS GovCloud (US) hosts VisualVault Cloud's infrastructure for the government-exclusive offering.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1603087869",
+     "as_declared": "F1603087869",
+     "certified": true,
+     "use": "Microsoft Entra ID (via Azure Government) provides internal corporate single sign-on for personnel accessing VisualVault Cloud.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1807853629A",
+     "as_declared": "FR1807853629A",
+     "certified": true,
+     "use": "CrowdStrike Falcon Platform for Government provides endpoint detection and response across VisualVault's corporate AWS and AWS GovCloud infrastructure, via separate subscriptions for each environment.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2201340492",
+     "as_declared": "FR2201340492",
+     "certified": true,
+     "use": "KnowBe4 Platform provides security awareness training for VisualVault personnel.",
+     "resolved": "id",
+     "listed": true
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
   "FR2700137029": {
    "built_on": [
     {
@@ -25436,102 +24971,16 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition).",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR1823447014",
-     "as_declared": "FR1823447014",
-     "certified": true,
-     "use": "Operations alert visibility.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2428769635XL",
-     "as_declared": "FR2428769635XL",
-     "certified": true,
-     "use": "GRC platform and Trust Center.",
+     "use": "AWS infrastructure supporting application hosting, storage, containers, and\nnetworking.",
      "resolved": "id",
      "listed": true
     },
     {
      "id": null,
-     "as_declared": "CrowdStrike Falcon",
+     "as_declared": "CrowdStrike Falcon (Exposure Management / Cloud\nSecurity Posture Management)",
      "provider": "CrowdStrike, Inc.",
      "certified": false,
-     "use": "Endpoint detection and response, vulnerability management, container image scanning, CSPM and DSPM."
-    },
-    {
-     "id": null,
-     "as_declared": "Microsoft Entra ID",
-     "provider": "Microsoft Corporation",
-     "certified": false,
-     "use": "Workforce identity source for administrative access."
-    },
-    {
-     "id": null,
-     "as_declared": "GitHub Enterprise Cloud",
-     "provider": "GitHub, Inc.",
-     "certified": false,
-     "use": "Source control for software and infrastructure code deployed to production."
-    },
-    {
-     "id": null,
-     "as_declared": "Atlassian Jira",
-     "provider": "Atlassian Corporation",
-     "certified": false,
-     "use": "Change and work authorization."
-    },
-    {
-     "id": null,
-     "as_declared": "Salesforce",
-     "provider": "Salesforce, Inc.",
-     "certified": false,
-     "use": "Customer support cases and customer maintenance notifications."
-    },
-    {
-     "id": null,
-     "as_declared": "Qualys Policy Audit",
-     "provider": "Qualys, Inc.",
-     "certified": false,
-     "use": "Configuration compliance scanning."
-    },
-    {
-     "id": null,
-     "as_declared": "PagerDuty",
-     "provider": "PagerDuty, Inc.",
-     "certified": false,
-     "use": "On-call alerting."
-    },
-    {
-     "id": null,
-     "as_declared": "Site24x7",
-     "provider": "Zoho Corporation",
-     "certified": false,
-     "use": "External availability monitoring."
-    },
-    {
-     "id": null,
-     "as_declared": "Cobalt",
-     "provider": "Cobalt Labs, Inc.",
-     "certified": false,
-     "use": "Independent penetration testing."
-    },
-    {
-     "id": null,
-     "as_declared": "nOps Compute Copilot",
-     "provider": "nOps",
-     "certified": false,
-     "use": "Compute cost optimization for autoscaled capacity."
-    },
-    {
-     "id": null,
-     "as_declared": "Harness",
-     "provider": "Harness Inc.",
-     "certified": false,
-     "use": "Deployment orchestration."
+     "use": "Cloud security services - Vulnerability Management, Cloud Security Posture\nManagement"
     }
    ],
    "used_by": [],
@@ -26399,6 +25848,38 @@
      "provider": "Coinbase",
      "certified": false,
      "use": "Handles hosted checkout and payment rails for machine purchases and invoices."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2705956899": {
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "AWS GovCloud (US) - infrastructure and platform services hosting the StratGov Digital landing zone; StratGov Digital inherits applicable controls.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1305072116",
+     "as_declared": "F1305072116",
+     "certified": true,
+     "use": "ServiceNow Government Community Cloud - IT service management platform supporting the Customer Service Portal and Ticketing service.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1807853629A",
+     "as_declared": "FR1807853629A",
+     "certified": true,
+     "use": "Crowdstrike Falcon Platform for Government - Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs.",
+     "resolved": "id",
+     "listed": true
     }
    ],
    "used_by": [],
