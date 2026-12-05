@@ -152,7 +152,15 @@ def timeline(p: dict, rev5: bool) -> dict:
     start = next((d for d in starts if not first_cert or d <= first_cert), "")
     return {"start": start, "first_cert": first_cert,
             "recert": [d for d in certs[1:] if d != first_cert],
-            "first_track": (cert_ev[0].get("cert_type") or "") if cert_ev else ""}
+            "first_track": (cert_ev[0].get("cert_type") or "") if cert_ev else "",
+            "first_class": (cert_ev[0].get("cert_class") or "") if cert_ev else "",
+            "later_grants": [(e["date"][:10], e.get("cert_class") or "") for e in cert_ev[1:]
+                             if (e.get("cert_class") or "") != (cert_ev[0].get("cert_class") or "")],
+            # entered 20x from traditional status (e.g. Legacy FedRAMP Ready); its clock starts on the 20x track
+            # Initial Implementation exists only on 20x even when labeled Rev5 (ElevenLabs), so it doesn't count
+            "converted": bool(cert_ev) and any(str(e.get("cert_type") or "") == "Rev5"
+                                               and status_target(e["description"]) != "Initial Implementation"
+                                               for e in ev if e["date"] < cert_ev[0]["date"])}
 
 
 def normalise(p: dict, grc: set[str], ai: set[str] | None = None) -> dict:
@@ -796,6 +804,17 @@ td.ck{text-align:center;font-family:var(--mono)}
 .tl .tick{fill:var(--ink-soft);font-size:11px}
 .tl .tln{fill:var(--ink);font-size:12px}
 .proc{fill:var(--manual)}
+.tbc-c{fill:var(--referent)}
+.tl text.tbc-v{fill:var(--ink)}
+svg.tbc{min-width:640px}
+.tcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);margin:var(--s-3) 0 var(--s-4)}
+@media (max-width:720px){.tcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc{display:grid;gap:4px;align-content:start;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:var(--s-3)}
+.tc-c{font-size:var(--t-small);color:var(--ink-soft)}
+.tc-v{font-size:var(--t-display);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tc-v small{font-size:var(--t-lede);font-weight:600;margin-left:3px}
+.tc-v .nd{font-size:var(--t-title);color:var(--ink-soft);font-weight:600}
+.tc-s{font-size:var(--t-small);color:var(--ink-soft)}
 .r5band{fill:var(--referent-fill)}
 .r5med{stroke:var(--referent);stroke-width:2}
 .tl .r5lab{fill:var(--referent);font-size:12px;font-weight:600}
@@ -955,6 +974,77 @@ def timeline_chart(a: dict) -> str:
     out.append(f'<text x="{ml + xw / 2:.1f}" y="{H - mb + 34}" text-anchor="middle" class="tick">Days since entering the process</text>')
     out.append("</svg>")
     return "".join(out)
+
+
+def time_by_class(a: dict, digest: str) -> str:
+    """Days from entering the 20x process to the first grant, for 2026-program listings, by the class granted.
+    Same clock as the timeline and the carousel: a listing's first event on the 20x track (timeline())."""
+    rows = [d for d in a["tl_rows"] if not d["r"]["pilot"]]
+    if not rows:
+        return ""
+    by = {c: [d for d in rows if d["r"]["tl"]["first_class"] == f"Class {c}"] for c in "ABCD"}
+
+    def med(xs):
+        xs = sorted(xs)
+        m = len(xs) // 2
+        return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+    fmt_n = lambda v: f"{v:g}"
+    cards = ""
+    for c in "ABCD":
+        ds = by[c]
+        ups = [(d, g) for d in rows for g in d["r"]["tl"]["later_grants"] if g[1] == f"Class {c}"]
+        if ds:
+            xs = [d["to_auth"] for d in ds]
+            big = f'{fmt_n(med(xs))}<small>days</small>'
+            sub = f'median of {len(ds)} grants, range {min(xs)}–{max(xs)}' if len(ds) > 1 else "1 grant"
+            conv = [d for d in ds if d["r"]["tl"]["converted"]]
+            if conv:
+                sub += (f'; {len(conv)} converted from traditional status' if len(conv) > 1
+                        else f'; {esc(conv[0]["r"]["product"])} converted from traditional status')
+        else:
+            big, sub = '<span class="nd">No grants</span>', "none granted as a first 20x authorization"
+        if ups:
+            sub += "; " + "; ".join(f'{esc(d["r"]["product"])} moved up to it {(date.fromisoformat(g[0]) - date.fromisoformat(d["auth"])).days} '
+                                    f'days after its first grant' for d, g in ups)
+        cards += f'<div class="tc"><span class="tc-c">Class {c}</span><span class="tc-v">{big}</span><span class="tc-s">{sub}</span></div>'
+
+    # one bar per listing, fastest at the top, with the median marked
+    rs = sorted(rows, key=lambda d: (d["to_auth"], d["r"]["product"]))
+    m = med([d["to_auth"] for d in by["A"]] or [d["to_auth"] for d in rs])
+    m_lbl = "Class A median" if by["A"] else "median"
+    top = max(d["to_auth"] for d in rs)
+    top = int(-(-top // 30) * 30)
+    W, rh, ml, mr, mt, mb = 1000, 22, 260, 70, 26, 40
+    H = mt + rh * len(rs) + mb
+    x = lambda v: ml + v / top * (W - ml - mr)
+    out = [f'<svg class="tl tbc" viewBox="0 0 {W} {H}" width="100%" role="img" aria-labelledby="tbc-t">'
+           f'<title id="tbc-t">Days from entering the 20x process to the first grant, each 2026-program listing, fastest first</title>']
+    for v in range(0, top + 1, 30):
+        out.append(f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{mt}" y2="{H - mb}" class="gridline"/>'
+                   f'<text x="{x(v):.1f}" y="{H - mb + 16}" text-anchor="middle" class="tick">{v}</text>')
+    for i, d in enumerate(rs):
+        cy = mt + rh * i + rh / 2
+        cls = d["r"]["tl"]["first_class"].replace("Class ", "")
+        name = d["r"]["product"] if len(d["r"]["product"]) <= 34 else d["r"]["product"][:33] + "…"
+        tip = (f'{d["r"]["product"]}: {d["to_auth"]} days, {fmt_date(d["start"])} to {fmt_date(d["auth"])}, '
+               f'{d["r"]["tl"]["first_class"] or "class not recorded"}' + (", converted from traditional status" if d["r"]["tl"]["converted"] else ""))
+        out.append(f'<g><title>{esc(tip)}</title>'
+                   f'<text x="{ml - 10}" y="{cy:.1f}" dy="0.32em" text-anchor="end" class="tln">{esc(name)}</text>'
+                   f'<rect x="{ml}" y="{cy - 7:.1f}" width="{max(x(d["to_auth"]) - ml, 2):.1f}" height="14" rx="2" class="{"tbc-c" if cls == "C" else "proc"}"/>'
+                   f'<text x="{x(d["to_auth"]) + 6:.1f}" y="{cy:.1f}" dy="0.32em" class="tlv tbc-v">{d["to_auth"]}{"" if cls == "A" else " · " + cls}</text></g>')
+    out.append(f'<line x1="{x(m):.1f}" x2="{x(m):.1f}" y1="{mt - 4}" y2="{H - mb}" class="today"/>'
+               f'<text x="{x(m) + 4:.1f}" y="{mt - 10}" class="tick">{m_lbl} {fmt_n(m)}</text>'
+               f'<text x="{ml + (W - ml - mr) / 2:.1f}" y="{H - 2}" text-anchor="middle" class="tick">Days from entering the 20x process to the first grant</text></svg>')
+    n_c = len(by["C"])
+    return f"""<section class="fig wide" id="time-by-class">
+      <h2>How long a 20x grant takes, by class</h2>
+      <p class="note">Days from the day a 2026-program listing entered the 20x process to its first grant, the same clock as the timeline above. {len(rows)} listings have both dates; the pilot is left out. Bars are Class A unless marked{"; the Class C bar is marked C" if n_c == 1 else ""}.</p>
+      <div class="tcs">{cards}</div>
+      <div class="scroll">{"".join(out)}</div>
+      <p class="note" style="margin-top:var(--s-3)">Dates are as FedRAMP's status history records them. Some In Process dates were entered after the fact, and some Initial Implementation entries were later deleted, so a listing's clock starts at its earliest 20x event still on record. A listing that entered 20x from traditional status (Legacy FedRAMP Ready) is counted from its first 20x event, not from its traditional history.</p>
+      {prov(a, digest, f"status history of {len(rows)} 2026-program 20x listings with FedRAMP Certified status")}
+    </section>
+"""
 
 
 def days_between(a_: str, b_: str) -> int:
@@ -1642,9 +1732,10 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <div class="legend"><span>{legend_swatch("tl-proc")}In process</span><span>{legend_swatch("tl-pil")}In process, pilot</span><span>{legend_swatch("tl-auth")}Authorized</span><span>{legend_swatch("tl-tail")}Since authorization, no agency ATO</span><span>{legend_swatch("tl-has")}Has an agency ATO</span><span>{legend_swatch("tl-recert")}Listing re-certified</span><span>{legend_swatch("tl-band")}Traditional, middle half of products</span></div>
       <div class="scroll">{timeline_chart(a)}</div>
       <p class="note" style="margin-top:var(--s-3)">{len(a["tw_cert"]) - len(a["tl_rows"])} authorized 20x {"product is" if len(a["tw_cert"]) - len(a["tl_rows"]) == 1 else "products are"} left out because {"its" if len(a["tw_cert"]) - len(a["tl_rows"]) == 1 else "their"} status history starts at authorization. Agency ATO dates are not in the export, so a filled tail means an agency relies on the product now, not since the date it was authorized. Pilots are included here because the question is how long agency adoption takes, which the invitation did not shorten. Both tracks are timed from the marketplace listing; preparation before a listing appears is not visible on either.</p>
-      {prov(a, digest, f'status history of {len(a["tl_rows"])} 20x and {a["timing"]["rev5_n"]} traditional listings authorized since {fmt_date(a["first"])}; days counted from each listing\'s first In Process status (Agency Authorization In Process for traditional listings)')}
+      {prov(a, digest, f'status history of {len(a["tl_rows"])} 20x and {a["timing"]["rev5_n"]} traditional listings authorized since {fmt_date(a["first"])}; days counted from each listing\'s first event on the 20x track (Agency Authorization In Process for traditional listings)')}
     </section>
 
+    {time_by_class(a, digest)}
     <section class="fig wide" id="by-class">
       <h2>Agency adoption of 20x, by class and program</h2>
       <p class="note">Share of authorized 20x products in each class with at least one agency ATO besides the FedRAMP PMO. The filled part of each bar is agency adoption; the rest is authorizations no agency has relied on.</p>
