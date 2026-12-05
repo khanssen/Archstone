@@ -516,8 +516,8 @@ def analyse(rows: list[dict], snap: str) -> dict:
     recent_first = [r for r in tw_cert if r["tl"]["first_cert"] and days(r["tl"]["first_cert"], snap) <= 30]
 
     grc_share = [
-        {"label": "20x authorized", "sub": "self-declared GRC tag", "kind": "tag", **share(tw_cert, "grc_tag")},
-        {"label": "20x authorized", "sub": "GRC classification feed", "kind": "list", **share(tw_cert, "grc")},
+        {"label": "20x certified", "sub": "self-declared GRC tag", "kind": "tag", **share(tw_cert, "grc_tag")},
+        {"label": "20x certified", "sub": "GRC classification feed", "kind": "list", **share(tw_cert, "grc")},
         {"label": "20x in process", "sub": "self-declared GRC tag", "kind": "tag", **share(pipeline, "grc_tag")},
         {"label": f"Traditional, authorized since {fmt_date(first)}", "sub": "self-declared GRC tag", "kind": "tag",
          **share([r for r in since if r["track"] == "Rev5"], "grc_tag")},
@@ -641,7 +641,7 @@ def bar_chart(a: dict) -> str:
         return mt + plot_h - v / top * plot_h
 
     parts = [f'<svg class="bars" viewBox="0 0 {W} {H}" width="100%" role="img" '
-             f'aria-labelledby="bars-title"><title id="bars-title">FedRAMP 20x authorizations '
+             f'aria-labelledby="bars-title"><title id="bars-title">FedRAMP 20x certifications '
              f'per month, split by GRC vendors, other providers, and those with an agency ATO</title>']
     step = 2 if top <= 8 else max(1, top // 4)
     for v in range(0, top + 1, step):
@@ -910,7 +910,7 @@ footer a{color:var(--ink-soft)}
 def timeline_chart(a: dict) -> str:
     rows = a["tl_rows"]
     if not rows:
-        return "<p>No 20x products have both a start and an authorization date in their status history.</p>"
+        return "<p>No 20x products have both a start and a certification date in their status history.</p>"
     tm = a["timing"]
     groups = [("Open 20x", [d for d in rows if not d["r"]["pilot"]]),
               ("20x Pilot · invitation-only", [d for d in rows if d["r"]["pilot"]])]
@@ -925,7 +925,7 @@ def timeline_chart(a: dict) -> str:
         return ml + v / top_days * xw
 
     out = [f'<svg class="tl" viewBox="0 0 {W} {H}" width="100%" role="img" aria-labelledby="tl-t">'
-           f'<title id="tl-t">Days since each 20x product entered the process: time to authorization, then time '
+           f'<title id="tl-t">Days since each 20x product entered the process: time to certification, then time '
            f'without an agency, against the usual traditional FedRAMP time to an agency-backed authorization</title>']
     if tm["rev5_q1"] is not None:
         x1, x3 = x(tm["rev5_q1"]), x(tm["rev5_q3"])
@@ -952,7 +952,7 @@ def timeline_chart(a: dict) -> str:
         cy = top + rh / 2
         xa, xe = x(d["to_auth"]), x(d["elapsed"])
         has = r["n_agencies"] > 0
-        tip = (f'{r["product"]} ({r["csp"]}). Entered the process {fmt_date(d["start"])}; authorized after '
+        tip = (f'{r["product"]} ({r["csp"]}). Entered the process {fmt_date(d["start"])}; certified after '
                f'{d["to_auth"]} days ({fmt_date(d["auth"])}). {d["elapsed"]} days since entering. '
                + (f'Agency ATOs: {", ".join(r["agencies"])}.' if has else 'No agency ATO.')
                + (f' Listing re-certified {", ".join(fmt_date(z) for z in d["recert"])}.' if d["recert"] else ""))
@@ -977,7 +977,7 @@ def timeline_chart(a: dict) -> str:
 
 
 def time_by_class(a: dict, digest: str) -> str:
-    """Days from entering the 20x process to the first grant, for 2026-program listings, by the class granted.
+    """Days from entering the 20x process to the first FedRAMP Certification, for 2026-program listings, by class.
     Same clock as the timeline and the carousel: a listing's first event on the 20x track (timeline())."""
     rows = [d for d in a["tl_rows"] if not d["r"]["pilot"]]
     if not rows:
@@ -996,16 +996,16 @@ def time_by_class(a: dict, digest: str) -> str:
         if ds:
             xs = [d["to_auth"] for d in ds]
             big = f'{fmt_n(med(xs))}<small>days</small>'
-            sub = f'median of {len(ds)} grants, range {min(xs)}–{max(xs)}' if len(ds) > 1 else "1 grant"
+            sub = f'median of {len(ds)} certifications, range {min(xs)}–{max(xs)}' if len(ds) > 1 else "1 certification"
             conv = [d for d in ds if d["r"]["tl"]["converted"]]
             if conv:
                 sub += (f'; {len(conv)} converted from traditional status' if len(conv) > 1
                         else f'; {esc(conv[0]["r"]["product"])} converted from traditional status')
         else:
-            big, sub = '<span class="nd">No grants</span>', "none granted as a first 20x authorization"
+            big, sub = '<span class="nd">None yet</span>', f"no listing certified at Class {c} yet"
         if ups:
-            sub += "; " + "; ".join(f'{esc(d["r"]["product"])} moved up to it {(date.fromisoformat(g[0]) - date.fromisoformat(d["auth"])).days} '
-                                    f'days after its first grant' for d, g in ups)
+            sub += "; " + "; ".join(f'{esc(d["r"]["product"])} was certified at {esc(g[1])} {(date.fromisoformat(g[0]) - date.fromisoformat(d["auth"])).days} '
+                                    f'days after its {esc(d["r"]["tl"]["first_class"])} certification' for d, g in ups)
         cards += f'<div class="tc"><span class="tc-c">Class {c}</span><span class="tc-v">{big}</span><span class="tc-s">{sub}</span></div>'
 
     # one bar per listing, fastest at the top, with the median marked
@@ -1018,7 +1018,7 @@ def time_by_class(a: dict, digest: str) -> str:
     H = mt + rh * len(rs) + mb
     x = lambda v: ml + v / top * (W - ml - mr)
     out = [f'<svg class="tl tbc" viewBox="0 0 {W} {H}" width="100%" role="img" aria-labelledby="tbc-t">'
-           f'<title id="tbc-t">Days from entering the 20x process to the first grant, each 2026-program listing, fastest first</title>']
+           f'<title id="tbc-t">Days from entering the 20x process to FedRAMP Certification, each 2026-program listing, fastest first</title>']
     for v in range(0, top + 1, 30):
         out.append(f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{mt}" y2="{H - mb}" class="gridline"/>'
                    f'<text x="{x(v):.1f}" y="{H - mb + 16}" text-anchor="middle" class="tick">{v}</text>')
@@ -1034,11 +1034,11 @@ def time_by_class(a: dict, digest: str) -> str:
                    f'<text x="{x(d["to_auth"]) + 6:.1f}" y="{cy:.1f}" dy="0.32em" class="tlv tbc-v">{d["to_auth"]}{"" if cls == "A" else " · " + cls}</text></g>')
     out.append(f'<line x1="{x(m):.1f}" x2="{x(m):.1f}" y1="{mt - 4}" y2="{H - mb}" class="today"/>'
                f'<text x="{x(m) + 4:.1f}" y="{mt - 10}" class="tick">{m_lbl} {fmt_n(m)}</text>'
-               f'<text x="{ml + (W - ml - mr) / 2:.1f}" y="{H - 2}" text-anchor="middle" class="tick">Days from entering the 20x process to the first grant</text></svg>')
+               f'<text x="{ml + (W - ml - mr) / 2:.1f}" y="{H - 2}" text-anchor="middle" class="tick">Days from entering the 20x process to FedRAMP Certification</text></svg>')
     n_c = len(by["C"])
     return f"""<section class="fig wide" id="time-by-class">
-      <h2>How long a 20x grant takes, by class</h2>
-      <p class="note">Days from the day a 2026-program listing entered the 20x process to its first grant, the same clock as the timeline above. {len(rows)} listings have both dates; the pilot is left out. Bars are Class A unless marked{"; the Class C bar is marked C" if n_c == 1 else ""}.</p>
+      <h2>How long 20x certification takes, by class</h2>
+      <p class="note">Days from the day a 2026-program listing entered the 20x process to its first FedRAMP Certification, the same clock as the timeline above. {len(rows)} listings have both dates; the pilot is left out. Bars are Class A unless marked{"; the Class C bar is marked C" if n_c == 1 else ""}.</p>
       <div class="tcs">{cards}</div>
       <div class="scroll">{"".join(out)}</div>
       <p class="note" style="margin-top:var(--s-3)">Dates are as FedRAMP's status history records them. Some In Process dates were entered after the fact, and some Initial Implementation entries were later deleted, so a listing's clock starts at its earliest 20x event still on record. A listing that entered 20x from traditional status (Legacy FedRAMP Ready) is counted from its first 20x event, not from its traditional history.</p>
@@ -1222,9 +1222,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     kept_mark = ('<a class="lg" href="#kept-20x-atos" title="Includes agency ATOs FedRAMP no longer publishes">*</a>'
                  if xk.get("atos") else "")
     now_txt = (f' (today\'s export shows {words(xk["published_with"])})' if xk.get("atos") and xk.get("published_with") != tw["with"] else "")
-    lede = (f'FedRAMP has issued <b>{tw["n"]} 20x authorizations</b> in the {a["days"]} days since '
+    lede = (f'FedRAMP has granted <b>{tw["n"]} 20x certifications</b> in the {a["days"]} days since '
             f'the first, on {fmt_date(a["first"])}. <b>{tw["with"]} of them</b>{kept_mark} have ever had an agency '
-            f'authorization on record from anyone other than the FedRAMP PMO{now_txt}. Of the {grc["n"]} held by GRC and compliance-automation vendors, '
+            f'ATO on record from anyone other than the FedRAMP PMO{now_txt}. Of the {grc["n"]} held by GRC and compliance-automation vendors, '
             f'<b>{words(grc["with"])} {"has" if grc["with"] == 1 else "have"} an agency customer</b>.')
 
     # Timeline title: only claim "doesn't shorten" while most waiting pilots are past the traditional median.
@@ -1243,9 +1243,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     if grc["n"]:
         intro.append(
             f'Those figures understate the program. GRC and compliance-automation vendors are heavily '
-            f'over-represented: they hold <b>{grc["n"]} of the {tw["n"]}</b> 20x authorizations ({pct(grc["n"] / tw["n"])}). '
+            f'over-represented: they hold <b>{grc["n"]} of the {tw["n"]}</b> 20x certifications ({pct(grc["n"] / tw["n"])}). '
             f'By the category providers choose for their own listings, GRC tools are {pct(ttag["share"])} of 20x '
-            f'authorizations against {pct(rtag["share"])} of traditional FedRAMP authorizations issued over the same period.')
+            f'certifications against {pct(rtag["share"])} of traditional FedRAMP authorizations issued over the same period.')
         if grc["with"] == 0:
             have = (f'all {len(r5grc)} GRC products' if r5grc_with == len(r5grc)
                     else f'{r5grc_with} of the {len(r5grc)} GRC products')
@@ -1285,7 +1285,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
                        f'{"ATO" if n == 1 else "ATOs"} on 20x products {"is" if n == 1 else "are"} no longer listed.</b> '
                        f'The marketplace showed {"it" if n == 1 else "them"} through {fmt_date(last)}: '
                        f'{"; ".join(parts)}. {"It is" if n == 1 else "They are"} absent from every export since, '
-                       f'while the products remain authorized. The marketplace gives no reason. The counts on this '
+                       f'while the products remain certified. The marketplace gives no reason. The counts on this '
                        f'page use the current export.</p>')
 
     # Products authorized on both tracks, folded into the objections section.
@@ -1363,11 +1363,11 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             bits.append(f'{dc["filled"]} {"listing keeps" if dc["filled"] == 1 else "listings keep"} the last date '
                         f'the marketplace displayed for {"it" if dc["filled"] == 1 else "them"}')
         if dc["from_log"]:
-            bits.append(f'{dc["from_log"]} {"authorization" if dc["from_log"] == 1 else "authorizations"} first seen '
+            bits.append(f'{dc["from_log"]} {"listing" if dc["from_log"] == 1 else "listings"} first certified '
                         f'after the date was removed {"is" if dc["from_log"] == 1 else "are"} dated from the first '
                         f'"FedRAMP Certified" entry in {"its" if dc["from_log"] == 1 else "their"} status history')
-        carry_li += (f'<li><b>Authorization dates from {fmt_date(dc["since"])}.</b> The marketplace stopped showing a '
-                     f'certification date for {dc["tracks"]} authorizations: the export from {fmt_date(dc["since"])} '
+        carry_li += (f'<li><b>Certification dates from {fmt_date(dc["since"])}.</b> The marketplace stopped showing a '
+                     f'certification date for {dc["tracks"]} listings: the export from {fmt_date(dc["since"])} '
                      f'onward leaves the field empty. {"; ".join(bits)}. Listings that never displayed '
                      f'a date stay undated.</li>')
 
@@ -1386,14 +1386,14 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     ua = at["unassessed"]
     asr_notes = []
     if ua:
-        asr_notes.append(f'{len(ua)} authorized 20x {"product lists" if len(ua) == 1 else "products list"} no recognized '
+        asr_notes.append(f'{len(ua)} certified 20x {"product lists" if len(ua) == 1 else "products list"} no recognized '
                          f'assessor: {"; ".join(esc(r["product"]) + (" (" + esc(r["cls"]) + ")" if r["cls"] and r["cls"] != "Unknown" else "") for r in ua)}. '
                          f'Some Class A listings describe their package as a self-attestation.')
     if at["own"]:
         bits = [f'{esc(o["assessor"])} ({esc(o["r"]["product"])}, assessed by {esc(o["r"]["assessor"]) or "no assessor listed"})'
                 for o in at["own"]]
         asr_notes.append(f'{words(len(bits)).capitalize()} recognized {"3PAO also holds" if len(bits) == 1 else "3PAOs also hold"} '
-                         f'a 20x authorization of {"its" if len(bits) == 1 else "their"} own: {"; ".join(bits)}.')
+                         f'a 20x certification of {"its" if len(bits) == 1 else "their"} own: {"; ".join(bits)}.')
     if at["other"]:
         bits = [f'{esc(k)} ({len(v)})' for k, v in sorted(at["other"].items())]
         asr_notes.append(f'Named as assessor on 20x listings but not in the FedRAMP assessor directory: {", ".join(bits)}.')
@@ -1460,9 +1460,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     opn = [r for r in a["tw_cert"] if r["cert_type"] != "20x Pilot"]
     class_rows += class_row("20x Pilot", "invitation-only, all classes", stats(pil), total=True)
     class_rows += class_row("Open 20x", "all classes", stats(opn))
-    class_rows += class_row("All 20x", f'{a["tw_stats"]["n"]} authorized', a["tw_stats"], total=True)
+    class_rows += class_row("All 20x", f'{a["tw_stats"]["n"]} certified', a["tw_stats"], total=True)
     ng = a["nongrc_stats"]
-    class_rows += class_row("20x excluding GRC vendors", f'{ng["n"]} authorized, GRC classification feed removed', ng)
+    class_rows += class_row("20x excluding GRC vendors", f'{ng["n"]} certified, GRC classification feed removed', ng)
 
     adopter_rows = "".join(
         f'<tr><td>{esc(d["agency"])}</td><td>{esc(", ".join(r["product"] for r in d["x20"]))}</td>'
@@ -1509,8 +1509,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     def grc_by_type():
         order = [("Rev5", "Agency", "Traditional, agency path", "sponsored by an agency from the start"),
                  ("Rev5", "JAB", "Traditional, JAB path", "Joint Authorization Board"),
-                 ("20x Pilot", "Program", "20x Pilot", "authorized by the FedRAMP PMO"),
-                 ("20x", "Program", "20x", "authorized by the FedRAMP PMO")]
+                 ("20x Pilot", "Program", "20x Pilot", "certified by the FedRAMP PMO"),
+                 ("20x", "Program", "20x", "certified by the FedRAMP PMO")]
         ps_all = a["grc_by_track"]["Rev5"] + a["grc_by_track"]["20x"]
         rows_ = []
         for ctype, path, name, sub in order:
@@ -1550,7 +1550,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     tm_x20, tm_r5, tm_pel = (fmt_days(a["timing"]["x20_median"]), fmt_days(a["timing"]["rev5_median"]),
                              fmt_days(a["timing"]["pilot_elapsed_median"]))
     coh = a["timing"]["cohort"]
-    longest_txt = (f'. None has been authorized after day {coh["longest"]}' if coh["longest"] is not None
+    longest_txt = (f'. None has been certified after day {coh["longest"]}' if coh["longest"] is not None
                    and coh["waiting"] and coh["longest"] < coh["window"] else "")
 
     n_amb = len(a["ambiguous"])
@@ -1611,14 +1611,14 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
 
         rows_rm = "".join(rm_row(r) for r in rm)
         main_tbl = (f"""<div class="tbl"><table>
-        <thead><tr><th>Product</th><th>Track</th><th>Status when last seen</th><th class="n">Authorized</th><th class="n">Agencies</th><th class="n">Last seen</th></tr></thead>
+        <thead><tr><th>Product</th><th>Track</th><th>Status when last seen</th><th class="n">Certified</th><th class="n">Agencies</th><th class="n">Last seen</th></tr></thead>
         <tbody>{rows_rm}</tbody>
       </table></div>""" if rm else "")
         main_tbl = fold(f'Show the {len(rm)} removed {"listing" if len(rm) == 1 else "listings"}', main_tbl) if rm else ""
 
         def why(r):
             if r["kind"] == "superseded":
-                return f'Superseded: authorized as {esc(r["successor"])}'
+                return f'Superseded: certified as {esc(r["successor"])}'
             if r["kind"] == "relisted":
                 return f'Relisted: on the marketplace as {esc(r["successor_id"])} ({esc(r.get("successor_status") or "status not shown")})'
             if r["kind"] == "on_page":
@@ -1636,7 +1636,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             n_tr = len(other) - n_sup - n_pg - n_rl
             parts = []
             if n_sup:
-                parts.append(f'<b>Superseded ({n_sup}):</b> the provider holds a FedRAMP Certified listing under the same marketplace ID with a suffix added, which is how the marketplace records an uplift or re-authorization; the older listing was never updated.')
+                parts.append(f'<b>Superseded ({n_sup}):</b> the provider holds a FedRAMP Certified listing under the same marketplace ID with a suffix added, which is how the marketplace records an uplift or re-certification; the older listing was never updated.')
             if n_rl:
                 parts.append(f'<b>Relisted ({n_rl}):</b> the same provider and product are on the current export under a different marketplace ID. Most were re-issued on November 3, 2026, when FedRAMP moved the marketplace to a new backend.')
             if n_pg:
@@ -1646,7 +1646,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             rows_o = "".join(rm_row(r, f'<td>{why(r)}</td>') for r in sorted(other, key=lambda r: (r["kind"], r["product"].lower())))
             other_html = fold(f"Not counted as removals ({len(other)})", f"""<p class="note">These listings are missing from the current export but are not counted as removals. {" ".join(parts)} The export does not say why a listing appears or is withdrawn, and this page does not infer either; open a row's history for the evidence.</p>
       <div class="tbl"><table>
-        <thead><tr><th>Product</th><th>Track</th><th>Status when last seen</th><th class="n">Authorized</th><th class="n">Agencies</th><th>Why not counted</th><th class="n">Last seen</th></tr></thead>
+        <thead><tr><th>Product</th><th>Track</th><th>Status when last seen</th><th class="n">Certified</th><th class="n">Agencies</th><th>Why not counted</th><th class="n">Last seen</th></tr></thead>
         <tbody>{rows_o}</tbody>
       </table></div>""")
 
@@ -1655,9 +1655,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <div class="big">
         <div><span class="num">{len(rm)}</span><span class="lbl">{"listing" if len(rm) == 1 else "listings"} removed{since_txt}, both tracks</span></div>
         <div><span class="num{" gap" if rm20 else ""}">{len(rm20)}</span><span class="lbl">of them on the 20x track</span></div>
-        <div><span class="num">{len(rmc)}</span><span class="lbl">of them had been authorized</span></div>
+        <div><span class="num">{len(rmc)}</span><span class="lbl">of them had been certified</span></div>
       </div>
-      <p class="note">Listings that appeared in an earlier snapshot of the marketplace export and are missing from the current one, with their status as last seen. A listing is not counted if a newer listing for the same product (same ID plus a suffix) is authorized, if the same provider and product are still listed under a different ID, or if it was absent from the first snapshot and in the export for under {TRANSIENT_DAYS} days; those are listed separately below. Snapshots have been kept{since_txt}, so removals before then are not visible. The export does not say why a listing was removed.</p>
+      <p class="note">Listings that appeared in an earlier snapshot of the marketplace export and are missing from the current one, with their status as last seen. A listing is not counted if a newer listing for the same product (same ID plus a suffix) is certified, if the same provider and product are still listed under a different ID, or if it was absent from the first snapshot and in the export for under {TRANSIENT_DAYS} days; those are listed separately below. Snapshots have been kept{since_txt}, so removals before then are not visible. The export does not say why a listing was removed.</p>
       {main_tbl}
       {other_html}
       {prov(a, digest, "comparison of dated marketplace snapshots")}
@@ -1667,7 +1667,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     rev5_since = a["rev5_since"]
     grc_list = ", ".join(esc(x) for x in a["grc_providers"])
     title = "FedRAMP 20x agency adoption"
-    desc = (f'{tw["n"]} FedRAMP 20x authorizations, {tw["with"]} with an agency ATO. '
+    desc = (f'{tw["n"]} FedRAMP 20x certifications, {tw["with"]} with an agency ATO. '
             f'Updated from the FedRAMP Marketplace on {fmt_date(a["snapshot"])}.')
 
     return f"""<!DOCTYPE html>
@@ -1687,7 +1687,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
 <meta property="og:image" content="{SITE}{PAGE_PATH}og.png?v={a["snapshot"]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{tw["n"]} FedRAMP 20x authorizations, {tw["with"]} with an agency ATO. FedRAMP Marketplace data, {fmt_date(a["snapshot"])}.">
+<meta property="og:image:alt" content="{tw["n"]} FedRAMP 20x certifications, {tw["with"]} with an agency ATO. FedRAMP Marketplace data, {fmt_date(a["snapshot"])}.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}{PAGE_PATH}og.png?v={a["snapshot"]}">
 <meta name="data-snapshot" content="{a["snapshot"]}">
@@ -1712,7 +1712,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     <span><b>Data</b> FedRAMP Marketplace, {fmt_date(a["snapshot"])}</span>
     <span><b>Records</b> {a["records"]:,}</span>
     <span data-checked="{esc(a["checked"])}"><b>Last checked</b> {fmt_date(a["checked"])}</span>
-    <span><a href="20x-products.csv">Authorized 20x products (CSV)</a></span> <span><a href="20x-pipeline.csv">20x queue (CSV)</a></span>
+    <span><a href="20x-products.csv">Certified 20x products (CSV)</a></span> <span><a href="20x-pipeline.csv">20x queue (CSV)</a></span>
   </div>
 
   <form class="lkup" action="/fedramp-lookup/" method="get" role="search">
@@ -1723,22 +1723,22 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
   <div class="figs">
     <section class="fig wide" id="timeline">
       <h2>{esc(tl_title).replace("changes where in", "changes <em>where</em> in", 1)}</h2>
-      <p class="note">Every row starts on the day the product's marketplace listing entered the process. The grey bar runs to its 20x authorization; the dashed line runs from there to today. The shaded band is where a traditional FedRAMP authorization usually lands, middle half of products, measured the same way from the listing date. A traditional agency-path authorization comes with its sponsoring agency, so it is the point where an agency is relying on the product. For 20x that point has not arrived.</p>
+      <p class="note">Every row starts on the day the product's marketplace listing entered the process. The grey bar runs to its 20x certification; the dashed line runs from there to today. The shaded band is where a traditional FedRAMP authorization usually lands, middle half of products, measured the same way from the listing date. A traditional agency-path authorization comes with its sponsoring agency, so it is the point where an agency is relying on the product. For 20x that point has not arrived.</p>
       <div class="stats3">
-        <div><span class="num">{coh["k"]} of {coh["n"]}</span><span class="lbl">2026-program 20x listings in the process at least {coh["window"]} days that were authorized within {coh["window"]}; {coh["waiting"]} are still waiting{longest_txt}. Pilot listings excluded: the pilot ran to a fixed window.</span></div>
+        <div><span class="num">{coh["k"]} of {coh["n"]}</span><span class="lbl">2026-program 20x listings in the process at least {coh["window"]} days that were certified within {coh["window"]}; {coh["waiting"]} are still waiting{longest_txt}. Pilot listings excluded: the pilot ran to a fixed window.</span></div>
         <div><span class="num">{tm_r5}<small>days</small></span><span class="lbl">median to a traditional authorization, which arrives with its sponsoring agency</span></div>
         <div><span class="num gap">{tm_pel}<small>days</small></span><span class="lbl">median time since entering for the {a["timing"]["pilot_wait_n"]} pilot products still without an agency; {a["timing"]["pilot_past_rev5"]} are past the traditional median</span></div>
       </div>
-      <div class="legend"><span>{legend_swatch("tl-proc")}In process</span><span>{legend_swatch("tl-pil")}In process, pilot</span><span>{legend_swatch("tl-auth")}Authorized</span><span>{legend_swatch("tl-tail")}Since authorization, no agency ATO</span><span>{legend_swatch("tl-has")}Has an agency ATO</span><span>{legend_swatch("tl-recert")}Listing re-certified</span><span>{legend_swatch("tl-band")}Traditional, middle half of products</span></div>
+      <div class="legend"><span>{legend_swatch("tl-proc")}In process</span><span>{legend_swatch("tl-pil")}In process, pilot</span><span>{legend_swatch("tl-auth")}Certified</span><span>{legend_swatch("tl-tail")}Since certification, no agency ATO</span><span>{legend_swatch("tl-has")}Has an agency ATO</span><span>{legend_swatch("tl-recert")}Listing re-certified</span><span>{legend_swatch("tl-band")}Traditional, middle half of products</span></div>
       <div class="scroll">{timeline_chart(a)}</div>
-      <p class="note" style="margin-top:var(--s-3)">{len(a["tw_cert"]) - len(a["tl_rows"])} authorized 20x {"product is" if len(a["tw_cert"]) - len(a["tl_rows"]) == 1 else "products are"} left out because {"its" if len(a["tw_cert"]) - len(a["tl_rows"]) == 1 else "their"} status history starts at authorization. Agency ATO dates are not in the export, so a filled tail means an agency relies on the product now, not since the date it was authorized. Pilots are included here because the question is how long agency adoption takes, which the invitation did not shorten. Both tracks are timed from the marketplace listing; preparation before a listing appears is not visible on either.</p>
-      {prov(a, digest, f'status history of {len(a["tl_rows"])} 20x and {a["timing"]["rev5_n"]} traditional listings authorized since {fmt_date(a["first"])}; days counted from each listing\'s first event on the 20x track (Agency Authorization In Process for traditional listings)')}
+      <p class="note" style="margin-top:var(--s-3)">{len(a["tw_cert"]) - len(a["tl_rows"])} certified 20x {"product is" if len(a["tw_cert"]) - len(a["tl_rows"]) == 1 else "products are"} left out because {"its" if len(a["tw_cert"]) - len(a["tl_rows"]) == 1 else "their"} status history starts at certification. Agency ATO dates are not in the export, so a filled tail means an agency relies on the product now, not since the date it was certified. Pilots are included here because the question is how long agency adoption takes, which the invitation did not shorten. Both tracks are timed from the marketplace listing; preparation before a listing appears is not visible on either.</p>
+      {prov(a, digest, f'status history of {len(a["tl_rows"])} 20x and {a["timing"]["rev5_n"]} traditional listings certified since {fmt_date(a["first"])}; days counted from each listing\'s first event on the 20x track (Agency Authorization In Process for traditional listings)')}
     </section>
 
     {time_by_class(a, digest)}
     <section class="fig wide" id="by-class">
       <h2>Agency adoption of 20x, by class and program</h2>
-      <p class="note">Share of authorized 20x products in each class with at least one agency ATO besides the FedRAMP PMO. The filled part of each bar is agency adoption; the rest is authorizations no agency has relied on.</p>
+      <p class="note">Share of certified 20x products in each class with at least one agency ATO besides the FedRAMP PMO. The filled part of each bar is agency adoption; the rest is certifications no agency has relied on.</p>
       <div class="cls">{class_rows}</div>
       {prov(a, digest, f'{len(a["tw_cert"])} 20x products with FedRAMP Certified status, by marketplace class')}
     </section>
@@ -1764,10 +1764,10 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     {sam_section(a.get("sam"))}
     <section class="fig wide" id="grc-share">
       <h2>How much of 20x is GRC tooling</h2>
-      <p class="note">Share of products that are governance, risk and compliance tools, counted two ways. The <b>self-declared tag</b> is the "Governance, Risk, and Compliance (GRC)" business category providers choose for their own marketplace listing; it applies to both tracks the same way. The <b>classification feed</b> is a separately maintained list of providers whose product is compliance automation (feed data as of {fmt_date(a["grc_date"])}); it catches vendors that did not tag themselves, and is applied here to authorized 20x products only.{carry_note}</p>
+      <p class="note">Share of products that are governance, risk and compliance tools, counted two ways. The <b>self-declared tag</b> is the "Governance, Risk, and Compliance (GRC)" business category providers choose for their own marketplace listing; it applies to both tracks the same way. The <b>classification feed</b> is a separately maintained list of providers whose product is compliance automation (feed data as of {fmt_date(a["grc_date"])}); it catches vendors that did not tag themselves, and is applied here to certified 20x products only.{carry_note}</p>
       <div class="cls">{grc_rows}</div>
-      {fold("Authorized 20x products counted as GRC, by either method", f'''<div class="list tbl" data-filter><table>
-        <thead><tr><th>Product</th><th class="hide-sm">Provider</th><th class="n" data-sort data-sort-on="1">Authorized</th><th class="ck">Self-tagged</th><th class="ck">Classified</th><th class="n">Agencies</th></tr></thead>
+      {fold("Certified 20x products counted as GRC, by either method", f'''<div class="list tbl" data-filter><table>
+        <thead><tr><th>Product</th><th class="hide-sm">Provider</th><th class="n" data-sort data-sort-on="1">Certified</th><th class="ck">Self-tagged</th><th class="ck">Classified</th><th class="n">Agencies</th></tr></thead>
         <tbody>{grc_prod_rows}</tbody>
       </table></div>''')}
       {prov(a, digest, f'business categories each provider chose for its listing; GRC classification feed, {fmt_date(a["grc_date"])}')}
@@ -1776,8 +1776,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     <section class="fig wide" id="grc-adoption">
       <h2>Which ATOs do agencies prefer for GRC tools?</h2>
       <p class="note">GRC products are those from providers in the GRC classification feed (data as of {fmt_date(a["grc_date"])}), applied identically to both tracks. Agency ATOs exclude the FedRAMP PMO.</p>
-      <h3 class="sub">GRC tool adoption by authorization type</h3>
-      <p class="note">One block per authorized GRC product, on a common scale. Filled blocks have at least one agency ATO; open blocks have none. A traditional agency-path authorization has a sponsoring agency by definition, so that row is filled by construction. Hover a block for the product.</p>
+      <h3 class="sub">GRC tool adoption by track</h3>
+      <p class="note">One block per certified GRC product, on a common scale. Filled blocks have at least one agency ATO; open blocks have none. A traditional agency-path authorization has a sponsoring agency by definition, so that row is filled by construction. Hover a block for the product.</p>
       <div class="legend"><span>{legend_swatch("sb-has")}With an agency ATO</span><span>{legend_swatch("sb-none")}No agency ATO</span></div>
       <div class="sbs gbwrap">{grc_by_type()}</div>
       {fold("Every GRC product, one square per agency ATO", f'''<p class="note">Hover a square for the agency.</p>
@@ -1798,13 +1798,13 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     <section class="fig wide" id="assessors">
       <h2>Who assessed 20x</h2>
       <div class="big">
-        <div><span class="num">{n_auth_3pao}</span><span class="lbl">recognized 3PAOs have assessed an authorized 20x product</span></div>
+        <div><span class="num">{n_auth_3pao}</span><span class="lbl">recognized 3PAOs have assessed a certified 20x product</span></div>
         <div><span class="num">{n_proc_only}</span><span class="lbl">more are named only on 20x listings still in process</span></div>
-        <div><span class="num">{len(ua)}</span><span class="lbl">authorized 20x products list no recognized assessor</span></div>
+        <div><span class="num">{len(ua)}</span><span class="lbl">certified 20x products list no recognized assessor</span></div>
       </div>
-      <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. For listings still in process the name is the provider's own statement and can change before authorization. "With agency ATO" excludes the FedRAMP PMO.</p>
+      <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. For listings still in process the name is the provider's own statement and can change before certification. "With agency ATO" excludes the FedRAMP PMO.</p>
       {fold("Every assessor and the products it assessed", f'''<div class="list tbl" data-filter><table>
-        <thead><tr><th>3PAO</th><th class="n" data-sort data-sort-type="num" data-sort-on="-1">20x authorized</th><th class="n">With agency ATO</th><th class="n" data-sort data-sort-type="num">GRC-vendor clients</th><th class="n" data-sort data-sort-type="num">In process</th><th class="hide-sm">Authorized products</th></tr></thead>
+        <thead><tr><th>3PAO</th><th class="n" data-sort data-sort-type="num" data-sort-on="-1">20x certified</th><th class="n">With agency ATO</th><th class="n" data-sort data-sort-type="num">GRC-vendor clients</th><th class="n" data-sort data-sort-type="num">In process</th><th class="hide-sm">Certified products</th></tr></thead>
         <tbody>{asr_rows or '<tr><td colspan="6">No 20x listing names a recognized assessor.</td></tr>'}</tbody>
       </table></div>''')}
       {asr_note_html}
@@ -1812,19 +1812,19 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     </section>
 
     <section class="fig wide" id="monthly">
-      <h2>20x authorizations per month</h2>
-      <p class="note">By marketplace authorization date, from the first 20x authorization to {fmt_date(a["snapshot"])}. GRC vendors are a large share of what the program has authorized; agency reliance barely registers.</p>
+      <h2>20x certifications per month</h2>
+      <p class="note">By marketplace certification date, from the first 20x certification to {fmt_date(a["snapshot"])}. GRC vendors are a large share of what the program has certified; agency reliance barely registers.</p>
       <div class="legend"><span>{legend_swatch("seg-grc")}GRC / compliance vendors, no agency</span><span>{legend_swatch("seg-other")}Other providers, no agency</span><span>{legend_swatch("seg-agency")}With an agency ATO</span></div>
       <div class="scroll">{bar_chart(a)}</div>
-      {prov(a, digest, f'{dated} dated 20x authorizations, {dated_with} with an agency ATO')}
+      {prov(a, digest, f'{dated} dated 20x certifications, {dated_with} with an agency ATO')}
     </section>
 
     {removed_html}
     <section class="fig wide" id="list">
-      <h2>All authorized 20x products</h2>
-      <p class="note">Products with an agency ATO first, then by authorization date.</p>
+      <h2>All certified 20x products</h2>
+      <p class="note">Products with an agency ATO first, then by certification date.</p>
       {fold(f'Show all {len(list_rows)} products', f'''<div class="list tbl" data-filter><table>
-        <thead><tr><th class="n" data-sort="Agency ATO first">Authorized</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Track</th><th class="hide-sm">Class</th><th class="hide-sm">Impact</th><th class="n">Agencies</th><th class="hide-sm">Which</th><th class="hide-sm">Assessor</th></tr></thead>
+        <thead><tr><th class="n" data-sort="Agency ATO first">Certified</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Track</th><th class="hide-sm">Class</th><th class="hide-sm">Impact</th><th class="n">Agencies</th><th class="hide-sm">Which</th><th class="hide-sm">Assessor</th></tr></thead>
         <tbody>{"".join(list_rows)}</tbody>
       </table></div>''')}
       {prov(a, digest, "20x and 20x Pilot products with FedRAMP Certified status")}
@@ -1832,7 +1832,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
 
     <section class="fig wide" id="pipeline-list">
       <h2>Every listing in the 20x queue</h2>
-      <p class="note">The {a["pipeline"]["n"]} listings on the 20x track that are in intake or review{f", plus the {n_amb_rows} intake listings the marketplace labels traditional with no sponsoring agency" if n_amb_rows else ""}. Newest first by the date each entered the process. Class and impact level are not set on any listing until authorization, so they are left out.</p>
+      <p class="note">The {a["pipeline"]["n"]} listings on the 20x track that are in intake or review{f", plus the {n_amb_rows} intake listings the marketplace labels traditional with no sponsoring agency" if n_amb_rows else ""}. Newest first by the date each entered the process. Class and impact level are not set on any listing until certification, so they are left out.</p>
       {fold(f'Show all {len(pipe_rows)} listings', f'''<div class="list tbl" data-filter><table>
         <thead><tr><th class="n" data-sort data-sort-on="-1">Entered</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Marketplace label</th><th class="hide-sm">Status</th><th class="hide-sm">Assessor</th><th class="hide-sm">Notes</th></tr></thead>
         <tbody>{"".join(pipe_rows)}</tbody>
@@ -1845,16 +1845,16 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     <h2>How these numbers are made</h2>
     <ul>
       <li><b>Source.</b> The FedRAMP Marketplace's own JSON export, downloaded on a schedule and kept as dated snapshots. The page is rebuilt whenever the export changes.</li>
-      <li><b>Agency ATO</b> means an agency other than the FedRAMP PMO listed on the product. The PMO records an agency use on every 20x authorization, so the marketplace's own authorization count shows at least one for every 20x product. That entry is removed everywhere on this page.</li>
-      <li><b>Authorization date</b> is the marketplace's certification date for the product. The export lists the agencies on each product but not the date each agency signed, so this measures reliance as it stands today, not when it happened.</li>
+      <li><b>Agency ATO</b> means an agency other than the FedRAMP PMO listed on the product. The PMO records an agency use on every 20x certification, so the marketplace's own ATO count shows at least one for every 20x product. That entry is removed everywhere on this page.</li>
+      <li><b>Certification date</b> is the marketplace's certification date for the product. The export lists the agencies on each product but not the date each agency signed, so this measures reliance as it stands today, not when it happened.</li>
       {carry_li}
       <li><b>Traditional FedRAMP</b> is the agency and JAB authorization track. The marketplace export, and the CSV download on this page, label it "Rev5".</li>
       <li><b>Assessors</b> are the 3PAO each provider names on its listing, matched to FedRAMP's directory of recognized assessors (a copy is kept in this site's repository and compared with FedRAMP's published directory daily; last confirmed identical {fmt_date(ASSESSORS["checked"]) if ASSESSORS["checked"] else "periodically"}), with the spelling variants providers use mapped to one name. For listings still in process the named assessor is the provider's own statement.</li>
       <li><b>GRC and compliance vendors</b> are identified from a separately maintained provider classification feed (data as of {fmt_date(a["grc_date"])}), matched by provider name, and shown alongside the GRC business category providers choose for their own marketplace listings.</li>
       <li><b>AI platforms</b> are identified from a short provider list maintained alongside the GRC feed and applied to 20x products only. The marketplace's own "Artificial Intelligence (AI)" category is not used here: several AI products, including ChatGPT and Gemini, are not tagged with it.</li>
-      <li><b>Reclassification.</b> No 20x record in the current export carries status history from before 2025 or an agency ATO inherited from a traditional authorization. Products authorized on both tracks are noted under the objections table; their agencies count toward traditional FedRAMP. A listing that is only FedRAMP Ready on one track is not counted as a match, since Ready is not an authorization. Snapshots are kept so that a record converted in place will show up when two exports are compared.</li>
-      <li><b>Track labels for new listings.</b> Listings in the Initial Implementation intake status carry a traditional or 20x track label that does not always match the program the provider is pursuing, and at least one provider is listed twice, once on each track. Authorized products and agency ATOs are not affected; counts of products still in process should be read as approximate.</li>
-      <li><b>Limits.</b> Withdrawn and expired products are not in the export. Class A 20x entries without an authorization date are included in totals and left out of anything plotted by date.</li>
+      <li><b>Reclassification.</b> No 20x record in the current export carries status history from before 2025 or an agency ATO inherited from a traditional authorization. A product certified on both tracks counts separately on each; its agencies on the traditional listing count toward traditional FedRAMP. A listing that is only FedRAMP Ready on one track is not counted as a match, since Ready is not an authorization. Snapshots are kept so that a record converted in place will show up when two exports are compared.</li>
+      <li><b>Track labels for new listings.</b> Listings in the Initial Implementation intake status carry a traditional or 20x track label that does not always match the program the provider is pursuing, and at least one provider is listed twice, once on each track. Certified products and agency ATOs are not affected; counts of products still in process should be read as approximate.</li>
+      <li><b>Limits.</b> Withdrawn and expired products are not in the export. Class A 20x entries without a certification date are included in totals and left out of anything plotted by date.</li>
     </ul>
   </section>
 
@@ -2494,24 +2494,24 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
 
     # 1. Time to authorization, counted so that products still waiting count.
     add("time", dated_ok and coh["n"] >= 10, "status history missing on many 20x listings, or fewer than 10 listings old enough",
-        lambda: (f'{coh["k"]} of {coh["n"]}', f'authorized within {coh["window"]} days', "Time to authorize", N,
+        lambda: (f'{coh["k"]} of {coh["n"]}', f'certified within {coh["window"]} days', "Time to certification", N,
                  f'Of the 2026-program 20x listings in the process at least {coh["window"]} days, {coh["k"]} of {coh["n"]} '
-                 f'were authorized within {coh["window"]}. {coh["waiting"]} are still waiting'
-                 + (f', and none has been authorized after day {coh["longest"]}.' if coh["longest"] is not None and coh["waiting"] and coh["longest"] < coh["window"] else '.')
+                 f'were certified within {coh["window"]}. {coh["waiting"]} are still waiting'
+                 + (f', and none has been certified after day {coh["longest"]}.' if coh["longest"] is not None and coh["waiting"] and coh["longest"] < coh["window"] else '.')
                  + ' Pilot listings are left out; the pilot ran to a fixed window.', "timeline", ""))
     # 2. Fastest.
     if open_rows:
         f_ = min(open_rows, key=lambda d: d["to_auth"])
         add("fastest", dated_ok, "status history missing on many 20x listings",
-            lambda: (f'{f_["to_auth"]} days', "fastest 20x authorization", "Fastest to authorize", P,
-                     f'{f_["r"]["product"]} went from entering the 20x process to authorization in {f_["to_auth"]} days.',
+            lambda: (f'{f_["to_auth"]} days', "fastest 20x certification", "Fastest to certification", P,
+                     f'{f_["r"]["product"]} went from entering the 20x process to certification in {f_["to_auth"]} days.',
                      "timeline", ""))
     # 3. Momentum: first authorizations in the last 30 days.
     rf = a["recent_first"]
     rf_grc = sum(1 for r in rf if r["grc"])
-    add("recent", dated_ok and bool(rf), "status history missing, or no first authorizations in the last 30 days",
-        lambda: (str(len(rf)), "first-time 20x authorizations in 30 days", "Momentum", P,
-                 f'{len(rf)} products received their first 20x authorization in the 30 days to {asof}, '
+    add("recent", dated_ok and bool(rf), "status history missing, or no first certifications in the last 30 days",
+        lambda: (str(len(rf)), "first-time 20x certifications in 30 days", "Momentum", P,
+                 f'{len(rf)} products received their first 20x certification in the 30 days to {asof}, '
                  + ("none of them from a GRC or compliance-automation vendor." if rf_grc == 0 else
                     f'{rf_grc} of them from GRC or compliance-automation vendors.')
                  + f' Examples: {", ".join(r["product"] for r in sorted(rf, key=lambda r: r["tl"]["first_cert"], reverse=True)[:3])}.',
@@ -2519,7 +2519,7 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
     # 4. Demand.
     add("queue", dated_ok and pipe["n"] > 0, "queue empty or its entry dates missing",
         lambda: (f'{pipe["n"]}', "products in the 20x queue", "Demand", P,
-                 f'{pipe["n"]} cloud products are working toward a 20x authorization, '
+                 f'{pipe["n"]} cloud products are working toward a 20x certification, '
                  f'{a["pipeline_recent"]} of them added in the last 30 days.', "pipeline", ""))
     # 5. Share of new authorizations.
     tot_new = ns["Rev5"] + ns["20x"]
@@ -2528,16 +2528,16 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
         sh = ns["20x"] / tot_new
         frac = "1 in 4" if .22 <= sh < .28 else ("1 in 3" if .3 <= sh < .37 else ("1 in 5" if .18 <= sh < .22 else f'{sh:.0%}'))
         add("share", share(n_dated, len(tw_cert)) >= .9, "certified dates missing on 20x listings",
-            lambda: (frac, "new FedRAMP authorizations came through 20x", "Share of new authorizations", N,
-                     f'{ns["20x"]} of the {tot_new} products authorized since {first} took the 20x route.', "monthly", ""))
+            lambda: (frac, "new FedRAMP certifications came through 20x", "Share of new certifications", N,
+                     f'{ns["20x"]} of the {tot_new} products certified since {first} took the 20x route.', "monthly", ""))
     # 6. Class C. Classes are not impact levels (CR26: "Agencies should not treat Certification Classes as
     # one-for-one replacements for Low, Moderate, or High impact levels"), so the card states the class only.
     cc = a["x20_class_c"]
     class_top = "the highest class any 20x product holds" if not any(r["cls"] == "Class D" for r in tw_cert) else "one of the upper classes"
     add("class_c", share(a["x20_classed"], len(tw_cert)) >= .8 and bool(cc), "class missing on many 20x listings",
-        lambda: (str(len(cc)), "20x authorizations at Class C", "Highest class issued", N,
-                 f'{len(cc)} of the {len(tw_cert)} authorized 20x products hold Class C, {class_top}. '
-                 f'{sum(1 for r in cc if r["pilot"])} of them were first authorized in the pilot. '
+        lambda: (str(len(cc)), "20x certifications at Class C", "Highest class issued", N,
+                 f'{len(cc)} of the {len(tw_cert)} certified 20x products hold Class C, {class_top}. '
+                 f'{sum(1 for r in cc if r["pilot"])} of them were first certified in the pilot. '
                  'FedRAMP says a class indicates the level of assurance, not an impact level.', "by-class", ""))
     # 7. Agency adopters. Agencies whose only 20x ATO FedRAMP no longer publishes are marked *.
     ad = a["agency_adopters"]
@@ -2563,9 +2563,9 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
     # 8. Pilots still waiting.
     if tm["pilot_n"]:
         add("pilots", ledger and tm["pilot_wait_n"] > 0, "ATO ledger not available, or every pilot listing has an agency",
-            lambda: (f'{tm["pilot_wait_n"]} of {tm["pilot_n"]}', "pilot authorizations without an agency ATO", "Pilot follow-through", A,
-                     f'{tm["pilot_wait_n"]} of the {tm["pilot_n"]} products first authorized in the 20x pilot have no agency ATO on record, '
-                     f'a median {round(tm["pilot_since_median"])} days after authorization.', "timeline", ""))
+            lambda: (f'{tm["pilot_wait_n"]} of {tm["pilot_n"]}', "pilot certifications without an agency ATO", "Pilot follow-through", A,
+                     f'{tm["pilot_wait_n"]} of the {tm["pilot_n"]} products first certified in the 20x pilot have no agency ATO on record, '
+                     f'a median {round(tm["pilot_since_median"])} days after certification.', "timeline", ""))
     # 9. AI in the queue.
     if pipe["n"]:
         add("ai", share(a["pipeline_tagged"], pipe["n"]) >= .8, "business categories missing on the queue",
@@ -2574,15 +2574,15 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
                      f'The first wave of 20x was dominated by compliance tools.', "pipeline", ""))
     # 10. GRC vendors.
     add("grc", ledger and grc["n"] > 0, "ATO ledger not available",
-        lambda: (f'{grc["with"]} of {grc["n"]}', "GRC vendors' 20x authorizations with an agency customer", "GRC tools",
+        lambda: (f'{grc["with"]} of {grc["n"]}', "GRC vendors' 20x certifications with an agency customer", "GRC tools",
                  A if grc["with"] == 0 else N,
-                 f'The compliance-automation vendors selling 20x readiness hold {grc["n"]} 20x authorizations. '
+                 f'The compliance-automation vendors selling 20x readiness hold {grc["n"]} 20x certifications. '
                  f'{"None has" if grc["with"] == 0 else str(grc["with"]) + (" has" if grc["with"] == 1 else " have")} an agency customer on it yet.',
                  "grc-adoption", ""))
     # 11. FedRAMP at scale. ATOs filled from FedRAMP's earlier data are counted and marked *.
     top = mk["top"]
     add("scale", mk["atos"] > 0, "no agency ATOs in the export",
-        lambda: (f'{mk["atos"]:,}', f'agency ATOs across {mk["products"]} authorized products', "FedRAMP at scale", N,
+        lambda: (f'{mk["atos"]:,}', f'agency ATOs across {mk["products"]} certified products', "FedRAMP at scale", N,
                  f'The most relied-on product on the marketplace is {top["product"]} ({top["csp"]}), with {top["n_agencies"]} agencies.'
                  + (f' {mk["legacy_atos"]:,} of the ATOs are kept from FedRAMP\'s earlier data*.' if mk["legacy_atos"] else ''),
                  "agencies",
@@ -2594,9 +2594,9 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
             lambda: (str(len(rm20)), "20x listing removed from the marketplace" if len(rm20) == 1 else "20x listings removed from the marketplace",
                      "Attrition", A,
                      (f'One 20x listing, {rm20[0]["product"]}, has dropped off the marketplace since tracking began, '
-                      + ('after authorization.' if rm20[0]["certified"] else 'before authorization.') if len(rm20) == 1 else
+                      + ('after certification.' if rm20[0]["certified"] else 'before certification.') if len(rm20) == 1 else
                       f'{len(rm20)} 20x listings have dropped off the marketplace since tracking began, '
-                      f'{sum(1 for r in rm20 if r["certified"])} of them after authorization.')
+                      f'{sum(1 for r in rm20 if r["certified"])} of them after certification.')
                      + ' Listings re-issued under a new marketplace ID are not counted.',
                      "removed", ""))
 
@@ -2746,9 +2746,9 @@ def write_og_card(a: dict, out: Path) -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from og_card import render_png, x20_card_html
     tw, grc = a["tw_stats"], a["grc_stats"]
-    stats = [(str(tw["n"]), "20x authorizations", False),
+    stats = [(str(tw["n"]), "20x certifications", False),
              (str(tw["with"]), "with an agency ATO", tw["with"] * 4 < tw["n"]),
-             (f'{grc["with"]} of {grc["n"]}', "GRC-vendor authorizations with an agency customer", grc["with"] == 0)]
+             (f'{grc["with"]} of {grc["n"]}', "GRC-vendor certifications with an agency customer", grc["with"] == 0)]
     title = "FedRAMP 20x agency adoption, by the numbers"
     footer = f'FedRAMP Marketplace data, {fmt_date(a["snapshot"])} · archstonesecurity.com'
     card = x20_card_html(title, stats, footer)
