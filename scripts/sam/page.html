@@ -48,12 +48,14 @@
   <section class="panel">
     <h2>New in the last 7 days</h2>
     <div class="tablewrap" id="newtable"></div>
+    <div class="pager" id="newpager"></div>
   </section>
 
   <section class="panel">
     <h2>Open now</h2>
     <p class="tags" style="margin-top:-6px">Opportunities citing FedRAMP, DoD IL or FISMA whose response deadline hasn't passed (based on today's date in your browser).</p>
     <div class="tablewrap" id="opentable"></div>
+    <div class="pager" id="openpager"></div>
   </section>
 
   <section class="panel">
@@ -195,13 +197,51 @@
   showCloud.onchange=()=>{ss("showCloud",showCloud.checked?"1":"0");drawChart()};drawChart();
 
   const tags=o=>[o.levels.length?"FedRAMP "+o.levels.join("/"):"",o.status.join(", "),o.il.join(" "),o.fisma.length?"FISMA "+o.fisma.join("/"):"",o.dfars?"DFARS clause":""].filter(Boolean).join(" · ");
-  function table(rows,{snip=false}={}){
-    if(!rows.length)return `<p class="empty">Nothing here.</p>`;
-    return `<table><thead><tr><th>Category</th><th>Opportunity</th><th>Agency</th><th>Type</th><th>Posted</th><th>Due</th></tr></thead><tbody>`+
-      rows.map(o=>`<tr><td>${pill(o.bucket)}</td><td><a href="https://sam.gov/opp/${esc(o.latest.NoticeId)}/view" target="_blank" rel="noopener">${esc(o.latest.Title)}</a>
+  // A table of opportunities with a filter under each column header. The header (and its filters) is drawn
+  // once, so typing in a filter keeps focus; only the body and pager redraw. set(rows) swaps the base rows.
+  const COLS=[["cat","Category"],["opp","Opportunity"],["agency","Agency"],["type","Type"],["posted","Posted"],["due","Due"]];
+  const colVal={cat:o=>o.bucket,agency:o=>o.latest.Agency||"",type:o=>o.latest.Type||"",
+    opp:o=>[o.latest.Title,o.latest.SolNumber,tags(o),o.snip].join(" "),posted:o=>o.latest.PostedDate,due:o=>o.due||""};
+  const SELECT=new Set(["cat","agency","type"]);
+  let ftN=0;
+  function ftable(el,pager,{snip=false,ps=0,options=null}={}){
+    if(typeof el==="string")el=document.getElementById(el);
+    if(typeof pager==="string")pager=document.getElementById(pager);
+    const f=Object.fromEntries(COLS.map(([k])=>[k,""])),uid="ft"+(ftN++);
+    let base=[],page=0,built=false;
+    const opts=rows=>({cat:B.filter(b=>rows.some(o=>o.bucket===b)),
+      agency:[...new Set(rows.map(colVal.agency))].filter(Boolean).sort(),type:[...new Set(rows.map(colVal.type))].filter(Boolean).sort()});
+    function build(){
+      const o=opts(options||base);
+      el.innerHTML=`<table><thead><tr>${COLS.map(([,l])=>`<th>${l}</th>`).join("")}</tr><tr class="filters">`+
+        COLS.map(([k,l])=>`<th>${SELECT.has(k)
+          ?`<select data-k="${k}" aria-label="Filter ${l}"><option value="">All</option>${o[k].map(v=>`<option>${esc(v)}</option>`).join("")}</select>`
+          :`<input type="search" data-k="${k}" aria-label="Filter ${l}" placeholder="${k==="opp"?"Title, sol #, text…":"yyyy-mm"}" ${k==="opp"?"":'size="8"'}>`}</th>`).join("")+
+        `</tr></thead><tbody></tbody></table>`;
+      el.querySelectorAll("[data-k]").forEach(c=>c.addEventListener("input",()=>{f[c.dataset.k]=c.value.trim().toLowerCase();page=0;draw()}));
+      built=true;
+    }
+    function draw(){
+      const rows=base.filter(o=>COLS.every(([k])=>!f[k]||(SELECT.has(k)?colVal[k](o).toLowerCase()===f[k]:colVal[k](o).toLowerCase().includes(f[k]))));
+      const pages=ps?Math.max(1,Math.ceil(rows.length/ps)):1;page=Math.min(page,pages-1);
+      const shown=ps?rows.slice(page*ps,page*ps+ps):rows;
+      el.querySelector("tbody").innerHTML=shown.length?shown.map(o=>`<tr><td>${pill(o.bucket)}</td><td><a href="https://sam.gov/opp/${esc(o.latest.NoticeId)}/view" target="_blank" rel="noopener">${esc(o.latest.Title)}</a>
       <div class="tags">${esc(o.latest.SolNumber)}${o.notices.length>1?` · ${o.notices.length} notices`:""}${tags(o)?" · "+esc(tags(o)):""}</div>
       ${snip&&o.snip?`<div class="snip">…${esc(o.snip)}…</div>`:""}</td>
-      <td>${esc(o.latest.Agency)}${o.latest.SubTier&&o.latest.SubTier!==o.latest.Agency?`<div class="tags">${esc(o.latest.SubTier)}</div>`:""}</td><td>${esc(o.latest.Type)}</td><td class="n">${o.latest.PostedDate}</td><td class="n">${o.due||"—"}</td></tr>`).join("")+`</tbody></table>`;
+      <td>${esc(o.latest.Agency)}${o.latest.SubTier&&o.latest.SubTier!==o.latest.Agency?`<div class="tags">${esc(o.latest.SubTier)}</div>`:""}</td><td>${esc(o.latest.Type)}</td><td class="n">${o.latest.PostedDate}</td><td class="n">${o.due||"—"}</td></tr>`).join("")
+        :`<tr><td colspan="6" class="empty">No opportunities match these filters.</td></tr>`;
+      if(!pager)return;
+      const active=COLS.some(([k])=>f[k]);
+      pager.innerHTML=(rows.length!==base.length||pages>1?`${rows.length.toLocaleString()}${rows.length!==base.length?" of "+base.length.toLocaleString():""} opportunities`:"")+
+        (pages>1?` · page ${page+1} of ${pages} <button data-p="-1" ${page?"":"disabled"}>Prev</button><button data-p="1" ${page<pages-1?"":"disabled"}>Next</button>`:"")+
+        (active?` <button data-clear>Clear filters</button>`:"");
+      pager.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{page+=+b.dataset.p;draw()});
+      const c=pager.querySelector("[data-clear]");if(c)c.onclick=()=>{el.querySelectorAll("[data-k]").forEach(x=>x.value="");COLS.forEach(([k])=>f[k]="");page=0;draw()};
+    }
+    return {set(rows,{reset=false}={}){
+      base=rows;if(reset)page=0;
+      if(!base.length&&!options){el.innerHTML=`<p class="empty">Nothing here.</p>`;built=false;if(pager)pager.innerHTML="";return}
+      if(!built)build();draw()}};
   }
   function bars(id,counts,{color}={}){const e=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...e.map(x=>x[1]));
     document.getElementById(id).innerHTML=e.length?e.map(([k,v])=>`<div><span>${esc(k)}</span><span class="track"><span class="fill" style="display:block;width:${100*v/m}%;${color?`background:${color(k)}`:""}"></span></span><span class="n">${v}</span></div>`).join(""):`<p class="empty">None.</p>`}
@@ -220,13 +260,8 @@
   bars("wbuckets",tally(wsig,o=>[o.bucket]),{color:k=>COLORS[k]});
   bars("wstatus",tally(win.filter(o=>o.bucket.startsWith("FedRAMP")),o=>o.status));
   bars("wlevels",tally(win.filter(o=>o.bucket.startsWith("FedRAMP")),o=>o.levels));
-  let wpage=0;const WPS=25;
   const wrows=wsig.slice().sort((a,b)=>rank[a.bucket]-rank[b.bucket]||b.latest.PostedDate.localeCompare(a.latest.PostedDate));
-  function renderW(){const pages=Math.max(1,Math.ceil(wrows.length/WPS));
-    document.getElementById("wtable").innerHTML=table(wrows.slice(wpage*WPS,wpage*WPS+WPS),{snip:true});
-    document.getElementById("wpager").innerHTML=pages>1?`${wrows.length} opportunities · page ${wpage+1} of ${pages} <button id="wpv" ${wpage?"":"disabled"}>Prev</button><button id="wnx" ${wpage<pages-1?"":"disabled"}>Next</button>`:"";
-    if(pages>1){document.getElementById("wpv").onclick=()=>{wpage--;renderW()};document.getElementById("wnx").onclick=()=>{wpage++;renderW()}}}
-  renderW();
+  ftable("wtable","wpager",{snip:true,ps:25}).set(wrows);
 
   // ---- Milestone comparison ----
   const prow=PER.filter(p=>p.start<=genDay).map(p=>{
@@ -242,8 +277,8 @@
     pend.map(p=>`<tr><td>${esc(p.label)}${p.note?`<div class="tags">${esc(p.note)}</div>`:""}</td><td class="n">from ${esc(fmt(p.start))}</td><td colspan="5" class="empty">Not started.</td></tr>`).join("")+`</tbody></table>`;
 
   const wk=new Date(new Date(genDay+"T00:00:00Z")-7*864e5).toISOString().slice(0,10);
-  document.getElementById("newtable").innerHTML=table(all.filter(o=>SIG(o.bucket)&&o.latest.PostedDate>=wk).sort((a,b)=>rank[a.bucket]-rank[b.bucket]),{snip:true});
-  document.getElementById("opentable").innerHTML=table(all.filter(o=>SIG(o.bucket)&&o.due>=today).sort((a,b)=>a.due.localeCompare(b.due)));
+  ftable("newtable","newpager",{snip:true}).set(all.filter(o=>SIG(o.bucket)&&o.latest.PostedDate>=wk).sort((a,b)=>rank[a.bucket]-rank[b.bucket]));
+  ftable("opentable","openpager").set(all.filter(o=>SIG(o.bucket)&&o.due>=today).sort((a,b)=>a.due.localeCompare(b.due)));
 
   bars("levels",tally(fr,o=>o.levels));bars("status",tally(fr,o=>o.status));
 
@@ -252,17 +287,14 @@
   const fill=(id,vals)=>$(id).insertAdjacentHTML("beforeend",vals.map(v=>`<option>${esc(v)}</option>`).join(""));
   $("fPeriod").insertAdjacentHTML("beforeend",PER.filter(p=>p.start<=genDay).map(p=>`<option value="${esc(p.id)}">${esc(p.label)} (from ${esc(fmt(p.start))})</option>`).join(""));
   fill("fBucket",B);fill("fAgency",[...new Set(all.map(o=>o.latest.Agency))].filter(Boolean).sort());fill("fType",[...new Set(all.map(o=>o.latest.Type))].filter(Boolean).sort());
-  let page=0;const PS=50;
+  const allT=ftable("alltable","pager",{snip:true,ps:50,options:all});
   function render(){
     const q=$("q").value.trim().toLowerCase(),fp=$("fPeriod").value,fb=$("fBucket").value,fa=$("fAgency").value,ft=$("fType").value,it=$("fIT").checked,nd=$("fDfars").checked;
     const rows=all.filter(o=>(!fp||o.periods.has(fp))&&(!fb||o.bucket===fb)&&(!fa||o.latest.Agency===fa)&&(!ft||o.latest.Type===ft)&&(!it||o.it)&&(!nd||o.it||!o.dfars||o.bucket==="FedRAMP 20x")&&
       (!q||(o.latest.Title+" "+o.latest.Agency+" "+o.latest.SubTier+" "+o.latest.SolNumber+" "+o.snip).toLowerCase().includes(q)));
-    const pages=Math.max(1,Math.ceil(rows.length/PS));page=Math.min(page,pages-1);
-    $("alltable").innerHTML=table(rows.slice(page*PS,page*PS+PS),{snip:true});
-    $("pager").innerHTML=`${rows.length.toLocaleString()} opportunities · page ${page+1} of ${pages} <button id="pv" ${page?"":"disabled"}>Prev</button><button id="nx" ${page<pages-1?"":"disabled"}>Next</button>`;
-    $("pv").onclick=()=>{page--;render()};$("nx").onclick=()=>{page++;render()};
+    allT.set(rows,{reset:true});
   }
-  ["q","fPeriod","fBucket","fAgency","fType","fIT","fDfars"].forEach(id=>$(id).addEventListener("input",()=>{page=0;render()}));
+  ["q","fPeriod","fBucket","fAgency","fType","fIT","fDfars"].forEach(id=>$(id).addEventListener("input",render));
   render();
 })().catch(e=>{const p=document.createElement("p");p.className="panel";p.textContent=`Couldn't load data: ${String(e)}`;document.querySelector("main").append(p)});
 </script>

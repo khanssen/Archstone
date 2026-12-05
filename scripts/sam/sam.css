@@ -32,6 +32,8 @@
 .sam .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
 @media (max-width:760px){.sam .grid2{grid-template-columns:1fr}}
 .sam .pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--muted)}
+.sam tr.filters th{padding:4px 6px 8px;text-transform:none;letter-spacing:0}
+.sam tr.filters select,.sam tr.filters input{font:inherit;font-size:12.5px;width:100%;min-width:5.5em;padding:3px 6px;border:1px solid var(--rule-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
 .sam .pager button{font:inherit;padding:4px 10px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
 .sam .empty{color:var(--muted);font-style:italic}
 .sam .lede{font-size:var(--t-lede);color:var(--ink);margin:0 0 14px;max-width:62em}
