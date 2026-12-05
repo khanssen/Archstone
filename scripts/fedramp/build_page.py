@@ -1694,17 +1694,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       {prov(a, digest, f'FedRAMP Certified products from providers in the GRC classification feed, {fmt_date(a["grc_date"])}')}
     </section>
 
-    <section class="fig" id="headline">
-      <p class="eyebrow">GRC and compliance vendors</p>
-      <div class="big">
-        <div><span class="num gap">{grc["with"]}</span><span class="lbl">with an agency ATO</span></div>
-        <div><span class="num">{grc["n"]}</span><span class="lbl">20x authorizations held by GRC vendors</span></div>
-      </div>
-      <p class="note">The companies selling 20x readiness hold {grc["n"]} 20x authorizations between them. {"None has" if grc["with"] == 0 else f'{grc["with"]} {"has" if grc["with"] == 1 else "have"}'} an agency customer on it. Vendors counted: {grc_list}.</p>
-      {prov(a, digest, f'20x products with FedRAMP Certified status, provider in the GRC classification feed, {fmt_date(a["grc_date"])}')}
-    </section>
-
-    <section class="fig" id="pipeline">
+    <section class="fig wide" id="pipeline">
       <p class="eyebrow">In the 20x pipeline now</p>
       <div class="big">
         <div><span class="num">{a["pipeline"]["n"]}</span><span class="lbl">20x products in process</span></div>
@@ -1739,17 +1729,6 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     </section>
 
     {removed_html}
-    <section class="fig wide" id="compare">
-      <h2>The obvious objections, answered from the same data</h2>
-      <p class="note">"It's too new" and "20x is mostly Low" are the two replies this gets. Both are checked below against traditional FedRAMP authorizations issued in the same window. Traditional agency-path authorizations start with a sponsor by design, so the traditional share is close to 100% by construction; the comparison that matters is how far 20x sits from it after the same amount of time.</p>
-      <div class="tbl"><table>
-        <thead><tr><th>Track</th><th class="n">Authorized</th><th class="n">With agency ATO</th><th class="n">Agency ATOs</th><th class="n">Per authorization</th></tr></thead>
-        <tbody>{"".join(comp_rows)}</tbody>
-      </table></div>
-      {dual_txt}
-      {prov(a, digest, "FedRAMP Certified products with an authorization date; FedRAMP PMO excluded from agency counts")}
-    </section>
-
     <section class="fig wide" id="list">
       <h2>All authorized 20x products</h2>
       <p class="note">Products with an agency ATO first, then by authorization date.</p>
@@ -2459,7 +2438,7 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
         frac = "1 in 4" if .22 <= sh < .28 else ("1 in 3" if .3 <= sh < .37 else ("1 in 5" if .18 <= sh < .22 else f'{sh:.0%}'))
         add("share", share(n_dated, len(tw_cert)) >= .9, "certified dates missing on 20x listings",
             lambda: (frac, "new FedRAMP authorizations came through 20x", "Share of new authorizations", N,
-                     f'{ns["20x"]} of the {tot_new} products authorized since {first} took the 20x route.', "compare", ""))
+                     f'{ns["20x"]} of the {tot_new} products authorized since {first} took the 20x route.', "monthly", ""))
     # 6. Class C. Classes are not impact levels (CR26: "Agencies should not treat Certification Classes as
     # one-for-one replacements for Low, Moderate, or High impact levels"), so the card states the class only.
     cc = a["x20_class_c"]
