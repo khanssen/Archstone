@@ -87,6 +87,13 @@ h1{margin:0}
 .cls-val .pc.zero{color:var(--gap)}
 .cls-val .of{font-size:var(--t-small);color:var(--ink-soft)}
 @media (max-width:640px){.cls-row{grid-template-columns:1fr auto}.cls-row .track{grid-column:1/-1;grid-row:2}}
+details.more{margin:var(--s-3) 0 0;border-top:1px solid var(--rule)}
+details.more>summary{cursor:pointer;padding:var(--s-2) 0;font-size:var(--t-small);font-weight:600;color:var(--ink);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";display:inline-block;width:0;height:0;margin:0 .55em .1em 0;border-left:.4em solid currentColor;border-top:.3em solid transparent;border-bottom:.3em solid transparent;transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more>summary:hover{color:var(--referent)}
+#buyers .pn{color:var(--ink-soft);font-size:var(--t-micro);font-weight:400}
 h3.sub{font-size:var(--t-body);margin:var(--s-4) 0 var(--s-2)}
 .fill.grc{background:var(--gap)}
 .track.grc{background:var(--manual-fill);border-color:var(--rule-strong)}
