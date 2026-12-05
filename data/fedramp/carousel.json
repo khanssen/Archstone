@@ -1,13 +1,13 @@
 {
  "cards": {
   "time": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "13 of 42",
+    "13 of 43",
     "authorized within 90 days",
     "Time to authorize",
     "",
-    "Of the 2026-program 20x listings in the process at least 90 days, 13 of 42 were authorized within 90. 29 are still waiting, and none has been authorized after day 89. Pilot listings are left out; the pilot ran to a fixed window.",
+    "Of the 2026-program 20x listings in the process at least 90 days, 13 of 43 were authorized within 90. 29 are still waiting. Pilot listings are left out; the pilot ran to a fixed window.",
     "timeline",
     ""
    ],
@@ -15,7 +15,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "fastest": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
     "22 days",
     "fastest 20x authorization",
@@ -29,13 +29,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "recent": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "7",
+    "8",
     "first-time 20x authorizations in 30 days",
     "Momentum",
     "pos",
-    "7 products received their first 20x authorization in the 30 days to Dec 3, 2026, none of them from a GRC or compliance-automation vendor. Examples: Pinecone, Linear, IronWiFi Cloud RADIUS and Wi-Fi Authentication Platform.",
+    "8 products received their first 20x authorization in the 30 days to Dec 5, 2026, none of them from a GRC or compliance-automation vendor. Examples: Certivo Compliance Platform, VulcanGov (Justinian for Government), Pinecone.",
     "timeline",
     ""
    ],
@@ -43,13 +43,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "queue": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "125",
+    "126",
     "products in the 20x queue",
     "Demand",
     "pos",
-    "125 cloud products are working toward a 20x authorization, 37 of them added in the last 30 days.",
+    "126 cloud products are working toward a 20x authorization, 37 of them added in the last 30 days.",
     "pipeline",
     ""
    ],
@@ -57,13 +57,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "share": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
     "1 in 4",
     "new FedRAMP authorizations came through 20x",
     "Share of new authorizations",
     "",
-    "40 of the 157 products authorized since Jul 25, 2025 took the 20x route.",
+    "43 of the 161 products authorized since Jul 25, 2025 took the 20x route.",
     "compare",
     ""
    ],
@@ -71,13 +71,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "class_c": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "15",
+    "17",
     "20x authorizations at Class C",
     "Highest class issued",
     "",
-    "15 of the 40 authorized 20x products hold Class C, the highest class any 20x product holds. 14 of them were first authorized in the pilot. FedRAMP says a class indicates the level of assurance, not an impact level.",
+    "17 of the 43 authorized 20x products hold Class C, the highest class any 20x product holds. 15 of them were first authorized in the pilot. FedRAMP says a class indicates the level of assurance, not an impact level.",
     "by-class",
     ""
    ],
@@ -85,13 +85,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "adopters": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "2",
+    "3",
     "agencies have relied on a 20x product (1*)",
     "Agency adopters",
     "",
-    "The Election Assistance Commission relies on 20x products. FedRAMP's earlier data also showed the Department of Veterans Affairs, the heaviest FedRAMP user with 121 traditional ATOs, on one*.",
+    "The Election Assistance Commission and the Department of Agriculture rely on 20x products. FedRAMP's earlier data also showed the Department of Veterans Affairs, the heaviest FedRAMP user with 121 traditional ATOs, on one*.",
     "agencies",
     "* FedRAMP published this ATO only in its old marketplace feed and no longer publishes it."
    ],
@@ -99,13 +99,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "pilots": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "20 of 22",
+    "20 of 23",
     "pilot authorizations without an agency ATO",
     "Pilot follow-through",
     "gap",
-    "20 of the 22 products first authorized in the 20x pilot have no agency ATO on record, a median 332 days after authorization.",
+    "20 of the 23 products first authorized in the 20x pilot have no agency ATO on record, a median 334 days after authorization.",
     "timeline",
     ""
    ],
@@ -113,13 +113,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "ai": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "57 of 125",
+    "57 of 126",
     "products in the 20x queue are AI",
     "What is coming",
     "",
-    "Providers tag 57 of the 125 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
+    "Providers tag 57 of the 126 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
     "pipeline",
     ""
    ],
@@ -127,7 +127,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "grc": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
     "0 of 11",
     "GRC vendors' 20x authorizations with an agency customer",
@@ -141,10 +141,10 @@
    "src": "FedRAMP Marketplace export"
   },
   "scale": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "2,454",
-    "agency ATOs across 563 authorized products",
+    "2,460",
+    "agency ATOs across 568 authorized products",
     "FedRAMP at scale",
     "",
     "The most relied-on product on the marketplace is Microsoft 365 Government Community Cloud & Supporting Services (Microsoft), with 52 agencies. 40 of the ATOs are kept from FedRAMP's earlier data*.",
@@ -155,13 +155,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "removed": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-05",
    "slide": [
-    "4",
+    "2",
     "20x listings removed from the marketplace",
     "Attrition",
     "gap",
-    "4 20x listings have dropped off the marketplace since tracking began, 1 of them after authorization. Listings re-issued under a new marketplace ID are not counted.",
+    "2 20x listings have dropped off the marketplace since tracking began, 0 of them after authorization. Listings re-issued under a new marketplace ID are not counted.",
     "removed",
     ""
    ],
