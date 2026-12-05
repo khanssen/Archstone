@@ -264,7 +264,7 @@
   }
   ["q","fPeriod","fBucket","fAgency","fType","fIT","fDfars"].forEach(id=>$(id).addEventListener("input",()=>{page=0;render()}));
   render();
-})().catch(e=>{document.querySelector("main").insertAdjacentHTML("beforeend",`<p class="panel">Couldn't load data: ${String(e)}</p>`)});
+})().catch(e=>{const p=document.createElement("p");p.className="panel";p.textContent=`Couldn't load data: ${String(e)}`;document.querySelector("main").append(p)});
 </script>
 %%NAVJS%%
 </body>
