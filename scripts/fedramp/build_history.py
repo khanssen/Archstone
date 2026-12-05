@@ -243,11 +243,13 @@ def main() -> None:
                          | ({"published_as_parent": True} if e.get("published_as_parent") else {})
                          | {"sources": {k: {f: v for f, v in s.items() if f != "uuids"} for k, s in e["sources"].items()}})
         for s, v in e["sources"].items():
+            def shown_as(d, v=v):              # the name the source used that day, if not the agency's own
+                return {"shown_as": v["shown_as"]} if v.get("shown_as") and d >= v.get("shown_as_first", "") else {}
             r["timeline"].append({"date": v["first"], "kind": "ato", "source": s, "agency": e["agency"],
-                                  "pmo": e.get("pmo", False), "text": "first shown"})
+                                  "pmo": e.get("pmo", False), "text": "first shown"} | shown_as(v["first"]))
             if v["last"] < last.get(s, v["last"]):
                 r["timeline"].append({"date": v["last"], "kind": "ato", "source": s, "agency": e["agency"],
-                                      "pmo": e.get("pmo", False), "text": "last shown"})
+                                      "pmo": e.get("pmo", False), "text": "last shown"} | shown_as(v["last"]))
 
     # 5. Kept fields: today's export leaves them empty (or the listing is gone) and an earlier
     #    source carried them. Old feed first (field by field), then the last export that had a value.

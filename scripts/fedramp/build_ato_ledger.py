@@ -161,9 +161,15 @@ class Ledger:
             for n in p.get("agency_authorizations") or []:
                 if not n:
                     continue
+                shown_as = None
                 if n == "General Services Administration" and p.get("cert_type") != "Rev5" and date >= "2026-11-03":
-                    n = PMO_NAME                       # the PMO's own entry, shown under GSA from Nov 3, 2026
-                self.see("export", date, p["id"], self.agency_key(name=n), n, "listed")
+                    n, shown_as = PMO_NAME, n          # the PMO's own entry, shown under GSA from Nov 3, 2026
+                akey = self.agency_key(name=n)
+                self.see("export", date, p["id"], akey, n, "listed")
+                if shown_as:                           # keep the name the export used, and from when
+                    s = self.atos[f'{p["id"]}|{akey}']["sources"]["export"]
+                    s["shown_as"] = shown_as
+                    s["shown_as_first"] = min(s.get("shown_as_first", date), date)
             sp = p.get("partnering_agency")
             if sp and norm(sp) in self.by_name:
                 self.see("export", date, p["id"], self.agency_key(name=sp), sp, "sponsor")
@@ -195,7 +201,15 @@ class Ledger:
                 s, t = self.atos[k]["sources"]["export"], pmo["sources"].setdefault("export", dict(self.atos[k]["sources"]["export"]))
                 t["first"], t["last"] = min(t["first"], s["first"]), max(t["last"], s["last"])
                 t.setdefault("shown_as", "General Services Administration")
+                t["shown_as_first"] = min(t.get("shown_as_first", s["first"]), s["first"])
                 del self.atos[k]
+        # The PMO's own entry in any export from Nov 3, 2026 on was shown as GSA (see read_export). Mark it
+        # here too, so ledgers built before read_export recorded shown_as get it without re-reading exports.
+        for e in self.atos.values():
+            s = e["sources"].get("export")
+            if e["agency_key"] == PMO_ID and s and s["last"] >= "2026-11-03":
+                s["shown_as"] = "General Services Administration"
+                s["shown_as_first"] = min(s.get("shown_as_first", "2026-11-03"), max(s["first"], "2026-11-03"))
         # From Nov 3, 2026 the export names only the parent department. A parent pair that only that
         # export shows, on a product that already has ATOs from the parent's components, is those
         # components under the parent's name, not a new ATO: fold its sightings into each component
@@ -210,7 +224,7 @@ class Ledger:
                 continue
             s = e["sources"]["export"]
             for c in kids:
-                t = c["sources"].setdefault("export_parent", dict(s, shown_as=e["agency"]))
+                t = c["sources"].setdefault("export_parent", dict(s, shown_as=e["agency"], shown_as_first=s["first"]))
                 t["first"], t["last"] = min(t["first"], s["first"]), max(t["last"], s["last"])
                 t["kinds"] = sorted(set(t["kinds"]) | set(s["kinds"]))
             del self.atos[k]

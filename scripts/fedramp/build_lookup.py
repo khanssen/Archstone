@@ -939,7 +939,7 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
         var t;
         if (e.kind === 'status') t = (e.from ? esc(e.from) + ' → ' : '') + esc(e.to) + (e.track ? ' <span class="src">' + esc([e.track, e.path, e.class].filter(Boolean).join(' · ')) + '</span>' : '');
         else if (e.kind === 'listing') t = esc(e.text);
-        else if (e.kind === 'ato') t = (e.pmo ? 'FedRAMP PMO' : esc(e.agency)) + ' ATO ' + esc(e.text);
+        else if (e.kind === 'ato') t = (e.pmo ? 'FedRAMP PMO' : esc(e.agency)) + ' ATO ' + esc(e.text) + (e.shown_as ? ' (as ' + esc(e.shown_as) + ')' : '');
         else t = esc(e.label || e.field) + ': ' + (e.from !== null && e.from !== undefined ? esc(val(e.from)) + ' → ' : '') + (e.to === null ? '<i>emptied</i>' : esc(val(e.to)));
         return '<li class="' + (e.kind === 'status' ? 'st' : '') + '"><span class="d">' + esc(fmtDate(e.date) || e.date) + '</span><span>' + t +
           ' <span class="src">' + esc(SRC[e.source] || e.source) + '</span></span></li>';
