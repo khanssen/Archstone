@@ -854,6 +854,14 @@ svg text{font-family:var(--sans)}
 .seg-grc{fill:var(--gap)}
 .seg-other{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
 .seg-agency{fill:var(--referent)}
+.refs{display:grid;gap:6px;margin:var(--s-3) 0}
+.ref{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr 3rem;gap:var(--s-3);align-items:center;font-size:var(--t-small)}
+.ref-t{height:16px;background:var(--grid);border-radius:3px;overflow:hidden}
+.ref-t span{display:block;height:100%;background:var(--referent);border-radius:3px}
+.ref-v{font-variant-numeric:tabular-nums;font-weight:600}
+.ref.zero .ref-k,.ref.zero .ref-v{color:var(--gap);font-weight:600}
+.ref.zero .ref-t{background:var(--gap-fill);box-shadow:inset 0 0 0 1px var(--gap)}
+@media (max-width:560px){.ref{grid-template-columns:1fr 2.5rem;gap:2px var(--s-2)}.ref-t{grid-column:1/-1;grid-row:2}}
 .asr-c{fill:var(--referent)}
 .asr-p{fill:var(--referent-fill);stroke:var(--referent);stroke-width:1}
 .asr-none{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
@@ -1131,33 +1139,23 @@ def fold(summary: str, inner: str) -> str:
 
 
 def sam_section(sam: dict | None) -> str:
-    """What buyers ask for: SAM.gov notices that cite FedRAMP, from the solicitations tracker's data."""
-    if not sam or not sam.get("ok") or not sam.get("periods"):
+    """What agencies are requiring: every framework and level named in SAM.gov notices since 20x Moderate
+    became obtainable, most often named first, with FedRAMP 20x always listed even at zero."""
+    if not sam or not sam.get("ok") or not sam.get("refs"):
         return ""
     since = fmt_date(sam["since"])
-    rows = ""
-    for p in sam["periods"]:
-        label = f'<a href="{esc(p["source"])}">{esc(p["label"])}</a>' if p["source"] else esc(p["label"])
-        note = f'<div class="pn">{esc(p["note"])}</div>' if p["note"] else ""
-        bold = ' style="font-weight:600"' if p["start"] == sam["since"] else ""
-        rows += (f'<tr{bold}><td>{label}{note}</td>'
-                 f'<td class="n">{fmt_date(p["start"])} – {fmt_date(p["last"])}{" (so far)" if p["open"] else ""}</td>'
-                 f'<td class="n">{p["fr"]}</td><td class="n">{p["fr"] * 30 / p["days"]:.1f}</td>'
-                 f'<td class="n">{p["lvl"]}</td><td class="n">{p["x"]}</td></tr>')
-    table = ('<div class="tbl"><table><thead><tr><th>Period</th><th class="n">Dates</th><th class="n">Cite FedRAMP</th>'
-             '<th class="n">Cite FedRAMP per 30 days</th><th class="n">Name a level</th><th class="n">Mention 20x</th></tr></thead>'
-             f'<tbody>{rows}</tbody></table></div>')
+    refs = sorted(sam["refs"].items(), key=lambda kv: (kv[0] == "FedRAMP 20x", -kv[1], kv[0]))
+    top = max(v for _, v in refs) or 1
+    bars = "".join(
+        f'<div class="ref{" zero" if v == 0 else ""}"><span class="ref-k">{esc(k)}</span>'
+        f'<span class="ref-t"><span style="width:{v / top * 100:.2f}%"></span></span>'
+        f'<span class="ref-v">{v}</span></div>' for k, v in refs)
     return f"""<section class="fig wide" id="buyers">
-      <h2>What buyers ask for</h2>
-      <div class="big">
-        <div><span class="num">{sam["fr"]}</span><span class="lbl">SAM.gov opportunities citing FedRAMP since {since}</span></div>
-        <div><span class="num{" gap" if sam["x"] == 0 else ""}">{sam["x"]}</span><span class="lbl">of them mention 20x</span></div>
-        <div><span class="num">{sam["lvl"]}</span><span class="lbl">name an impact level, most often {esc(sam["top_level"])}</span></div>
-      </div>
-      <p class="note">Contract opportunities on SAM.gov whose notice text cites FedRAMP, since {since}, when 20x became obtainable at Moderate; the latest notice in the data was posted {fmt_date(sam["last"])}. Notices are grouped into opportunities, and each opportunity is counted under the strongest language any of its notices used. This is what agencies write into solicitations, not what they have authorized.</p>
-      {fold("Before and after, by FedRAMP milestone", table)}
-      <p class="note" style="margin-top:var(--s-3)"><a href="/fedramp-solicitations/">Every opportunity, the wording used and the full method</a></p>
-      <div class="prov"><span><b>Source</b> SAM.gov Contract Opportunities, data generated {fmt_date(sam["as_of"])}</span><span><b>Basis</b> {sam["all"]["fr"]:,} opportunities citing FedRAMP since {fmt_date(sam["start"])}</span></div>
+      <h2>What agencies are requiring</h2>
+      <p class="note">What SAM.gov contract notices posted since {since}, when 20x became obtainable at Moderate, name as a requirement. The latest notice in the data was posted {fmt_date(sam["last"])}. Each bar counts opportunities (a solicitation and its amendments) whose notice text names it; one opportunity can name several. {sam["sig"]} opportunities name at least one.</p>
+      <div class="refs" role="list">{bars}</div>
+      <p class="note" style="margin-top:var(--s-3)">This is what agencies write into solicitations, not what they have authorized. Only the notice text is searched; requirements that appear only in attachments are not captured. <a href="/fedramp-solicitations/">Every opportunity, the wording used and the full method</a></p>
+      <div class="prov"><span><b>Source</b> SAM.gov Contract Opportunities, data generated {fmt_date(sam["as_of"])}</span><span><b>Basis</b> {sam["sig"]} opportunities naming FedRAMP, a DoD impact level or FISMA, posted {since} to {fmt_date(sam["last"])}</span></div>
     </section>
 """
 
@@ -2748,12 +2746,29 @@ def sam_stats(path: Path | None, today: str) -> dict | None:
         for n in notices:
             if not (lo <= n["PostedDate"] < hi):
                 continue
-            o = opps.setdefault(n["OpportunityKey"], {"b": n["Bucket"], "lv": set()})
+            o = opps.setdefault(n["OpportunityKey"], {"b": n["Bucket"], "lv": set(), "il": set(), "fisma": False,
+                                                      "state": False, "x20": False})
             if rank[n["Bucket"]] < rank[o["b"]]:
                 o["b"] = n["Bucket"]
             o["lv"] |= {x for x in (n["FedRAMPLevels"] or "").split(";") if x}
+            o["il"] |= {x for x in (n.get("DoDIL") or "").split(";") if x}
+            o["fisma"] |= bool(n.get("FISMALevels")) or n["Bucket"].startswith("FISMA")
+            o["state"] |= n["Bucket"].startswith("StateRAMP")
+            o["x20"] |= n["Bucket"] == "FedRAMP 20x"
         fr = [o for o in opps.values() if o["b"].startswith("FedRAMP")]
-        return {"fr": len(fr), "lvl": sum(1 for o in fr if o["lv"]), "x": sum(1 for o in fr if o["b"] == "FedRAMP 20x"),
+        # Every framework or level an opportunity's notices name; one opportunity can count under several.
+        refs = Counter()
+        for o in opps.values():
+            if o["b"].startswith("FedRAMP"):
+                refs.update(f"FedRAMP {x.capitalize()}" for x in o["lv"])
+                if not o["lv"]:
+                    refs["FedRAMP, no level named"] += 1
+            refs.update(f"DoD {x}" for x in o["il"])
+            refs["FISMA"] += o["fisma"]
+            refs["StateRAMP / GovRAMP"] += o["state"]
+        refs["FedRAMP 20x"] = sum(o["x20"] for o in opps.values())
+        refs = Counter({k: v for k, v in refs.items() if v or k == "FedRAMP 20x"})
+        return {"refs": refs, "fr": len(fr), "lvl": sum(1 for o in fr if o["lv"]), "x": sum(1 for o in fr if o["b"] == "FedRAMP 20x"),
                 "sig": sum(1 for o in opps.values() if o["b"] != "Cloud/SaaS, no framework"),
                 "levels": Counter(x for o in fr for x in o["lv"])}
 
@@ -2770,6 +2785,7 @@ def sam_stats(path: Path | None, today: str) -> dict | None:
     w = count(since)
     return {"ok": True, "why": "", "as_of": as_of, "since": since, "last": last, "fr": w["fr"], "lvl": w["lvl"],
             "x": w["x"], "sig": w["sig"], "top_level": (w["levels"].most_common(1)[0][0].capitalize() if w["levels"] else ""),
+            "refs": w["refs"],
             "all": count(d.get("startDate") or "0000"), "start": d.get("startDate") or "", "periods": periods}
 
 
