@@ -307,7 +307,8 @@ def stats(ps: list[dict]) -> dict:
 
 
 def assessor_table(tw_cert: list[dict], pipeline: list[dict]) -> dict:
-    """Who assessed 20x: per recognized 3PAO, authorized and in-process 20x listings naming them."""
+    """Who assessed 20x: per recognized 3PAO, certified and in-process 20x listings naming them. In-process
+    includes Initial Implementation listings the marketplace labels traditional (see "ambiguous")."""
     by: dict[str, dict] = {}
     other: dict[str, list] = defaultdict(list)
     for r, bucket in [(r, "auth") for r in tw_cert] + [(r, "proc") for r in pipeline]:
@@ -578,7 +579,7 @@ def analyse(rows: list[dict], snap: str) -> dict:
         "adopters": adopters,
         "adopter_agencies": adopter_agencies,
         "rev5_since": stats([r for r in since if r["track"] == "Rev5"]),
-        "assessors": assessor_table(tw_cert, pipeline),
+        "assessors": assessor_table(tw_cert, pipeline + [r for r in ambiguous if r not in pipeline]),
         "nongrc_stats": stats([r for r in tw_cert if not r["grc"]]),
         "rev5_since_tag": share([r for r in since if r["track"] == "Rev5"], "grc_tag"),
         "tw_tag": share(tw_cert, "grc_tag"),
@@ -853,6 +854,12 @@ svg text{font-family:var(--sans)}
 .seg-grc{fill:var(--gap)}
 .seg-other{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
 .seg-agency{fill:var(--referent)}
+.asr-c{fill:var(--referent)}
+.asr-p{fill:var(--referent-fill);stroke:var(--referent);stroke-width:1}
+.asr-none{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
+.tl text.asr-v{fill:var(--ink-soft);font-size:12px}
+.tl text.asr-none-l{fill:var(--gap);font-weight:600}
+svg.asr{min-width:640px}
 .bars .hit{fill:transparent}
 .bars .hit:hover,.bars .hit:focus{fill:var(--ink);fill-opacity:.05;outline:none}
 .tbl{overflow-x:auto}
@@ -1045,6 +1052,46 @@ def time_by_class(a: dict, digest: str) -> str:
       {prov(a, digest, f"status history of {len(rows)} 2026-program 20x listings with FedRAMP Certified status")}
     </section>
 """
+
+
+def assessor_chart(at: dict) -> str:
+    """One bar per recognized 3PAO: certified 20x products (solid) and 20x listings in process naming it
+    (light), most certified first; then certified products with no recognized assessor."""
+    rows = at["rows"]
+    if not rows:
+        return ""
+    ua = at["unassessed"]
+    top = max([len(d["auth"]) + len(d["proc"]) for d in rows] + [len(ua)]) or 1
+    W, rh, ml, mr, mt, mb = 1000, 24, 300, 190, 8, 8
+    n_rows = len(rows) + (1 if ua else 0)
+    H = mt + rh * n_rows + (14 if ua else 0) + mb
+    unit = (W - ml - mr) / top
+    who = lambda ps: "; ".join(f'{r["csp"]} — {r["product"]}' for r in ps)
+    out = [f'<svg class="tl asr" viewBox="0 0 {W} {H}" width="100%" role="img" aria-labelledby="asr-t">'
+           f'<title id="asr-t">Certified and in-process 20x listings naming each recognized 3PAO</title>']
+    y = mt
+    for d in rows:
+        a_, p_ = len(d["auth"]), len(d["proc"])
+        cy = y + rh / 2
+        tip = (f'{d["label"]}: {a_} certified' + (f' ({who(d["auth"])})' if a_ else "")
+               + f'; {p_} in process' + (f' ({who(d["proc"])})' if p_ else ""))
+        val = (f'{a_} certified' if a_ else "none certified") + (f' · {p_} in process' if p_ else "")
+        out.append(f'<g tabindex="0"><title>{esc(tip)}</title>'
+                   f'<text x="{ml - 10}" y="{cy:.1f}" dy="0.32em" text-anchor="end" class="tln">{esc(d["label"])}</text>'
+                   + (f'<rect x="{ml}" y="{cy - 8:.1f}" width="{a_ * unit:.1f}" height="16" rx="2" class="asr-c"/>' if a_ else "")
+                   + (f'<rect x="{ml + a_ * unit:.1f}" y="{cy - 8:.1f}" width="{p_ * unit:.1f}" height="16" rx="2" class="asr-p"/>' if p_ else "")
+                   + f'<text x="{ml + (a_ + p_) * unit + 8:.1f}" y="{cy:.1f}" dy="0.32em" class="asr-v">{esc(val)}</text></g>')
+        y += rh
+    if ua:
+        y += 14
+        cy = y + rh / 2
+        out.append(f'<line x1="{ml - 290}" x2="{W}" y1="{y - 7}" y2="{y - 7}" class="gridline"/>'
+                   f'<g tabindex="0"><title>{esc("No recognized assessor: " + who(ua))}</title>'
+                   f'<text x="{ml - 10}" y="{cy:.1f}" dy="0.32em" text-anchor="end" class="tln asr-none-l">No recognized assessor</text>'
+                   f'<rect x="{ml}" y="{cy - 8:.1f}" width="{len(ua) * unit:.1f}" height="16" rx="2" class="asr-none"/>'
+                   f'<text x="{ml + len(ua) * unit + 8:.1f}" y="{cy:.1f}" dy="0.32em" class="asr-v">{len(ua)} certified</text></g>')
+    out.append("</svg>")
+    return "".join(out)
 
 
 def days_between(a_: str, b_: str) -> int:
@@ -1374,7 +1421,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     # Who assessed 20x
     at = a["assessors"]
     def prod_list(ps):
-        return "; ".join(card(r) + (' <span class="tag grc">GRC</span>' if r["grc"] else "")
+        return "; ".join(esc(r["csp"]) + " — " + card(r) + (' <span class="tag grc">GRC</span>' if r["grc"] else "")
                          + (" (agency ATO)" if r["n_agencies"] else "") for r in ps) or "—"
     asr_rows = "".join(
         f'<tr><td>{esc(d["label"])}</td><td class="n">{len(d["auth"])}</td>'
@@ -1802,7 +1849,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         <div><span class="num">{n_proc_only}</span><span class="lbl">more are named only on 20x listings still in process</span></div>
         <div><span class="num">{len(ua)}</span><span class="lbl">certified 20x products list no recognized assessor</span></div>
       </div>
-      <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. For listings still in process the name is the provider's own statement and can change before certification. "With agency ATO" excludes the FedRAMP PMO.</p>
+      <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. A count is the number of listings that name the firm, not a measure of quality. For listings still in process the name is the provider's own statement and can change before certification, and work a provider has not yet put on the marketplace is not counted. Hover a bar for the products. "With agency ATO" excludes the FedRAMP PMO.</p>
+      <div class="legend"><span>{legend_swatch("asr-c")}Certified 20x products</span><span>{legend_swatch("asr-p")}20x listings in process</span><span>{legend_swatch("asr-none")}Certified, no recognized assessor</span></div>
+      <div class="scroll">{assessor_chart(at)}</div>
       {fold("Every assessor and the products it assessed", f'''<div class="list tbl" data-filter><table>
         <thead><tr><th>3PAO</th><th class="n" data-sort data-sort-type="num" data-sort-on="-1">20x certified</th><th class="n">With agency ATO</th><th class="n" data-sort data-sort-type="num">GRC-vendor clients</th><th class="n" data-sort data-sort-type="num">In process</th><th class="hide-sm">Certified products</th></tr></thead>
         <tbody>{asr_rows or '<tr><td colspan="6">No 20x listing names a recognized assessor.</td></tr>'}</tbody>
