@@ -5,7 +5,7 @@ versioned releases; only the current `main` branch is deployed and supported.
 
 ## Reporting a vulnerability
 
-Email **karen.stanford@archstonesecurity.com** with "Security" in the subject line.
+Email **info@archstonesecurity.com** with "Security" in the subject line.
 Please include the affected URL, what you observed, and steps to reproduce.
 
 Please do not open a public GitHub issue for security reports.
