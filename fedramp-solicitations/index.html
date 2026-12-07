@@ -139,6 +139,17 @@ td.ck{text-align:center;font-family:var(--mono)}
 .tl .tick{fill:var(--ink-soft);font-size:11px}
 .tl .tln{fill:var(--ink);font-size:12px}
 .proc{fill:var(--manual)}
+.tbc-c{fill:var(--referent)}
+.tl text.tbc-v{fill:var(--ink)}
+svg.tbc{min-width:640px}
+.tcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);margin:var(--s-3) 0 var(--s-4)}
+@media (max-width:720px){.tcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc{display:grid;gap:4px;align-content:start;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:var(--s-3)}
+.tc-c{font-size:var(--t-small);color:var(--ink-soft)}
+.tc-v{font-size:var(--t-display);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tc-v small{font-size:var(--t-lede);font-weight:600;margin-left:3px}
+.tc-v .nd{font-size:var(--t-title);color:var(--ink-soft);font-weight:600}
+.tc-s{font-size:var(--t-small);color:var(--ink-soft)}
 .r5band{fill:var(--referent-fill)}
 .r5med{stroke:var(--referent);stroke-width:2}
 .tl .r5lab{fill:var(--referent);font-size:12px;font-weight:600}
@@ -177,6 +188,20 @@ svg text{font-family:var(--sans)}
 .seg-grc{fill:var(--gap)}
 .seg-other{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
 .seg-agency{fill:var(--referent)}
+.refs{display:grid;gap:6px;margin:var(--s-3) 0}
+.ref{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr 3rem;gap:var(--s-3);align-items:center;font-size:var(--t-small)}
+.ref-t{height:16px;background:var(--grid);border-radius:3px;overflow:hidden}
+.ref-t span{display:block;height:100%;background:var(--referent);border-radius:3px}
+.ref-v{font-variant-numeric:tabular-nums;font-weight:600}
+.ref.zero .ref-k,.ref.zero .ref-v{color:var(--gap);font-weight:600}
+.ref.zero .ref-t{background:var(--gap-fill);box-shadow:inset 0 0 0 1px var(--gap)}
+@media (max-width:560px){.ref{grid-template-columns:1fr 2.5rem;gap:2px var(--s-2)}.ref-t{grid-column:1/-1;grid-row:2}}
+.asr-c{fill:var(--referent)}
+.asr-p{fill:var(--referent-fill);stroke:var(--referent);stroke-width:1}
+.asr-none{fill:var(--gap-fill);stroke:var(--gap);stroke-width:1}
+.tl text.asr-v{fill:var(--ink-soft);font-size:12px}
+.tl text.asr-none-l{fill:var(--gap);font-weight:600}
+svg.asr{min-width:640px}
 .bars .hit{fill:transparent}
 .bars .hit:hover,.bars .hit:focus{fill:var(--ink);fill-opacity:.05;outline:none}
 .tbl{overflow-x:auto}
