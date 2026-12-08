@@ -1,4 +1,12 @@
 snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
+2026-12-08,FR2706654615,ZuluCare LLC,ZuluFED Cloud Platform,Traditional,Initial Implementation,2026-12-07,Prescient Security,"Labeled traditional, no sponsor"
+2026-12-08,FR2706654534,"Sprinto, Inc",Sprinto,20x,Initial Implementation,2026-12-07,,
+2026-12-08,FR2706654586,Kentro,Merlynn Cognitive Digital Twins,20x,Initial Implementation,2026-12-07,,
+2026-12-08,FR2706654605,"GhostEye, Inc.",GhostEye for Government,20x,Initial Implementation,2026-12-07,,
+2026-12-08,FR2706654596,Envoy,Envoy Production,20x,Initial Implementation,2026-12-07,,
+2026-12-08,FR2706654524,"Domu Technology, Inc.",Domu Platform,20x,Initial Implementation,2026-12-07,,
+2026-12-08,FR2706654513,ClearTriage,ClearTriage For Government,Traditional,Initial Implementation,2026-12-07,Schellman,"Labeled traditional, no sponsor"
+2026-12-08,FR2706654576,"ClassLink, Inc.",ClassLink LaunchPad,20x,Initial Implementation,2026-12-07,,
 2026-12-08,FR2706257938,RenderDraw Inc.,RenderDraw Federal Bid Review,20x,Initial Implementation,2026-12-03,,
 2026-12-08,FR2706137658,"The Kiwi Group, Inc.",Kiwi Group Platform,20x,Initial Implementation,2026-12-02,,
 2026-12-08,FR2706060010,3apart Inc.,Kosmos,20x,Initial Implementation,2026-12-01,,
@@ -18,6 +26,7 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-08,FR2704958436,IGNIS Inc.,Ignis Platform,20x,Initial Implementation,2026-11-20,,
 2026-12-08,FR2704861258,Trivedi Advanced Technologies LLC,Plumsense,20x,Initial Implementation,2026-11-19,,
 2026-12-08,FR2704861246,Delinea,Delinea Platform,20x,Initial Implementation,2026-11-19,Schellman,
+2026-12-08,FR2704861270,"BuildOps, Inc.",BuildOps Management Platform,20x,Initial Implementation,2026-11-19,,
 2026-12-08,FR2704760660,Defense Unicorns,UDS Enterprise on Azure,20x,Initial Implementation,2026-11-18,A-LIGN,
 2026-12-08,FR2704736027,Ping Identity,Ping Government Identity Cloud,20x,Initial Implementation,2026-11-18,Schellman,
 2026-12-08,FR2704736009,New Relic,New Relic for FedRAMP Class D (High),Traditional,Initial Implementation,2026-11-18,Schellman,"Labeled traditional, no sponsor; Similar product authorized on traditional track"
@@ -112,7 +121,6 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-08,FR2633053629,TGuardAI Inc.,TrustGuard AI Compliance Platform,20x,Initial Implementation,2026-09-01,A-LIGN,
 2026-12-08,FR2633058235,Emburse,Emburse Enterprise,20x,Initial Implementation,2026-09-01,,
 2026-12-08,FR2633053633,Anthropic,Claude,20x,Initial Implementation,2026-09-01,Schellman,
-2026-12-08,FR2632755834,Armada,Armada Platform,Traditional,Initial Implementation,2026-08-29,First Information Technology Services (FITS),"Labeled traditional, no sponsor"
 2026-12-08,FR2632558740,Cornerstone Information Systems,Upstream Gov,20x,Initial Implementation,2026-08-27,,
 2026-12-08,FR2632558748,"Baseten Labs, Inc.",Baseten Inference Platform,20x,Initial Implementation,2026-08-27,,
 2026-12-08,FR2632558735,Ocasio Convergence Holdings LLC,Axiom Convergence Engine (ACE),20x,Initial Implementation,2026-08-27,,
