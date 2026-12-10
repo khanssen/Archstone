@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-08.json.gz",
+ "snapshot": "products-2026-12-10.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
@@ -434,6 +434,10 @@
      "use": "Google Workspace. Corporate email, document collaboration, and user identity administration."
     },
     {
+     "id": "FR2628345439",
+     "use": "Provides identity and access management services for privileged infrastructure users."
+    },
+    {
      "id": "FR2705661910",
      "use": "Google Workspace: provides staff sign-in (SSO), email, documents, and Calendar."
     },
@@ -475,7 +479,7 @@
     },
     {
      "id": "FR2700857472",
-     "use": "Identity provider for CLEATUS staff, with enforced multi-factor authentication, and staff email and documents."
+     "use": "Identity provider for CLEATUS staff, with enforced multi-factor authentication, and staff email and documents. Staff on the server-side staff allowlist sign in to the application through SAML with this identity provider."
     },
     {
      "id": "FR2631054539",
@@ -1463,6 +1467,10 @@
      "use": "Microsoft Entra ID (Azure Commercial Cloud). OAuth2 identity provider used to authenticate users and administrators accessing the platform."
     },
     {
+     "id": "FR2628650874",
+     "use": "Microsoft Azure Commercial (FedRAMP Certified, Rev5, Class D/High; F1209051525) is the sole hosting platform for the Tarly Cowork authorization boundary and its Tarly-operated shared public-data services. Current production services include Container Apps, PostgreSQL Flexible Server, Storage, Key Vault, Container Registry, Front Door Premium with managed WAF, Azure DNS, Entra ID, Log Analytics and Azure Monitor, Microsoft Defender for Cloud, Azure AI services, and Azure Communication Services Email. Cowork does not use Service Bus as a direct application-runtime connection; the separate Tarly-operated shared-data ingestion plane contains an Azure Service Bus namespace that can affect the freshness and integrity of public records Cowork later reads. Listing status does not establish inheritance for every deployed service, feature or region. Microsoft documents the certified Azure Communication Services Email offering in Azure Government under the Microsoft 365 GCC High reference FR1824057433. The configured production Email endpoint is in Azure Commercial; certification eligibility for that exact resource is not established, and no Azure Commercial or GCC High inheritance is claimed for it."
+    },
+    {
      "id": "FR2631258135",
      "use": "Azure Commercial Cloud — Azure OpenAI (GPT model inference for organizations not in CUI mode; prompts may include customer document text. By design: A GPT call of an organization neither in CUI mode nor with US data residency uses a Global Standard deployment, which may process prompts and responses in any Azure geography. US data residency, which a Specset administrator sets for an organization, limits its calls to the US Data Zone deployments, which process within the United States data zone, and CUI mode keeps an organization off Global Standard deployments. Wes Hather, CPO, decided on 2026-10-15 that commercial organizations' models use global endpoints while organizations in CUI mode stay in the United States, and Gordon Hempton, CEO, approved the change on 2026-10-16; he approved the US data residency setting on 2026-11-20. A route for organizations in CUI mode, to the US Data Zone deployments only, is provisioned and not enabled: the setting that turns it on is off, so no organization in CUI mode uses Azure OpenAI. By Microsoft's default, prompts and completions are stored for abuse monitoring in the account's US geography, and content the monitoring flags can be reviewed by authorized Microsoft employees. While the CUI route is not enabled, that covers only the calls of organizations not in CUI mode; an organization with US data residency reaches only the US Data Zone deployments, and its calls refuse stored responses (the Responses API's own storage, which is separate from abuse monitoring). On 2026-11-06 Specset asked its Microsoft account contacts about eligibility for modified abuse monitoring, which stops the storage and the human review, and for help applying, and has not applied yet. Specset plans to apply modified abuse monitoring to the deployments organizations in CUI mode would use by 2026-12-31, or to keep them off Azure OpenAI until it is applied), Microsoft Entra ID application registrations for customer 'Sign in with Microsoft' single sign-on, and a Windows evaluation lab in the same subscription, whose runbook allows public or synthetic files only (not technically enforced)."
     },
@@ -1497,10 +1505,6 @@
     {
      "id": "FR2628943630",
      "use": "The CARTN FedRAMP SaaS offering is hosted on Microsoft Azure Commercial, which serves as the Infrastructure-as-a-Service (IaaS) platform for the service. Azure provides the underlying compute, storage, and networking resources on which CARTN's web portal, backend data ingestion services, and central data store are deployed, with network-level controls that limit connectivity to authorized services only. CARTN uses Microsoft Entra for identity and access management of the Azure infrastructure and CARTN management plane. Microsoft Entra authenticates and authorizes administrative and privileged access, enforcing multi-factor authentication, conditional access policies, and role-based access controls so that only authorized personnel can access CARTN's cloud environment and supporting resources."
-    },
-    {
-     "id": "FR2628650874",
-     "use": "Microsoft Azure Commercial (FedRAMP Certified, Rev5, Class D/High; F1209051525) is the sole hosting platform for the Tarly Cowork authorization boundary and its Tarly-operated shared public-data services. Current production services include Container Apps, PostgreSQL Flexible Server, Storage, Key Vault, Container Registry, Front Door Premium with managed WAF, Azure DNS, Entra ID, Log Analytics and Azure Monitor, Microsoft Defender for Cloud, Azure AI services, and Azure Communication Services Email. Cowork does not use Service Bus as a direct application-runtime connection; the separate Tarly-operated shared-data ingestion plane contains an Azure Service Bus namespace that can affect the freshness and integrity of public records Cowork later reads. Listing status does not establish inheritance for every deployed service, feature or region. Microsoft documents the certified Azure Communication Services Email offering in Azure Government under the Microsoft 365 GCC High reference FR1824057433. The configured production Email endpoint is in Azure Commercial; certification eligibility for that exact resource is not established, and no Azure Commercial or GCC High inheritance is claimed for it."
     },
     {
      "id": "FR2307441316",
@@ -4382,6 +4386,10 @@
      "use": "AWS GovCloud (US), FedRAMP High. Infrastructure hosting and, since 2026-11-11, model inference (Amazon Bedrock, Anthropic Claude models in us-gov-east-1 and us-gov-west-1; model invocation logging is not enabled). VulcanGov infrastructure and federal customer data reside in AWS GovCloud (US), apart from the disclosed cross-boundary resources listed here."
     },
     {
+     "id": "FR2628345439",
+     "use": "Hosts the SRMS-GC production environment and federal customer data."
+    },
+    {
      "id": "FR2635930482",
      "use": "AWS GovCloud (US) hosts VisualVault Cloud's infrastructure for the government-exclusive offering."
     },
@@ -4517,7 +4525,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 34
+   "platform_dependents": 35
   },
   "F1603077867": {
    "built_on": [
@@ -6909,6 +6917,10 @@
     {
      "id": "FR2632755834",
      "use": "GitHub Enterprise Cloud is used for source code management and version control."
+    },
+    {
+     "id": "FR2628345439",
+     "use": "Source code and CI/CD pipeline for SRMS-GC application and infrastructure code. No federal customer data is stored or accessed."
     },
     {
      "id": "FR2705661910",
@@ -13021,6 +13033,10 @@
   "FR2116544598A": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2628345439",
+     "use": "Stores privileged infrastructure user credentials."
+    },
     {
      "id": "FR2531940362",
      "use": "Keeper password vault for Sand Solutions administrative credentials and secrets."
@@ -20796,7 +20812,12 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    {
+     "id": "FR2700857472",
+     "use": "Vanta Government Cloud, the governance, risk, and compliance platform that receives the same approved compliance evidence as Paramify from in-boundary collectors, through api.vanta-gov.com behind AWS Network Firewall. It also serves the CLEATUS trust center that replaces the Paramify trust center. It holds no customer data. FedRAMP 20x Class C (Moderate)."
+    }
+   ],
    "hosts": [],
    "hosted_in": [],
    "flags": []
@@ -21990,6 +22011,46 @@
      "name": "Cognition"
     }
    ],
+   "flags": []
+  },
+  "FR2628345439": {
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "Hosts the SRMS-GC production environment and federal customer data.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1206081364",
+     "as_declared": "F1206081364",
+     "certified": true,
+     "use": "Provides identity and access management services for privileged infrastructure users.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2116544598A",
+     "as_declared": "FR2116544598A",
+     "certified": true,
+     "use": "Stores privileged infrastructure user credentials.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "FR1812058188",
+     "certified": true,
+     "use": "Source code and CI/CD pipeline for SRMS-GC application and infrastructure code. No federal customer data is stored or accessed.",
+     "resolved": "id",
+     "listed": true
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
    "flags": []
   },
   "FR2628647233": {
@@ -24793,7 +24854,7 @@
      "id": "F1206081364",
      "as_declared": "F1206081364",
      "certified": true,
-     "use": "Identity provider for CLEATUS staff, with enforced multi-factor authentication, and staff email and documents.",
+     "use": "Identity provider for CLEATUS staff, with enforced multi-factor authentication, and staff email and documents. Staff on the server-side staff allowlist sign in to the application through SAML with this identity provider.",
      "resolved": "id",
      "listed": true
     },
@@ -24830,6 +24891,14 @@
      "listed": true
     },
     {
+     "id": "FR2525556241XM",
+     "as_declared": "FR2525556241XM",
+     "certified": true,
+     "use": "Vanta Government Cloud, the governance, risk, and compliance platform that receives the same approved compliance evidence as Paramify from in-boundary collectors, through api.vanta-gov.com behind AWS Network Firewall. It also serves the CLEATUS trust center that replaces the Paramify trust center. It holds no customer data. FedRAMP 20x Class C (Moderate).",
+     "resolved": "id",
+     "listed": true
+    },
+    {
      "id": null,
      "as_declared": "Commercial Public Data Bridge (Vercel)",
      "provider": "Vercel Inc.",
@@ -24856,6 +24925,13 @@
      "provider": "npm, Inc.",
      "certified": false,
      "use": "Supplies public JavaScript packages to the image build outside the boundary, pinned by a lockfile with integrity hashes. No data is sent to it."
+    },
+    {
+     "id": null,
+     "as_declared": "SAM.gov Entity Management API",
+     "provider": "U.S. General Services Administration",
+     "certified": false,
+     "use": "Looks up a company's public SAM.gov registration when a user selects Import from UEI. The request carries only the Unique Entity ID and the API key, and no CUI, customer document, or user identifier is sent. The Network Firewall allows only the host api.sam.gov."
     },
     {
      "id": null,
