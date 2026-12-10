@@ -1,0 +1,19 @@
+{
+  "_about": "Display names and LinkedIn handles for congratulation drafts (scripts/fedramp/congrats_drafts.py). Keys under companies are the csp field exactly as the marketplace export spells it; keys under assessors are the short 3PAO names the site shows (e.g. A-LIGN). linkedin is optional: put the handle to tag, e.g. @Schellman.",
+  "companies": {
+    "BlueVoyant Government Solutions": {"display": "BlueVoyant", "linkedin": ""},
+    "Certivo, Inc.": {"display": "Certivo", "linkedin": ""},
+    "Icertis Inc.": {"display": "Icertis", "linkedin": ""},
+    "IronWiFi, LLC": {"display": "IronWiFi", "linkedin": ""},
+    "Kaseware, Inc": {"display": "Kaseware", "linkedin": ""},
+    "Linear Orbit, Inc.": {"display": "Linear", "linkedin": ""},
+    "Patlytics, Inc.": {"display": "Patlytics", "linkedin": ""},
+    "Pinecone Systems, Inc.": {"display": "Pinecone", "linkedin": ""},
+    "San Luis Aviation, Inc.": {"display": "San Luis Aviation", "linkedin": ""},
+    "Stell Engineering, Inc.": {"display": "Stell", "linkedin": ""},
+    "Thomson Reuters": {"display": "Thomson Reuters", "linkedin": ""},
+    "ThreatLocker, Inc.": {"display": "ThreatLocker", "linkedin": ""},
+    "Vulcan Technologies, Inc.": {"display": "Vulcan Technologies", "linkedin": ""}
+  },
+  "assessors": {}
+}

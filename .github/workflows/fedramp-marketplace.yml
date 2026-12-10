@@ -254,6 +254,21 @@ jobs:
           python scripts/fedramp/track_changes.py --old "$PREV" --new "$NEW" --body "$RUNNER_TEMP/tracks.md" \
             --raw-dir data/fedramp/raw --assessors data/fedramp/assessors.json
 
+      - name: Draft congratulation posts for new certifications
+        # Drafts only, never posted. A listing must change into certified status, have a matching
+        # event-log entry, and hold for 2+ snapshots over 3+ days. See scripts/fedramp/congrats_drafts.py.
+        id: congrats
+        continue-on-error: true
+        run: |
+          python scripts/fedramp/congrats_drafts.py \
+            --raw-dir data/fedramp/raw \
+            --names data/fedramp/congrats-names.json \
+            --state data/fedramp/congrats-state.json \
+            --assessors data/fedramp/assessors.json \
+            --out-dir data/fedramp/congrats \
+            --body "$RUNNER_TEMP/congrats.md" \
+            --today "$(date -u +%Y-%m-%d)"
+
       - name: Commit if anything changed
         id: commit
         run: |
@@ -326,6 +341,15 @@ jobs:
           else
             gh issue create --label track-change --title "Marketplace listings changing track, path or class" --body-file "$RUNNER_TEMP/tracks.md"
           fi
+
+      - name: Open an issue with congratulation drafts
+        # One issue per day that has drafts or listings to check; earlier days' issues stay as they are.
+        if: steps.congrats.outputs.found == 'true' && steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create congrats-draft --color 0E8A16 --description "Congratulation post drafts for new certifications" 2>/dev/null || true
+          gh issue create --label congrats-draft --title "Congratulation drafts $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/congrats.md"
 
       - name: Report carousel cards held back
         if: steps.held.outputs.found == 'true'
