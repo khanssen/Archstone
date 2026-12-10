@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>Compliance as Infrastructure&trade; | Archstone Security</title>
-    <meta name="description" content="Compliance as Infrastructure: build systems that arrive hardened, verify themselves by machine, and produce compliance evidence as a byproduct. Built for DIB contractors pursuing CMMC Level 2 / NIST SP 800-171.">
+    <meta name="description" content="Compliance as Infrastructure&trade;: harden systems to a documented starting position, check them by machine, and produce compliance evidence from their real state. For NIST SP 800-171, FedRAMP and any framework that asks what your systems actually do.">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
@@ -37,7 +37,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Archstone Security">
     <meta property="og:title" content="Compliance as Infrastructure™ | Archstone Security">
-    <meta property="og:description" content="Compliance as Infrastructure: build systems that arrive hardened, verify themselves by machine, and produce compliance evidence as a byproduct. Built for DIB contractors pursuing CMMC Level 2 / NIST SP 800-171.">
+    <meta property="og:description" content="Compliance as Infrastructure&trade;: harden systems to a documented starting position, check them by machine, and produce compliance evidence from their real state. For NIST SP 800-171, FedRAMP and any framework that asks what your systems actually do.">
     <meta property="og:url" content="https://archstonesecurity.com/compliance-as-infrastructure.html">
     <meta property="og:image" content="https://archstonesecurity.com/images/og-default.png">
     <meta property="og:image:width" content="1200">
@@ -120,8 +120,8 @@
             <div class="col-lg-8">
 
                 <h2>Compliance as Infrastructure&trade;</h2>
-                <p>Most CMMC work is writing about your systems and hoping an assessor agrees. We take the opposite approach: we make compliance a property of the systems themselves: hardened by default, verified by machine, and documented from the system's real state rather than authored on the side.</p>
-                <p>Build the system right, and the compliance follows.</p>
+                <p>Most compliance work is writing about your systems and hoping an assessor agrees. Archstone takes the opposite approach. We treat compliance as a property of the systems themselves: hardened to a documented baseline, checked by machine, and described from the system's real state rather than written on the side.</p>
+                <p>Build the system right, and the evidence follows.</p>
 
                 <section class="cai-series" id="series" aria-labelledby="series-title">
                   <div class="cai-series__head">
@@ -185,7 +185,7 @@
                 <h3>The problem nobody says out loud</h3>
                 <p>Compliance feels like a paperwork problem. It isn't. It's a knowledge problem wearing paperwork's clothes.</p>
                 <p>Behind every requirement sit four layers that almost no one connects end to end: what the framework says you must do, how that requirement is actually measured, which controls satisfy it, and the specific registry keys, configuration files, and API states that prove the control is real. The framework works top-down. Your systems work bottom-up. The gap in the middle is where compliance projects go to die, and it is why this work has always demanded expensive consultants who carry the mapping around in their heads.</p>
-                <p>So you assemble evidence by hand, across every operating system and cloud service you run, for 110 requirements and their hundreds of underlying objectives. Then you hand it to an assessor who, through no fault of their own, cannot fully see a modern environment in the time they have, and falls back on a mental template of how things "should" look. Correct-but-unfamiliar setups get dinged. Familiar-but-weak ones pass. You are not bad at compliance. The model is broken.</p>
+                <p>So you assemble evidence by hand, across every operating system and cloud service you run, for every requirement and the objectives beneath it (110 requirements and 320 assessment objectives in NIST SP 800-171 Rev 2 alone). Then you hand it to an assessor who, through no fault of their own, cannot fully see a modern environment in the time they have, and falls back on a mental template of how things "should" look. Correct-but-unfamiliar setups get dinged. Familiar-but-weak ones pass. You are not bad at compliance. The model is broken.</p>
 
                 <h3>A different model</h3>
                 <p>Archstone inverts the usual order. Instead of building a system and then writing documents that argue it is compliant, we build the system <strong>right first</strong>, hardened to a defensible baseline, and treat compliance as something <strong>computed from the system's actual state</strong>, not authored after the fact.</p>
@@ -231,29 +231,27 @@
                     <figcaption style="font-size:12.5px; color:#7e8283; margin-top:0.5rem;">Verified system state drives compliance upward, instead of documentation pushing down.</figcaption>
                 </figure>
 
-                <h3>How it works</h3>
+                <h3>The approach</h3>
                 <ul>
-                    <li><strong>Start from hardened images.</strong> Your endpoints and servers deploy from images hardened to an industry baseline (CIS Level 2) plus our own opinionated extensions: the configuration choices that make the result genuinely defensible, not just "passes a checklist."</li>
-                    <li><strong>Verify continuously, by machine.</strong> Every control is checked by an automated, machine-readable scan, not a human attestation. If a setting drifts, you see it. The scan result is authoritative. We would rather fail loudly than pass quietly.</li>
-                    <li><strong>Map all four layers.</strong> We connect each system setting up through the controls, the assessment objectives, and the framework requirement it satisfies. It is an explicit, traceable thread from "this setting is configured" to "this 800-171 objective is met."</li>
-                    <li><strong>Documentation from the same source of truth.</strong> Because the system's real state drives everything, your compliance artifacts are designed to be generated from the evidence that runs your machines, not maintained as a separate, ever-stale parallel universe.</li>
+                    <li><strong>Start from a known-good position.</strong> Products ship with defaults built to work out of the box, not to meet your framework. We start systems from a recognized hardening guideline, such as a CIS Benchmark or a DISA STIG, applied to the whole machine rather than only the settings a requirement names. <a href="#ep-04">Episode 4</a></li>
+                    <li><strong>Read the evidence where it lives.</strong> Much of what an assessor asks for already exists as system state: agents on the machines you run, APIs for the services someone else runs. Checking it by machine means drift shows up when it happens, not at the next assessment. <a href="#ep-03">Episode 3</a></li>
+                    <li><strong>Connect the layers.</strong> Each setting is traced up through the control and the assessment objective to the requirement it supports, so &ldquo;this is configured&rdquo; and &ldquo;this objective is met&rdquo; are linked on paper, not in someone's head. <a href="#ep-02">Episode 2</a></li>
+                    <li><strong>Generate documents from the same source.</strong> System descriptions and evidence come from the state that runs your systems, so they change when the systems change.</li>
                 </ul>
 
                 <br>
 
-                <h3>Why this beats the alternatives</h3>
+                <h3>Why it holds up</h3>
                 <ul>
-                    <li><strong>Versus a compliance consultant:</strong> their knowledge lives in one person's head and walks out the door when the engagement ends. Here it lives in your infrastructure and stays.</li>
-                    <li><strong>Versus a checklist / GRC tool:</strong> those track what you <em>claim</em>. We verify what your systems <em>actually do</em>, down to the setting, and show our work.</li>
-                    <li><strong>Versus a point-in-time audit:</strong> a passing assessment is a photograph. This is the live feed: evidence stays current because it is generated from running systems.</li>
+                    <li><strong>Knowledge stays.</strong> Expertise that lives in a consultant's head leaves when the engagement ends. Here it lives in your infrastructure.</li>
+                    <li><strong>Evidence stays current.</strong> A passing assessment is a photograph. Evidence generated from running systems reflects today.</li>
+                    <li><strong>Nothing is hidden.</strong> The foundations are open standards (CIS Benchmarks, DISA STIGs, OSCAL), and every check can be read.</li>
                 </ul>
-                <p>No proprietary black box, either: the foundations are open standards and open source (CIS, Wazuh, OSCAL). You can read every check. The value is not lock-in. It is a security posture built on infrastructure that is genuinely better.</p>
 
-                <h3>Built for the DIB, on purpose</h3>
-                <p>Archstone is focused on the organizations getting squeezed hardest: small and mid-size defense contractors facing CMMC Level 2 and NIST SP 800-171 with a fraction of the security staff the primes have. You don't need a bigger compliance team. You need systems that arrive compliant and prove it on their own.</p>
-
+                <h3>Where it applies</h3>
+                <p>The approach is framework-neutral. A setting that shows a NIST SP 800-171 objective is met can also support the NIST SP 800-53 control behind a FedRAMP or GovRAMP package, so evidence gathered once can be tagged to each framework that asks for it. Our examples use NIST SP 800-171 because that is where most small organizations meet these problems first.</p>
                 <br>
-                <a href="contact.html" class="custom-btn">Talk to us about your Level 2 path</a>
+                <a href="mailto:contact@archstonesecurity.com" class="custom-btn">Talk to us about your systems</a>
                 <br><br>
                 <p style="font-size:12px;color:#555555;">Compliance as Infrastructure&trade; is a trademark of Archstone Security LLC.</p>
 

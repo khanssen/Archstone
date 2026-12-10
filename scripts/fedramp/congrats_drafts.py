@@ -86,7 +86,9 @@ def post_text(p: dict, names: dict) -> tuple[str, list[str]]:
     if co and co.get("linkedin"):
         company = f'{company} ({co["linkedin"]})'
 
-    kind = f'FedRAMP {p["cert_type"]} {p["cert_class"]} certification'
+    # House style: never "Rev5" in Archstone copy; the traditional track is "traditional FedRAMP".
+    track = "traditional FedRAMP" if p["cert_type"] == "Rev5" else f'FedRAMP {p["cert_type"]}'
+    kind = f'{track} {p["cert_class"]} certification'
     product = p["cso"].strip()
     plain = co.get("display") if co else p["csp"]
     line = f"Congratulations to {company} on {kind}"
