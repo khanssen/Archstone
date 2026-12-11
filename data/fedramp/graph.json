@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-10.json.gz",
+ "snapshot": "products-2026-12-11.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
@@ -90,6 +90,10 @@
      "use": "AWS US East/West, region us-east-1: Amazon Cognito (user directory, sign-in, multi-factor authentication), Amazon API Gateway and AWS Lambda (account, subscription and takeoff APIs), Amazon RDS for PostgreSQL (account and takeoff records) and Amazon Textract (table extraction from uploaded drawings)."
     },
     {
+     "id": "FR2702852019",
+     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition)."
+    },
+    {
      "id": "FR2702851992",
      "use": "Amazon Web Services (US East) hosts the whole Optifi cloud service: web hosting, API, compute, storage, databases, messaging, key management and email."
     },
@@ -108,10 +112,6 @@
     {
      "id": "FR2631654537",
      "use": "Amazon Web Services (AWS US East/West). Primary cloud infrastructure provider hosting the Wisedocs Platform."
-    },
-    {
-     "id": "FR2701557044",
-     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused."
     },
     {
      "id": "FR2701557044",
@@ -194,6 +194,10 @@
      "use": "Leveraged as a FedRAMP Rev 5 Class C (Moderate) IaaS/PaaS provider hosting compute, object storage, and networking components for Moderate-impact telemetry, threat intelligence, and cloud services."
     },
     {
+     "id": "F1605107898",
+     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition)."
+    },
+    {
      "id": "F1206111371",
      "use": "Underlying IaaS for customer workloads."
     }
@@ -201,7 +205,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 43
+   "platform_dependents": 45
   },
   "AGENCYNITCIAAS": {
    "built_on": [],
@@ -3643,6 +3647,10 @@
      "use": "Okta US Workforce Identity Cloud for Government is the workforce identity provider for the boundary; it federates administrative and operator access into AWS IAM Identity Center via SCIM."
     },
     {
+     "id": "FR2702257113",
+     "use": "Identity provider and multi-factor authentication for customer sign-in to the offering and for staff access to the production environment."
+    },
+    {
      "id": "FR2628943630",
      "use": "The CARTN FedRAMP SaaS offering uses Okta Identity-as-a-Service (IDaaS) Regulated Cloud to provide user authentication and authorization for the CARTN web portal and mobile application. Okta manages end-user identities, enforces multi-factor authentication, and applies access policies that govern which users may access CARTN and the data and functions available to them, providing centralized and auditable identity management for the service."
     },
@@ -4576,6 +4584,14 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2706858920",
+     "use": "Infrastructure and platform hosting for customer tenants that select the Azure Government environment."
+    },
+    {
+     "id": "FR2706858898",
+     "use": "Azure Government is used as the primary cloud hosting provider for the CSGOV environment and cloud infrastructure."
+    },
+    {
      "id": "FR2706654586",
      "use": ""
     },
@@ -4999,7 +5015,7 @@
      "text": "FedRAMP's page lists 66 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
     }
    ],
-   "platform_dependents": 82
+   "platform_dependents": 84
   },
   "F1603297883": {
    "built_on": [],
@@ -5161,6 +5177,115 @@
      "text": "FedRAMP's page lists 1 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
     }
    ]
+  },
+  "F1605107898": {
+   "built_on": [
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
+     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition).",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1823447014",
+     "as_declared": "FR1823447014",
+     "certified": true,
+     "use": "Operations alert visibility.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2428769635XL",
+     "as_declared": "FR2428769635XL",
+     "certified": true,
+     "use": "GRC platform and Trust Center.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "CrowdStrike Falcon",
+     "provider": "CrowdStrike, Inc.",
+     "certified": false,
+     "use": "Endpoint detection and response, vulnerability management, container image scanning, CSPM and DSPM."
+    },
+    {
+     "id": null,
+     "as_declared": "Microsoft Entra ID",
+     "provider": "Microsoft Corporation",
+     "certified": false,
+     "use": "Workforce identity source for administrative access."
+    },
+    {
+     "id": null,
+     "as_declared": "GitHub Enterprise Cloud",
+     "provider": "GitHub, Inc.",
+     "certified": false,
+     "use": "Source control for software and infrastructure code deployed to production."
+    },
+    {
+     "id": null,
+     "as_declared": "Atlassian Jira",
+     "provider": "Atlassian Corporation",
+     "certified": false,
+     "use": "Change and work authorization."
+    },
+    {
+     "id": null,
+     "as_declared": "Salesforce",
+     "provider": "Salesforce, Inc.",
+     "certified": false,
+     "use": "Customer support cases and customer maintenance notifications."
+    },
+    {
+     "id": null,
+     "as_declared": "Qualys Policy Audit",
+     "provider": "Qualys, Inc.",
+     "certified": false,
+     "use": "Configuration compliance scanning."
+    },
+    {
+     "id": null,
+     "as_declared": "PagerDuty",
+     "provider": "PagerDuty, Inc.",
+     "certified": false,
+     "use": "On-call alerting."
+    },
+    {
+     "id": null,
+     "as_declared": "Site24x7",
+     "provider": "Zoho Corporation",
+     "certified": false,
+     "use": "External availability monitoring."
+    },
+    {
+     "id": null,
+     "as_declared": "Cobalt",
+     "provider": "Cobalt Labs, Inc.",
+     "certified": false,
+     "use": "Independent penetration testing."
+    },
+    {
+     "id": null,
+     "as_declared": "nOps Compute Copilot",
+     "provider": "nOps",
+     "certified": false,
+     "use": "Compute cost optimization for autoscaled capacity."
+    },
+    {
+     "id": null,
+     "as_declared": "Harness",
+     "provider": "Harness Inc.",
+     "certified": false,
+     "use": "Deployment orchestration."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
   },
   "F1606087903A": {
    "built_on": [
@@ -6432,6 +6557,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2700137035",
+     "use": "Hosts Mesa in the United States: compute (GKE and Cloud Run), the database, file storage, secrets, container images, and backups, plus Vertex AI, Speech-to-Text, and Document AI for language model inference, transcription, and OCR."
+    },
+    {
      "id": "FR2705661903",
      "use": "Google Cloud Platform: data layer hosting for the Atlas dataset (BigQuery, Cloud Storage)."
     },
@@ -6482,10 +6611,6 @@
     {
      "id": "FR2700137045",
      "use": "Primary cloud hosting for the RegScale service offering: Cloud Run compute, managed PostgreSQL (Cloud SQL) and Redis (Memorystore), Cloud Storage buckets, VPC networking, and Secret Manager."
-    },
-    {
-     "id": "FR2700137035",
-     "use": "Hosts Mesa in the United States: compute (GKE and Cloud Run), the database, file storage, secrets, container images, and backups, plus Vertex AI, Speech-to-Text, and Document AI for language model inference, transcription, and OCR."
     },
     {
      "id": "FR2631054539",
@@ -6577,6 +6702,10 @@
     {
      "id": "FR2702851998",
      "use": "The primary purpose of the CrowdStrike Falcon Platform is to provide organizations with a comprehensive cybersecurity solution that encompasses the following system functions: Endpoint Security - Advanced endpoint security capabilities to protect laptops, desktops, servers, and virtual machines from various cyber threats. Threat Intelligence - Cloud-based intelligence engine to collect and analyze threat data from millions of endpoints worldwide. Managed Security - Managed security services with a team of security experts actively monitoring and responding to security events. Cloud Security - Cloud security capabilities to protect organizations' cloud environments. Security and IT Operations - Integration of security and IT operations for a unified view of security posture. Identity Protection - Identity protection capabilities to safeguard user identities and prevent unauthorized access. Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs. Charlotte AI - Delivers automated triage analysis for endpoint, identity and cloud detections and enables security teams to activate LLM inferencing within Falcon Fusion SOAR workflows."
+    },
+    {
+     "id": "FR2702257113",
+     "use": "Endpoint detection and response on production hosts, and security event analysis."
     },
     {
      "id": "FR2630354511",
@@ -8503,6 +8632,10 @@
      "use": "Customer support and internal operations"
     },
     {
+     "id": "FR2702852019",
+     "use": "Operations alert visibility."
+    },
+    {
      "id": "FR2631654537",
      "use": "Slack (Moderate, Agency authorized). Internal team communication and collaboration."
     },
@@ -8891,6 +9024,10 @@
      "id": "FR2113557839",
      "use": "",
      "source": "former_dependents"
+    },
+    {
+     "id": "F1605107898",
+     "use": "Operations alert visibility."
     }
    ],
    "hosts": [],
@@ -10668,6 +10805,10 @@
      "use": "Cloudflare (Cloudflare for Government, for gov workloads only): hosts the Workers, D1, R2, DNS, tunnels, and staff access for the whole platform."
     },
     {
+     "id": "FR2702257113",
+     "use": "Inbound edge for the offering's public endpoints: DNS, TLS termination, web application firewall and rate limiting for customer traffic."
+    },
+    {
      "id": "FR2633957417",
      "use": "Provides network and web security capabilities supporting protection of CSO services."
     },
@@ -10739,6 +10880,10 @@
    ],
    "used_by": [
     {
+     "id": "FR2706858920",
+     "use": "Infrastructure and platform hosting for customer tenants that select the Cloudflare for Government environment."
+    },
+    {
      "id": "FR2604643715",
      "use": "Cloudflare is a cloud monitoring provider used for edge network and security infrastructure. DDoS and WAF protection for the public apex zone."
     },
@@ -10754,7 +10899,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 3
+   "platform_dependents": 4
   },
   "FR2000939520": {
    "built_on": [
@@ -11656,6 +11801,10 @@
     {
      "id": "FR2604643715",
      "use": "Datadog is a cloud monitoring provider used for cloud monitoring and observability. Operational monitoring and alerting of platform health and security/availability signals."
+    },
+    {
+     "id": "FR2702257113",
+     "use": "Monitoring and alerting: logs, metrics and traces from the production environment."
     },
     {
      "id": "FR2633841585",
@@ -13034,16 +13183,20 @@
    "built_on": [],
    "used_by": [
     {
-     "id": "FR2628345439",
-     "use": "Stores privileged infrastructure user credentials."
-    },
-    {
      "id": "FR2531940362",
      "use": "Keeper password vault for Sand Solutions administrative credentials and secrets."
     },
     {
+     "id": "FR2628345439",
+     "use": "Stores privileged infrastructure user credentials."
+    },
+    {
      "id": "FR2602138115",
      "use": "Keeper ICAM & Identity Security Platform for Government is a cloud-native platform built on zero-trust and zero-knowledge principles that secures access for human and non-person entities across servers, web applications and databases. It unifies password and credential management, secrets management, privileged access management, secure remote access, session monitoring and recording, and remote browser isolation in one platform, delivering the credential, privileged access, secrets, and non-person-entity pillars of ICAM. Authorized at the FedRAMP High baseline, Keeper ICAM & Identity Security Platform for Government continuously verifies every access request regardless of location or device, and simplifies compliance with delegated administration, enforcement policies, event tracking and customizable audit logs."
+    },
+    {
+     "id": "FR2702257113",
+     "use": "Secrets and privileged credential management for staff who operate the offering."
     },
     {
      "id": "FR2520254824",
@@ -16177,6 +16330,10 @@
      "use": "Provides overarching cloud security posture management and vulnerability management capabilities."
     },
     {
+     "id": "FR2702257113",
+     "use": "Vulnerability and configuration scanning of the production cloud accounts, clusters and container images."
+    },
+    {
      "id": "FR2700137045",
      "use": "Cloud security posture management (CSPM) and vulnerability scanning across the GCP boundary; findings feed RegScale continuous monitoring."
     },
@@ -19110,6 +19267,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2531940362",
+     "use": "Paramify Cloud for FedRAMP documentation, control management, and the SGC2 Trust Center."
+    },
+    {
      "id": "FR2632755834",
      "use": "Paramify SaaS is used for FedRAMP compliance documentation and internal security control assessment support."
     },
@@ -19118,12 +19279,12 @@
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
     },
     {
-     "id": "FR2531940362",
-     "use": "Paramify Cloud for FedRAMP documentation, control management, and the SGC2 Trust Center."
-    },
-    {
      "id": "FR2602138115",
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
+    },
+    {
+     "id": "FR2702852019",
+     "use": "GRC platform and Trust Center."
     },
     {
      "id": "FR2700857472",
@@ -19160,6 +19321,10 @@
     {
      "id": "FR2618542150",
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
+    },
+    {
+     "id": "F1605107898",
+     "use": "GRC platform and Trust Center."
     }
    ],
    "hosts": [],
@@ -20813,6 +20978,10 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2702257113",
+     "use": "Continuous compliance monitoring through read-only integrations with the production environment, and the Trust Center that shares the certification package."
+    },
     {
      "id": "FR2700857472",
      "use": "Vanta Government Cloud, the governance, risk, and compliance platform that receives the same approved compliance evidence as Paramify from in-boundary collectors, through api.vanta-gov.com behind AWS Network Firewall. It also serves the CLEATUS trust center that replaces the Paramify trust center. It holds no customer data. FedRAMP 20x Class C (Moderate)."
@@ -25193,14 +25362,6 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
-     "certified": true,
      "use": "Stores the platform's signed container images",
      "resolved": "id",
      "listed": true
@@ -25220,6 +25381,13 @@
      "use": "Stores encrypted backups",
      "resolved": "id",
      "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Anthropic API",
+     "provider": "Anthropic",
+     "certified": false,
+     "use": "AI model provider: answers the pipeline's AI steps. Customer source code and extracted business rules are sent to the API over an encrypted connection to a restricted list of allowed addresses. This service is not FedRAMP-authorized."
     },
     {
      "id": null,
@@ -25433,6 +25601,69 @@
      "use": "Primary production cloud infrastructure (AWS GovCloud (US)).",
      "resolved": "id",
      "listed": true
+    },
+    {
+     "id": "FR2000863987",
+     "as_declared": "FR2000863987",
+     "certified": true,
+     "use": "Inbound edge for the offering's public endpoints: DNS, TLS termination, web application firewall and rate limiting for customer traffic.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1512167750",
+     "as_declared": "F1512167750",
+     "certified": true,
+     "use": "Identity provider and multi-factor authentication for customer sign-in to the offering and for staff access to the production environment.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2023864279A",
+     "as_declared": "FR2023864279A",
+     "certified": true,
+     "use": "Monitoring and alerting: logs, metrics and traces from the production environment.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1807853629A",
+     "as_declared": "FR1807853629A",
+     "certified": true,
+     "use": "Endpoint detection and response on production hosts, and security event analysis.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2308034636A",
+     "as_declared": "FR2308034636A",
+     "certified": true,
+     "use": "Vulnerability and configuration scanning of the production cloud accounts, clusters and container images.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2525556241XM",
+     "as_declared": "FR2525556241XM",
+     "certified": true,
+     "use": "Continuous compliance monitoring through read-only integrations with the production environment, and the Trust Center that shares the certification package.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2116544598A",
+     "as_declared": "FR2116544598A",
+     "certified": true,
+     "use": "Secrets and privileged credential management for staff who operate the offering.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "GitHub",
+     "provider": "GitHub, Inc.",
+     "certified": false,
+     "use": "Source control and continuous integration. Holds no federal customer data; the production environment deploys the signed configuration and build versions recorded in its repositories. Changes require signed commits and an approved review, and container images are signature-verified before they run."
     }
    ],
    "used_by": [],
@@ -25606,6 +25837,115 @@
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines.",
      "resolved": "name",
      "listed": true
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2702852019": {
+   "built_on": [
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
+     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition).",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1823447014",
+     "as_declared": "FR1823447014",
+     "certified": true,
+     "use": "Operations alert visibility.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2428769635XL",
+     "as_declared": "FR2428769635XL",
+     "certified": true,
+     "use": "GRC platform and Trust Center.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "CrowdStrike Falcon",
+     "provider": "CrowdStrike, Inc.",
+     "certified": false,
+     "use": "Endpoint detection and response, vulnerability management, container image scanning, CSPM and DSPM."
+    },
+    {
+     "id": null,
+     "as_declared": "Microsoft Entra ID",
+     "provider": "Microsoft Corporation",
+     "certified": false,
+     "use": "Workforce identity source for administrative access."
+    },
+    {
+     "id": null,
+     "as_declared": "GitHub Enterprise Cloud",
+     "provider": "GitHub, Inc.",
+     "certified": false,
+     "use": "Source control for software and infrastructure code deployed to production."
+    },
+    {
+     "id": null,
+     "as_declared": "Atlassian Jira",
+     "provider": "Atlassian Corporation",
+     "certified": false,
+     "use": "Change and work authorization."
+    },
+    {
+     "id": null,
+     "as_declared": "Salesforce",
+     "provider": "Salesforce, Inc.",
+     "certified": false,
+     "use": "Customer support cases and customer maintenance notifications."
+    },
+    {
+     "id": null,
+     "as_declared": "Qualys Policy Audit",
+     "provider": "Qualys, Inc.",
+     "certified": false,
+     "use": "Configuration compliance scanning."
+    },
+    {
+     "id": null,
+     "as_declared": "PagerDuty",
+     "provider": "PagerDuty, Inc.",
+     "certified": false,
+     "use": "On-call alerting."
+    },
+    {
+     "id": null,
+     "as_declared": "Site24x7",
+     "provider": "Zoho Corporation",
+     "certified": false,
+     "use": "External availability monitoring."
+    },
+    {
+     "id": null,
+     "as_declared": "Cobalt",
+     "provider": "Cobalt Labs, Inc.",
+     "certified": false,
+     "use": "Independent penetration testing."
+    },
+    {
+     "id": null,
+     "as_declared": "nOps Compute Copilot",
+     "provider": "nOps",
+     "certified": false,
+     "use": "Compute cost optimization for autoscaled capacity."
+    },
+    {
+     "id": null,
+     "as_declared": "Harness",
+     "provider": "Harness Inc.",
+     "certified": false,
+     "use": "Deployment orchestration."
     }
    ],
    "used_by": [],
@@ -26945,6 +27285,53 @@
      "provider": "Cloudflare, Inc.",
      "certified": false,
      "use": "Public edge and DNS services for company domains."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2706858898": {
+   "built_on": [
+    {
+     "id": "F1603087869",
+     "as_declared": "F1603087869",
+     "certified": true,
+     "use": "Azure Government is used as the primary cloud hosting provider for the CSGOV environment and cloud infrastructure.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "GitHub",
+     "provider": "GitHub, Inc.",
+     "certified": false,
+     "use": "Development"
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2706858920": {
+   "built_on": [
+    {
+     "id": "F1603087869",
+     "as_declared": "F1603087869",
+     "certified": true,
+     "use": "Infrastructure and platform hosting for customer tenants that select the Azure Government environment.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2000863987A",
+     "as_declared": "FR2000863987A",
+     "certified": true,
+     "use": "Infrastructure and platform hosting for customer tenants that select the Cloudflare for Government environment.",
+     "resolved": "id",
+     "listed": true
     }
    ],
    "used_by": [],
