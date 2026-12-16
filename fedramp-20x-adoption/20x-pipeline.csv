@@ -1,4 +1,10 @@
 snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
+2026-12-16,FR2707460367,DAIS INC (DBA Regroup),Regroup Mass Notification,20x,Initial Implementation,2026-12-15,,
+2026-12-16,FR2707460394,"Pynecone, Inc. (Reflex)",Reflex Cloud Platform,20x,Initial Implementation,2026-12-15,,
+2026-12-16,FR2707460403,Pluto Security Inc.,Pluto AI Workspace Security Platform,20x,Initial Implementation,2026-12-15,,
+2026-12-16,FR2707460378,Medeloop,Medeloop Analytics,20x,Initial Implementation,2026-12-15,,
+2026-12-16,FR2707460359,"Maven AGI, Inc.",Maven AGI Conversational and Agentic AI Platform,20x,Initial Implementation,2026-12-15,A-LIGN,
+2026-12-16,FR2707460387,"EarthSoft, Inc.",EQuIS Online,20x,Initial Implementation,2026-12-15,A-LIGN,
 2026-12-16,FR2707358087,UberEther,Onboard.id,20x,Initial Implementation,2026-12-14,A-LIGN,
 2026-12-16,FR2707358097,"AIVONS, Inc.",Govern360,20x,Initial Implementation,2026-12-14,,
 2026-12-16,FR2707358106,Eudia,EudiaGov,20x,Initial Implementation,2026-12-14,Schellman,
@@ -20,7 +26,7 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-16,FR2706137658,"The Kiwi Group, Inc.",Kiwi Group Platform,20x,Initial Implementation,2026-12-02,,
 2026-12-16,FR2706060010,3apart Inc.,Kosmos,20x,Initial Implementation,2026-12-01,,
 2026-12-16,FR2706060016,Ivanti Inc MDM,Ivanti Inc. MDM,Traditional,Initial Implementation,2026-12-01,Lunarline,"Labeled traditional, no sponsor"
-2026-12-16,FR2635930482,VisualVault LLC,VisualVault Cloud,20x,Initial Implementation,2026-11-30,A-LIGN,Listed more than once
+2026-12-16,FR2635930482,VisualVault LLC,VisualVault Cloud,20x,Initial Implementation,2026-11-30,A-LIGN,
 2026-12-16,FR2705956899,"Lumen Technologies Government Solutions, Inc.",StratGov Digital,Traditional,Initial Implementation,2026-11-30,,"Labeled traditional, no sponsor"
 2026-12-16,FR2705956907,"Act Security, Inc.",Act Security Platform,20x,Initial Implementation,2026-11-30,,
 2026-12-16,FR2705661894,Optum,Stratus Imaging Solutions,20x,Initial Implementation,2026-11-27,,
@@ -49,10 +55,9 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-16,FR2704160203,Hamming.ai,Hamming,20x,Initial Implementation,2026-11-12,,
 2026-12-16,FR2704160192,Civic Group Inc.,Civic Revere,20x,Initial Implementation,2026-11-12,,
 2026-12-16,FR2704160183,"Juume AI, Inc.",CapraOne,20x,Initial Implementation,2026-11-12,,
-2026-12-16,FR2704160231,Averisys Analytics,Averisys AI Data Analytics Platform,20x,Initial Implementation,2026-11-12,,
 2026-12-16,FR2704160221,"Agentic Earth, Inc.",Agentic Earth,20x,Initial Implementation,2026-11-12,,
 2026-12-16,FR2703860264,BIChart Inc.,BIChart Platform,20x,Initial Implementation,2026-11-09,,
-2026-12-16,FR2703560529,Moody’s Analytics Inc.,Moody’s for Government,20x,Initial Implementation,2026-11-06,Coalfire,
+2026-12-16,FR2703560529,Moody’s Analytics Inc.,Moody’s for Government,20x,FedRAMP In Process,2026-11-06,Coalfire,
 2026-12-16,FR2703560539,Knocknoc,Knocknoc,20x,Initial Implementation,2026-11-06,,
 2026-12-16,FR2703460992,"PowerTrain, Inc.",PowerTrain Government Enclave Azure,Traditional,Initial Implementation,2026-11-05,,"Labeled traditional, no sponsor"
 2026-12-16,FR2703460985,OpenLM,OpenLM Platform,20x,Initial Implementation,2026-11-05,,
@@ -63,7 +68,6 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-16,FR2703160244,Black Duck,Polaris,20x,Initial Implementation,2026-11-02,,
 2026-12-16,FR2703160255,Factory,Factory for Government,20x,Initial Implementation,2026-11-02,,
 2026-12-16,FR2703160237,MolLogic LLC,ChemIllusion Homework and MyMol Subscriptions,20x,Initial Implementation,2026-11-02,,
-2026-12-16,FR2702852019,"Vbrick Systems, Inc.",Vbrick Enterprise Video Platform,20x,Initial Implementation,2026-10-29,Coalfire,Similar product authorized on traditional track
 2026-12-16,FR2702852030,RMPAC AI LLC,RMPAC ONE,20x,Initial Implementation,2026-10-29,,
 2026-12-16,FR2702851998,"RediMinds, Inc",RediReview,20x,Initial Implementation,2026-10-29,A-LIGN,
 2026-12-16,FR2702851992,AccessAgility LLC,Optifi,20x,Initial Implementation,2026-10-29,,
@@ -100,7 +104,6 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-16,FR2700137045,"RegScale, Inc.",RegScale Trust Center 20x (Class C),20x,Initial Implementation,2026-10-02,A-LIGN,
 2026-12-16,FR2700137029,"HealthEdge Software, Inc.",HealthEdge Integrated Solution Suite,20x,Initial Implementation,2026-10-02,A-LIGN,
 2026-12-16,FR2700137041,Dossier,Dossier for Government,20x,Initial Implementation,2026-10-02,Prescient Security,
-2026-12-16,FR2630354511,VisualVault LLC,VisualVault Cloud,20x,Initial Implementation,2026-09-30,A-LIGN,Listed more than once
 2026-12-16,FR2635930421,SOFware LLC,FORGE,20x,Initial Implementation,2026-09-30,,
 2026-12-16,FR2635930425,"CodeSignal, Inc.",CodeSignal,20x,Initial Implementation,2026-09-30,,
 2026-12-16,FR2635050861,VirtualDojo Inc.,VirtualDojo AI CRM,20x,Initial Implementation,2026-09-21,Anthony Timbers LLC,
@@ -158,4 +161,5 @@ snapshot,id,provider,product,marketplace_label,status,entered,assessor,notes
 2026-12-16,FR2628650874,Pincus Technologies Inc,Tarly Cowork,20x,FedRAMP In Process,2026-07-17,A-LIGN,
 2026-12-16,FR2628647241,Partos Inc.,Partos for Government,Traditional,Initial Implementation,2026-07-17,Prescient Security,"Labeled traditional, no sponsor"
 2026-12-16,FR2628647239,Advent Business Company Inc.,Enablement®,20x,Initial Implementation,2026-07-17,SteelToad,
-2026-12-16,FR2628647233,"Dispel, LLC",Dispel Zero Trust Engine (DZTE) For Government,Traditional,Initial Implementation,2026-07-17,,"Labeled traditional, no sponsor"
+2026-12-16,FR2628647233,"Dispel, LLC",Dispel Zero Trust Engine (DZTE) For Government,20x,Initial Implementation,2026-07-17,,
+2026-12-16,FR2431252785,Splunk,Splunk Observability Cloud,Traditional,Initial Implementation,2024-11-14,Schellman,"Labeled traditional, no sponsor"
