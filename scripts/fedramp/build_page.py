@@ -322,8 +322,8 @@ def assessor_table(tw_cert: list[dict], pipeline: list[dict]) -> dict:
         rows.append({"name": name, "label": assessor_label(name), "auth": auth, "proc": d["proc"],
                      "with": sum(1 for r in auth if r["n_agencies"]),
                      "grc": sum(1 for r in auth if r["grc"])})
-    # Most certified first; ties are alphabetical whatever the in-process count, which is self-reported.
-    rows.sort(key=lambda d: (-len(d["auth"]), d["label"].lower()))
+    # Most 20x listings first, certified and in process together; ties are alphabetical.
+    rows.sort(key=lambda d: (-(len(d["auth"]) + len(d["proc"])), d["label"].lower()))
     unassessed = [r for r in tw_cert if r["assessor_kind"] in ("none", "pmo")]
     # Recognized assessors that hold a 20x authorization of their own.
     keys = {}
@@ -1065,7 +1065,7 @@ def time_by_class(a: dict, digest: str) -> str:
 
 def assessor_chart(at: dict) -> str:
     """One bar per recognized 3PAO: certified 20x products (solid) and 20x listings in process naming it
-    (light), most certified first; then certified products with no recognized assessor."""
+    (light), largest combined count first; then certified products with no recognized assessor."""
     rows = at["rows"]
     if not rows:
         return ""
@@ -1423,7 +1423,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         return "; ".join(esc(r["csp"]) + " — " + card(r) + (' <span class="tag grc">GRC</span>' if r["grc"] else "")
                          + (" (agency ATO)" if r["n_agencies"] else "") for r in ps) or "—"
     asr_rows = "".join(
-        f'<tr><td>{esc(d["label"])}</td><td class="n">{len(d["auth"])}</td>'
+        f'<tr><td>{esc(d["label"])}</td><td class="n">{len(d["auth"]) + len(d["proc"])}</td><td class="n">{len(d["auth"])}</td>'
         f'<td class="n{" zero" if d["auth"] and d["with"] == 0 else ""}">{d["with"]}</td>'
         f'<td class="n">{d["grc"]}</td><td class="n">{len(d["proc"])}</td>'
         f'<td class="hide-sm small" data-v="{esc("|".join(r["product"] for r in d["auth"]))}">{prod_list(d["auth"])}</td></tr>' for d in at["rows"])
@@ -1852,8 +1852,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <div class="legend"><span>{legend_swatch("asr-c")}Certified 20x products</span><span>{legend_swatch("asr-p")}20x listings in process</span><span>{legend_swatch("asr-none")}Certified, no recognized assessor</span></div>
       <div class="scroll">{assessor_chart(at)}</div>
       {fold("Every assessor and the products it assessed", f'''<div class="list tbl" data-filter><table>
-        <thead><tr><th>3PAO</th><th class="n" data-sort data-sort-type="num" data-sort-on="-1">20x certified</th><th class="n">With agency ATO</th><th class="n" data-sort data-sort-type="num">GRC-vendor clients</th><th class="n" data-sort data-sort-type="num">In process</th><th class="hide-sm">Certified products</th></tr></thead>
-        <tbody>{asr_rows or '<tr><td colspan="6">No 20x listing names a recognized assessor.</td></tr>'}</tbody>
+        <thead><tr><th>3PAO</th><th class="n" data-sort data-sort-type="num" data-sort-on="-1">Total 20x</th><th class="n" data-sort data-sort-type="num">20x certified</th><th class="n">With agency ATO</th><th class="n" data-sort data-sort-type="num">GRC-vendor clients</th><th class="n" data-sort data-sort-type="num">In process</th><th class="hide-sm">Certified products</th></tr></thead>
+        <tbody>{asr_rows or '<tr><td colspan="7">No 20x listing names a recognized assessor.</td></tr>'}</tbody>
       </table></div>''')}
       {asr_note_html}
       {prov(a, digest, asr_basis)}
