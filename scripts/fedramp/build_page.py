@@ -322,7 +322,8 @@ def assessor_table(tw_cert: list[dict], pipeline: list[dict]) -> dict:
         rows.append({"name": name, "label": assessor_label(name), "auth": auth, "proc": d["proc"],
                      "with": sum(1 for r in auth if r["n_agencies"]),
                      "grc": sum(1 for r in auth if r["grc"])})
-    rows.sort(key=lambda d: (-len(d["auth"]), -len(d["proc"]), d["label"].lower()))
+    # Most certified first; ties are alphabetical whatever the in-process count, which is self-reported.
+    rows.sort(key=lambda d: (-len(d["auth"]), d["label"].lower()))
     unassessed = [r for r in tw_cert if r["assessor_kind"] in ("none", "pmo")]
     # Recognized assessors that hold a 20x authorization of their own.
     keys = {}
