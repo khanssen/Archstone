@@ -261,9 +261,15 @@ PAGE = r"""<!DOCTYPE html>
 <link rel="canonical" href="%%SITE%%%%PATH%%">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Archstone Security">
-<meta property="og:title" content="What can this FedRAMP listing actually be used for?">
+<meta property="og:title" content="What can this FedRAMP listing be used for?">
 <meta property="og:description" content="Federal data by impact level and CUI, for every marketplace listing, by published rule. Updated %%SNAPHUMAN%%.">
 <meta property="og:url" content="%%SITE%%%%PATH%%">
+<meta property="og:image" content="%%SITE%%%%PATH%%og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What can this FedRAMP listing be used for? Federal data by impact level, CUI and DoD data, for every marketplace listing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="%%SITE%%%%PATH%%og.png?v=1">
 <meta name="data-snapshot" content="%%SNAP%%">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">

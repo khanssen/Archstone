@@ -6,6 +6,7 @@ installed by the marketplace workflow). Fonts and the logo are inlined, so the
 card renders the same with no network access.
 
   python3 scripts/fedramp/og_card.py --default images/og-default.png   # site-wide card
+  python3 scripts/fedramp/og_card.py --lookup fedramp-lookup/og.png    # /fedramp-lookup/ card (no dated figures)
   (the 20x card is written by build_page.py on every rebuild)
 """
 from __future__ import annotations
@@ -69,6 +70,29 @@ def x20_card_html(title: str, stats: list[tuple[str, str, bool]], footer: str) -
 </div>""")
 
 
+def lookup_card_html() -> str:
+    """Card for /fedramp-lookup/. It holds no counts or dates, so it never needs a daily rebuild."""
+    logo = _data(ROOT / "images" / "logo-1200.png", "image/png")
+    groups = [("Federal data", ["Low impact", "Moderate impact", "High impact"]),
+              ("CUI", ["Federal agencies", "DoD contractors"]),
+              ("DoD data", ["Impact Level 2"])]
+    cells = "".join(
+        f'<div style="flex:{f};background:#fff;border:2px solid #8fa5b1;border-radius:10px;padding:22px 24px">'
+        f'<div style="font-size:32px;font-weight:600;margin-bottom:10px">{html.escape(g)}</div>'
+        + "".join(f'<div style="font-size:27px;line-height:1.42;color:#455359">{html.escape(x)}</div>' for x in xs)
+        + "</div>" for (g, xs), f in zip(groups, (1, 1, 1)))
+    return _frame(f"""
+<div style="position:absolute;inset:52px 64px 52px 64px;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="eyebrow">FedRAMP Marketplace lookup</div>
+    <img class="logo" src="{logo}" style="width:250px;margin-top:-14px">
+  </div>
+  <div style="font-size:60px;font-weight:600;line-height:1.08;margin-top:14px;max-width:900px">What can this FedRAMP listing be used for?</div>
+  <div style="display:flex;gap:24px;margin-top:auto;align-items:stretch">{cells}</div>
+  <div style="font-size:24px;color:#455359;margin-top:28px">Every marketplace listing, by published rule · archstonesecurity.com</div>
+</div>""")
+
+
 def render_png(card_html: str, out: Path) -> None:
     from playwright.sync_api import sync_playwright   # imported here so build_page works without it
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -83,7 +107,12 @@ def render_png(card_html: str, out: Path) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--default", type=Path, required=True, help="where to write the site-wide card")
+    ap.add_argument("--default", type=Path, help="where to write the site-wide card")
+    ap.add_argument("--lookup", type=Path, help="where to write the /fedramp-lookup/ card")
     args = ap.parse_args()
-    render_png(default_card_html(), args.default)
-    print(f"og_card: wrote {args.default}")
+    if not (args.default or args.lookup):
+        ap.error("give --default or --lookup")
+    for card, out in ((default_card_html, args.default), (lookup_card_html, args.lookup)):
+        if out:
+            render_png(card(), out)
+            print(f"og_card: wrote {out}")
