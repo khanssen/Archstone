@@ -1,10 +1,14 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-11.json.gz",
+ "snapshot": "products-2026-12-16.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2632558748",
+     "use": "Amazon Web Services (AWS US East/West) is the underlying public cloud infrastructure provider (compute, storage, networking, GPU capacity) hosting the Baseten Inference Platform within the assessment boundary."
+    },
     {
      "id": "FR2706654605",
      "use": "AWS US East/West (us-east-1). Primary cloud infrastructure: EKS, RDS for PostgreSQL, ElastiCache, S3, VPC, Application Load Balancer, Certificate Manager, Route 53, ECR, IAM, GuardDuty, CloudWatch, and SNS."
@@ -98,6 +102,10 @@
      "use": "Amazon Web Services (US East) hosts the whole Optifi cloud service: web hosting, API, compute, storage, databases, messaging, key management and email."
     },
     {
+     "id": "FR2631054484",
+     "use": "Primary cloud infrastructure (compute, storage, networking, databases, and managed encryption) hosting Grok Build and Grok Bot production services, isolated Cloud Agent and Grok Bot runner environments, and customer-owned BYOC/self-hosted data plane accounts."
+    },
+    {
      "id": "FR2604643715",
      "use": "Amazon Bedrock is a cloud provider used for artificial intelligence research and deployment. Inference capacity, reliability, and model availability."
     },
@@ -112,6 +120,10 @@
     {
      "id": "FR2631654537",
      "use": "Amazon Web Services (AWS US East/West). Primary cloud infrastructure provider hosting the Wisedocs Platform."
+    },
+    {
+     "id": "FR2701557044",
+     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused."
     },
     {
      "id": "FR2701557044",
@@ -158,10 +170,6 @@
      "use": "Underlying cloud infrastructure hosting the offering."
     },
     {
-     "id": "FR2632558748",
-     "use": "Amazon Web Services (AWS US East/West) is the underlying public cloud infrastructure provider (compute, storage, networking, GPU capacity) hosting the Baseten Inference Platform within the assessment boundary."
-    },
-    {
      "id": "FR2632054491",
      "use": "Hosting for the cloud service offering in AWS US East and US West."
     },
@@ -205,7 +213,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 45
+   "platform_dependents": 46
   },
   "AGENCYNITCIAAS": {
    "built_on": [],
@@ -512,532 +520,11 @@
     {
      "id": "FR2525556241",
      "use": "Google Workspace: Corporate service tool for internal business functions. FedRAMP High offering - corporate service"
-    },
-    {
-     "id": "FR2335047392",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2307441316",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1302201919",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1726637760",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2431264500",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2330939028",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1908649566",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2527132001",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814168113",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1923743650A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2025827270",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1916254386",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2000939520",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2009476860A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2530025267",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2330728655",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2309544938",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2000863987A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2306445868",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2325657620",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1915750265",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2200507410",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1308202329",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2416263030",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1807853629A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2324740262",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1834740315",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2023864279A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2112152882",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1606087903A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2100845343",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2414718666",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2432940371",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1609267945",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1605027893",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1823149273",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2016962740",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1827963145",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2510664395",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1834348080",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1918150046",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1812058188",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2411959145",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2521554684",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1919750997",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2135040486",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1831429369",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1718334757",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1512017638",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2017257053",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1724526654",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2027958176",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2128462521",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2406453618",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2218073444",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2226144516",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2332364851",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2119265538",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2105946715",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1607057910",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2131856836",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2526948870",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2310974411",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2235229299",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1818240234",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2516365096",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2113157410",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1924942935",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1606097904A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2102031769",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1931476240",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2209555576",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2425742814",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1821062403",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2214346691",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1919071020A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2033152148",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1823447014",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1809360201",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1809360202A",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2230451369",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2213722684",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1607197917",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2314156865",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2130949241",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1918740338",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2134635186",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2213647361",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1912051231",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2118555665",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2009746321",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2125561001",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1817874315",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2525556241XM",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1804557312",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2433985791",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2401742096",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2103344623",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2113557839",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1821856903",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1720454205",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2219763604",
-     "use": "",
-     "source": "former_dependents"
     }
    ],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 103,
-     "text": "FedRAMP's page lists 103 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ]
+   "flags": []
   },
   "F1206111371": {
    "built_on": [
@@ -1454,6 +941,10 @@
   "F1209051525": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "Azure Commercial Cloud. Hosts Cimplifi's own applications and their data."
+    },
     {
      "id": "FR2706654576",
      "use": "Provides sign-in and multi-factor authentication for ClassLink staff. Staff reach the LaunchPad production environment by signing in through LaunchPad."
@@ -1925,7 +1416,7 @@
      "text": "FedRAMP's page lists 81 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
     }
    ],
-   "platform_dependents": 94
+   "platform_dependents": 95
   },
   "F1211011660": {
    "built_on": [],
@@ -1997,15 +1488,6 @@
   },
   "F1302201919": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -2167,23 +1649,11 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [
-    {
-     "id": "FR1728351539",
-     "use": "",
-     "source": "former_dependents"
-    }
-   ],
+   "used_by": [],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 1,
-     "text": "FedRAMP's page lists 1 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ],
-   "platform_dependents": 1
+   "flags": [],
+   "platform_dependents": 0
   },
   "F1304222071": {
    "built_on": [],
@@ -2389,15 +1859,6 @@
    "built_on": [
     {
      "id": "FR2308159208",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -3590,15 +3051,6 @@
   "F1512017638": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -3634,6 +3086,10 @@
   "F1512167750": {
    "built_on": [],
    "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "Okta IDaaS Regulated Cloud. Sign-in for Cimplifi Government, in an organization dedicated to it."
+    },
     {
      "id": "FR2704958443",
      "use": "Provides centralized identity and access management for Zendesk employees with access to the trust boundary."
@@ -4390,6 +3846,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2707358106",
+     "use": "AWS GovCloud (US) is an AWS Region designed to allow US government agencies and customers supporting the US government to move more sensitive workloads into the cloud. In addition to complying with FedRAMP requirements, the AWS GovCloud (US) framework adheres to U.S. International Traffic in Arms Regulations (ITAR) regulations. Additional information is available at http://aws.amazon.com/govcloud-us/. Federal agencies interested in collaborative continuous monitoring with AWS should reach out to: aws-collaborative-conmon@amazon.com"
+    },
+    {
      "id": "FR2619254906",
      "use": "AWS GovCloud (US), FedRAMP High. Infrastructure hosting and, since 2026-11-11, model inference (Amazon Bedrock, Anthropic Claude models in us-gov-east-1 and us-gov-west-1; model invocation logging is not enabled). VulcanGov infrastructure and federal customer data reside in AWS GovCloud (US), apart from the disclosed cross-boundary resources listed here."
     },
@@ -4533,7 +3993,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 35
+   "platform_dependents": 36
   },
   "F1603077867": {
    "built_on": [
@@ -5074,15 +4534,6 @@
   "F1605027893": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
      "as_declared": null,
      "certified": true,
@@ -5290,15 +4741,6 @@
   "F1606087903A": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1918740338",
      "as_declared": null,
      "certified": true,
@@ -5343,15 +4785,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -5370,15 +4803,6 @@
    "built_on": [
     {
      "id": "FR2219763604",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -5559,15 +4983,6 @@
   "F1607197917": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -5593,15 +5008,6 @@
   },
   "F1609267945": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -5876,15 +5282,6 @@
   "FR1718334757": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1607057910",
      "as_declared": null,
      "certified": true,
@@ -6010,15 +5407,6 @@
   },
   "FR1720454205": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1603087869",
      "as_declared": null,
@@ -6211,15 +5599,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1920363607",
      "as_declared": null,
      "certified": true,
@@ -6269,23 +5648,6 @@
    "hosted_in": [],
    "flags": []
   },
-  "FR1726637760": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "FR1728053006": {
    "built_on": [
     {
@@ -6314,15 +5676,6 @@
   },
   "FR1728351539": {
    "built_on": [
-    {
-     "id": "F1303191948",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1508207205",
      "as_declared": null,
@@ -6503,15 +5856,6 @@
   "FR1804557312": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -6675,18 +6019,12 @@
    "platform_dependents": 27
   },
   "FR1807853629A": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
+   "built_on": [],
    "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "CrowdStrike Falcon Platform for Government. Endpoint protection on Cimplifi's laptops and servers."
+    },
     {
      "id": "FR2632755834",
      "use": "CrowdStrike Falcon Platform for Government provides endpoint detection and response and network security monitoring."
@@ -6771,15 +6109,6 @@
   },
   "FR1809360201": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1812058188",
      "as_declared": null,
@@ -6916,15 +6245,6 @@
   "FR1809360202A": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -6998,15 +6318,6 @@
   "FR1812058188": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -7035,6 +6346,14 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "GitHub Enterprise Cloud. Holds the source code of Cimplifi's applications and builds and deploys them."
+    },
+    {
+     "id": "FR2707358106",
+     "use": "GitHub is a collaborative development platform inspired by the way you work. From open source (https://github.com/open-source) to business (https://github.com/business), you can plan, build, review, and ship software at work - all while tracking bugs and discussing ideas. You can securely develop your organization's software on GitHub, whether you work for a small startup or a large agency."
+    },
     {
      "id": "FR2706654605",
      "use": "GitHub Enterprise Cloud. Source control, code review, and CI/CD for application and infrastructure code."
@@ -7390,15 +6709,6 @@
   "FR1814168113": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -7449,15 +6759,6 @@
   "FR1814276801": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -7486,6 +6787,10 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2707358106",
+     "use": "Tenable One for Government is a SaaS platform that protects customers from advanced attacks by providing visibility into and assessment of the entire attack surface spanning IT, cloud, identities, hybrid apps, OT, IoT and unseen assets. The platform includes vulnerability management and enumeration, compliance management, cyber risk analysis and inventory capabilities. Included in this platform are Tenable Vulnerability Management FedRAMP, Tenable Web App Scanning FedRAMP, Tenable Identity Exposure (on-prem), Tenable Cloud Security FedRAMP (in process), Tenable OT Security (on-prem), Asset Inventory FedRAMP and Lumin Exposure View FedRAMP. These Tenable solutions can be licensed as part of Tenable One for Government, or individually to meet customers' unique requirements."
+    },
     {
      "id": "FR2520254824",
      "use": "Tenable Government Solutions provides vulnerability scanning, vulnerability management, and associated system security data used to assess and protect InEight Document US Government."
@@ -7905,15 +7210,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -7989,15 +7285,6 @@
   },
   "FR1818240234": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1809360201",
      "as_declared": null,
@@ -8203,15 +7490,6 @@
   "FR1821062403": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1508207205",
      "as_declared": null,
      "certified": true,
@@ -8237,15 +7515,6 @@
   },
   "FR1821856903": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1812058188",
      "as_declared": null,
@@ -8277,15 +7546,6 @@
   },
   "FR1823149273": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -8590,15 +7850,6 @@
   },
   "FR1823447014": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1512167750",
      "as_declared": null,
@@ -9053,6 +8304,10 @@
    ],
    "used_by": [
     {
+     "id": "FR2707358106",
+     "use": "Microsoft 365 (M365) Government Community Cloud-High (GCC-H) is a product family of cloud-hosted messaging and collaboration services. These cloud-based services are designed to provide organizations with streamlined communication, high availability, comprehensive security, and simplified information technology (IT) management. M365 GCC-H provides the interactivity of on-premises client and server applications with the flexibility and scalability of web-based services. M365 leverages Azure as the IaaS/PaaS for the underlying infrastructure and hardware. Therefore, M365 relies on Azure-inherited services. For more information on these Azure services, refer to the Azure ATO package."
+    },
+    {
      "id": "FR2515673452",
      "use": "Provides government cloud productivity and collaboration capabilities supporting CTME, including identity integration, email, document storage, and secure file collaboration."
     },
@@ -9141,15 +8396,6 @@
   "FR1827963145": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -9209,15 +8455,6 @@
    "built_on": [
     {
      "id": "F1509237360",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -9382,15 +8619,6 @@
   "FR1834348080": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -9425,15 +8653,6 @@
   },
   "FR1834740315": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -9641,15 +8860,6 @@
   "FR1908649566": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -9719,15 +8929,6 @@
   },
   "FR1912051231": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1603087869",
      "as_declared": null,
@@ -9829,15 +9030,6 @@
   "FR1915750265": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -9899,15 +9091,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1918740338",
      "as_declared": null,
      "certified": true,
@@ -9959,17 +9142,7 @@
    "flags": []
   },
   "FR1918150046": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
+   "built_on": [],
    "used_by": [
     {
      "id": "FR2403745080",
@@ -10034,15 +9207,6 @@
   },
   "FR1918740338": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -10254,15 +9418,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -10375,15 +9530,6 @@
   },
   "FR1919750997": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1918740338",
      "as_declared": null,
@@ -10524,15 +9670,6 @@
   "FR1923743650A": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -10603,15 +9740,6 @@
   "FR1924942935": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1508207205",
      "as_declared": null,
      "certified": true,
@@ -10656,15 +9784,6 @@
    "built_on": [
     {
      "id": "FR2218073444",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -10824,15 +9943,6 @@
   "FR2000863987A": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1900048743",
      "as_declared": null,
      "certified": true,
@@ -10903,15 +10013,6 @@
   },
   "FR2000939520": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1918740338",
      "as_declared": null,
@@ -11117,6 +10218,10 @@
    ],
    "used_by": [
     {
+     "id": "FR2707358106",
+     "use": "Salesforce is the #1 CRM, enabling public sector organizations to modernize service. Salesforce helps public sector organizations to transform digital service delivery, achieve faster time to value, and improve mission success with automation tools, purpose-built solutions, and smart insights that help move the mission forward - all within a compliant cloud environment. Government Cloud Plus is a dedicated instance of Salesforce's industry leading Platform as a Service (PaaS) and Software as a Service (SaaS) applications, enabling organizations to scale and secure apps on an authorized government cloud so they can accelerate mission success. Government Cloud Plus has been designed to provide high levels of performance, reliability, and security."
+    },
+    {
      "id": "FR2122150307",
      "use": "Customer support ticketing"
     },
@@ -11136,7 +10241,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 4
+   "platform_dependents": 5
   },
   "FR2004146362": {
    "built_on": [
@@ -11320,7 +10425,12 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "Relativity aiR Government (FedRAMP Marketplace: RelativityOne Government). Cimplifi delivers its eDiscovery, FOIA and public records, contract analysis and data processing services on this platform, and its applications CI Reporting, CI Click, CI Translate, CI Image and CI Search run inside it. Relativity operates the platform."
+    }
+   ],
    "hosts": [],
    "hosted_in": [],
    "flags": []
@@ -11328,33 +10438,7 @@
   "FR2009476860A": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
-  "FR2009746321": {
-   "built_on": [
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -11534,15 +10618,6 @@
   "FR2016962740": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -11577,15 +10652,6 @@
   },
   "FR2017257053": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1812058188",
      "as_declared": null,
@@ -11762,15 +10828,6 @@
   "FR2023864279A": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -11790,6 +10847,10 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "Datadog for Government. Receives the logs of Cimplifi's Azure environment and of Cimplifi's applications inside Relativity aiR Government."
+    },
     {
      "id": "FR2619254906",
      "use": "Datadog for Government, FedRAMP High. Monitoring, logging and application telemetry."
@@ -11853,34 +10914,8 @@
    "hosted_in": [],
    "flags": []
   },
-  "FR2025827270": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "FR2027958176": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1814276801",
      "as_declared": null,
@@ -12259,15 +11294,6 @@
   "FR2033152148": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1809360201",
      "as_declared": null,
      "certified": true,
@@ -12461,15 +11487,6 @@
   "FR2100845343": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -12501,24 +11518,6 @@
    "hosts": [],
    "hosted_in": [],
    "flags": []
-  },
-  "FR2102031769": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": [],
-   "platform_dependents": 0
   },
   "FR2102577114": {
    "built_on": [
@@ -12623,15 +11622,6 @@
   "FR2103344623": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -12685,15 +11675,6 @@
    "built_on": [
     {
      "id": "FR2131856836",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -12978,15 +11959,6 @@
   "FR2112152882": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1809360201",
      "as_declared": null,
      "certified": true,
@@ -13030,15 +12002,6 @@
   },
   "FR2113157410": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1814276801",
      "as_declared": null,
@@ -13092,15 +12055,6 @@
     },
     {
      "id": "FR2113557839",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -13283,15 +12237,6 @@
   "FR2118555665": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -13326,15 +12271,6 @@
   },
   "FR2119265538": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1814276801",
      "as_declared": null,
@@ -13681,15 +12617,6 @@
   "FR2125561001": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1918740338",
      "as_declared": null,
      "certified": true,
@@ -13838,15 +12765,6 @@
   "FR2128462521": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -13889,15 +12807,6 @@
   },
   "FR2130949241": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1512167750",
      "as_declared": null,
@@ -13967,18 +12876,12 @@
    "flags": []
   },
   "FR2131856836": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
+   "built_on": [],
    "used_by": [
+    {
+     "id": "FR2707358106",
+     "use": "Okta for Government High service offering provides centralized identity and access management capabilities to customers who want to manage access across any application or device, whether they are on-premises in the customer's office/data center or in the cloud. The Okta IDaaS platform is the primary application platform provided to customers. The IDaaS application provides several important features/capabilities, which are listed below. - Universal Directory: Okta Universal Directory provides a single view across all these groups with AD and LDAP directory integrations and out-of-the-box connections with HR systems, CSV files, and third-party IdPs. Integration with Applications: Okta comes with pre-integrated applications that customers can select to allow their users to access them through the Okta Integration Network, either in their enterprise or in a cloud - Okta API Integration: Customers can also integrate their own applications with Okta API - Okta Sign-In Widget (SIW): SIW is the out of the box end user experience that our customers can deploy in an Okta hosted environment. SIW provides configurable user registration, sign in and recovery experience. - Okta Software Development Kit (SDKs): SDKs allow customers to build their own identity experience using Okta as a back end. - Okta Customer Organization Logging: Okta's prebuilt monitoring, logging, and reporting tools make it easy to analyze security posture, user access events, lifecycle management transitions, security risks and other identity-related data. - Okta Admin Dashboard: Okta's Admin Dashboard provides central administration and provisioning of users and the applications they can access. - Adaptive Multi-Factor Authentication (aMFA): Adaptive MFA provides an additional layer of security for access control, which gives Okta customers the ability to create contextual access policies that assess risk factors such as device, network, location, travel, IP, and other context at each step of the authentication process. Single Sign-On (SSO): Okta SSO creates a seamless user experience by providing single sign-on to all the web and mobile applications users need to access. - Okta Verify: Okta Verify is Okta's native desktop and mobile application that can be used for mobile client-based MFA authentication. Okta Verify supports the following authentication mechanisms against a customers' organization: Time-based One-time Password (TOTP), Okta Push Challenge-Response, and Okta FastPass (signed once challenge) - Okta FastPass - NIST 800-63B AAL2/AAL3 authenticator"
+    },
     {
      "id": "FR2619254906",
      "use": "Okta for Government High (Okta IDaaS Government High Cloud), FedRAMP High. Identity and single sign-on for VulcanGov users."
@@ -14207,15 +13110,6 @@
   "FR2134635186": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -14250,15 +13144,6 @@
   },
   "FR2135040486": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -14339,15 +13224,6 @@
   "FR2200507410": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1918740338",
      "as_declared": null,
      "certified": true,
@@ -14420,6 +13296,10 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2707358106",
+     "use": "The KnowBe4 Platform includes KSAT (KnowBe4 Security Awareness Training) / PhishER / PhishER Plus. KSAT, which includes security awareness training and simulated phishing, is designed to provide users with an interactive platform to better manage IT security problems of social engineering, spear-phishing, and ransomware attacks. PhishER (and its add-on PhishER Plus) is a Security Orchestration, Automation, and Response (SOAR) platform that can be used to manage emails that KSAT users report as suspicious or malicious. The purpose of this platform is to provide an organization with a way to evaluate suspicious emails making it through to the inbox of users. The ModStore and Compliance Plus are libraries of available training modules that can be used within the KSAT platform or in external learning management systems. The Phish Alert Button (PAB) is an optional component placed in the inbox of a customer end user. This allows end users to report a suspected phishing simulation and any suspicious email message to their security team. The PAB integrates with KSAT and PhishER / PhishER Plus. KnowBe4 products and features in scope are: KSAT Learning Management System and all included training content (ModStore, Compliance Plus), KSAT Simulated Phishing Platform, PhishER / PhishER Plus, Phish Alert Button (optional). KnowBe4 Products currently excluded from scope: SecurityCoach, and Free Tools (SecondChance, RanSim, Password Exposure Test, Weak Password Test, Breached Password Test, Browser Password Inspector). KnowBe4 products share a central configuration and authentication settings area located within the KSAT Platform. This is included in scope and is used throughout the KnowBe4 suite of products."
+    },
     {
      "id": "FR2635930482",
      "use": "KnowBe4 Platform provides security awareness training for VisualVault personnel."
@@ -14645,15 +13525,6 @@
   "FR2209555576": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2004446306",
      "as_declared": null,
      "certified": true,
@@ -14845,15 +13716,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -14897,15 +13759,6 @@
   },
   "FR2213722684": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1512167750",
      "as_declared": null,
@@ -14960,15 +13813,6 @@
    "built_on": [
     {
      "id": "FR1811073663A",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -15056,15 +13900,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1305072116",
      "as_declared": null,
      "certified": true,
@@ -15134,15 +13969,6 @@
   },
   "FR2219763604": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1918740338",
      "as_declared": null,
@@ -15363,15 +14189,6 @@
   },
   "FR2226144516": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1918740338",
      "as_declared": null,
@@ -15719,15 +14536,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1809360201",
      "as_declared": null,
      "certified": true,
@@ -16035,15 +14843,6 @@
   "FR2235229299": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -16210,15 +15009,6 @@
   "FR2306445868": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -16253,15 +15043,6 @@
   },
   "FR2307441316": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -16317,6 +15098,14 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2707358115",
+     "use": "Wiz for U.S. Government. Scans Cimplifi's Azure environment for vulnerabilities and configuration weaknesses."
+    },
+    {
+     "id": "FR2707358106",
+     "use": "Wiz for U.S. Government Wiz for U.S. Government (\"Wiz for Gov\") is a cloud-native environment and product line that delivers a unified view of risk across a customer's full cloud environment, from code to production. Wiz for Gov helps public sector agencies meet FedRAMP and FISMA compliance needs by focusing on the issues that matter most. The Wiz for Gov unified product line has three different components to secure your stack: Wiz Cloud for Gov Wiz Cloud focuses on assessing and prioritizing risk by analyzing vulnerabilities, misconfigurations, malware, identities, network paths, data, and AI risks. At its core is the Wiz Security Graph, which maps relationships between cloud resources to find \"toxic combinations\" that represent real risk. This approach automates risk assessments in alignment with OMB A-130's definition of risk as a function of the magnitude of harm and the likelihood of occurrence. It prioritizes these risks and routes them to relevant teams, providing a clear view of the attack path, blast radius, and recommended remediation steps. Wiz Code for Gov Wiz Code extends visibility into the development lifecycle to help enforce secure-by-design practices. By connecting directly to code repositories, Wiz provides full traceability from production issues back to the corresponding source code and owner. Wiz also integrates with CI/CD pipelines to enforce policies during image scanning and Infrastructure as Code (IaC) reviews, helping to identify risks earlier and accelerate time to production readiness. This shared view helps security and development teams collaborate, ensuring accountability and reducing mean time to remediation (MTTR). Wiz Defend for Gov Wiz Defend modernizes cloud threat detection and response by reducing alert fatigue and surfacing the root cause of issues faster. It leverages a cloud native runtime sensor, logs, and threat intelligence to identify malicious activity and enrich detected events with cloud context, providing SOC analysts with the information needed to assess threat impact and blast radius. This enhances active cyber defense across the full environment-including identity, workload runtime, network, data, and control plane components-and helps teams align response actions with the MITRE ATT&CK framework."
+    },
     {
      "id": "FR2619254906",
      "use": "Wiz for U.S. Government, FedRAMP High. Cloud security posture management and agentless vulnerability scanning of the VulcanGov AWS GovCloud (US) environment."
@@ -16390,15 +15179,6 @@
   "FR2309544938": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
@@ -16452,15 +15232,6 @@
    "built_on": [
     {
      "id": "FR2120962552",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -16748,15 +15519,6 @@
   "FR2314156865": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -16773,15 +15535,6 @@
   },
   "FR2315464863": {
    "built_on": [
-    {
-     "id": "FR2434554673",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -17319,15 +16072,6 @@
   "FR2324740262": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -17372,15 +16116,6 @@
   },
   "FR2325657620": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -17500,36 +16235,10 @@
    "hosted_in": [],
    "flags": []
   },
-  "FR2330728655": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "FR2330939028": {
    "built_on": [
     {
      "id": "FR2131856836",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -17545,15 +16254,6 @@
   },
   "FR2332364851": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1814276801",
      "as_declared": null,
@@ -17800,23 +16500,6 @@
    "hosted_in": [],
    "flags": []
   },
-  "FR2335047392": {
-   "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "FR2335051964": {
    "built_on": [
     {
@@ -17978,15 +16661,6 @@
   "FR2401742096": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -18146,15 +16820,6 @@
     },
     {
      "id": "FR2226228379",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -18477,15 +17142,6 @@
   "FR2411959145": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -18585,15 +17241,6 @@
   "FR2414718666": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1920363607",
      "as_declared": null,
      "certified": true,
@@ -18646,15 +17293,6 @@
   },
   "FR2416263030": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823149273",
      "as_declared": null,
@@ -19077,15 +17715,6 @@
   "FR2425742814": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -19243,6 +17872,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2707358106",
+     "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes-including compliance planning, solution implementation, gap assessments, and documentation-for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Paramify supports adherence to control catalog requirements including NIST 800-53 (FedRAMP, FISMA, GovRAMP, TX-RAMP), NIST 800-171 (CMMC), and standards such as SOC 2, HIPAA, and ISO 27001, with support for additional catalogs and profiles continually expanding. SSP and ATO Package Management - Fast and Easy Setup: Upload previous SSPs or use the intake process to identify your system's elements and security capabilities. Paramify then generates a roadmap to support your risk management and compliance objectives. - Streamlined Control Implementation & Optimization: Visualize progress and manage security program capabilities through a unified dashboard that tracks system elements and responsibilities. - ATO Package Generation: Produce accurate SSP documentation in both digital (OSCAL) and human-readable formats, with flexible export options that support various file types, including but not limited to OSCAL, PDF, Word, and Excel. - Incorporate Changes Efficiently: As your risk management approach evolves, maintaining stack profiles in Paramify reduces manual update errors across documentation. Paramify automatically synchronizes updates to your SSP, CRM, CIS, policies, procedures, and other records to support compliance with evolving data protection requirements. Continuous Monitoring and Issue Management - Automated POA&M Documentation: Automatically manage and update POA&M documentation via a centralized task-priority view, eliminating the need to manage from multiple spreadsheets or scan files. - Vulnerability Management with Duplicate Detection: Automatically close resolved vulnerabilities and employ duplicate detection to ensure accurate issue tracking. - Automated Risk Adjustment: Apply risk adjustments across multiple issues automatically to support consistent prioritization of remediation efforts. - Automated Inventory Reconciliation: Configure and maintain inventory reconciliation rules to generate accurate workbooks automatically, without manual review of scan files-including those for ephemeral virtual hosts. Integration with Your Organization's Processes - Workflow Management: Integrate with issue management tools (e.g., Jira, ServiceNow, GitLab) to facilitate collaboration between DevOps and security teams for timely issue remediation. - Evidence Management: Unified evidence approach that minimizes or eliminates duplicate collection efforts. - API Integrations: Paramify's open API supports custom integrations with system components to facilitate connectivity and interoperability. Available in SaaS and self-hosted implementations."
+    },
+    {
      "id": "FR2704160192",
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes including compliance planning, solution implementation, gap assessments, and continuous reporting. Civic uses Paramify Cloud to manage its FedRAMP compliance program and to host its FedRAMP Trust Center. Paramify Cloud publishes Civic's Certification Package Overview and other certification deliverables, and manages agency access requests for restricted deliverables. Paramify Cloud does not store or process Civic customer data."
     },
@@ -19285,6 +17918,10 @@
     {
      "id": "FR2702852019",
      "use": "GRC platform and Trust Center."
+    },
+    {
+     "id": "FR2631054484",
+     "use": "FedRAMP certification package management, assessment workspace, and public and controlled FedRAMP Trust Center repository for FR2631054484."
     },
     {
      "id": "FR2700857472",
@@ -19502,15 +18139,6 @@
   "FR2431264500": {
    "built_on": [
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -19572,15 +18200,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1809360201",
      "as_declared": null,
      "certified": true,
@@ -19617,15 +18236,6 @@
    "built_on": [
     {
      "id": "FR2201340492",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -19696,23 +18306,11 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [
-    {
-     "id": "FR2315464863",
-     "use": "",
-     "source": "former_dependents"
-    }
-   ],
+   "used_by": [],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 1,
-     "text": "FedRAMP's page lists 1 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ],
-   "platform_dependents": 1
+   "flags": [],
+   "platform_dependents": 0
   },
   "FR2501644859": {
    "built_on": [
@@ -19897,15 +18495,6 @@
    "built_on": [
     {
      "id": "FR2310974411",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -20130,15 +18719,6 @@
    "built_on": [
     {
      "id": "FR2120962552",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -20402,15 +18982,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1812058188",
      "as_declared": null,
      "certified": true,
@@ -20499,6 +19070,18 @@
     }
    ],
    "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2523939103": {
+   "built_on": [],
+   "used_by": [
+    {
+     "id": "FR2707358106",
+     "use": "Elastic Cloud is a fully managed SaaS offering that brings the power of the Elastic Stack - including Elasticsearch, Kibana, and advanced capabilities like machine learning, alerting, and monitoring - to the cloud. Designed for key use cases in Observability, Security, Search (including Vector Search), Elastic Cloud makes it easy to ingest, search, and analyze data from any source in real time. Deployments are preconfigured with use-case-optimized hardware profiles for logging, search, and analytics workloads, and can be customized to meet your performance or compliance needs. Elastic Cloud supports enterprise-grade security with features like role-based access control, SAML authentication, and encryption aligned with FedRAMP High standards. As an open platform, Elastic Cloud also supports cross-cluster search and hybrid data architectures, allowing customers to unify data across Elastic's cloud, self-managed environments, and other Elastic-compatible data sources."
+    }
+   ],
    "hosts": [],
    "hosted_in": [],
    "flags": []
@@ -20950,15 +19533,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1812058188",
      "as_declared": null,
      "certified": true,
@@ -20993,15 +19567,6 @@
   },
   "FR2526948870": {
    "built_on": [
-    {
-     "id": "F1206081364",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1814276801",
      "as_declared": null,
@@ -21039,15 +19604,6 @@
     },
     {
      "id": "FR2310974411",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -21310,6 +19866,12 @@
      "provider": "",
      "since": "2026-12-04",
      "own_listing": null
+    },
+    {
+     "name": "Apex Portal, FS Core & FS Commercial",
+     "provider": "",
+     "since": "2026-12-14",
+     "own_listing": null
     }
    ],
    "hosted_in": [],
@@ -21401,6 +19963,10 @@
     {
      "kind": "hosted_without_listing",
      "text": "Axion runs inside this platform's package and has no marketplace listing of its own"
+    },
+    {
+     "kind": "hosted_without_listing",
+     "text": "Apex Portal, FS Core & FS Commercial runs inside this platform's package and has no marketplace listing of its own"
     }
    ]
   },
@@ -21408,23 +19974,6 @@
    "built_on": [
     {
      "id": "F1603087869",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
-  "FR2530025267": {
-   "built_on": [
-    {
-     "id": "F1206081364",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -22689,6 +21238,79 @@
      "provider": "JFrog Ltd.",
      "certified": false,
      "use": "Artifact and container image storage and promotion in the deployment path."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2631054484": {
+   "built_on": [
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
+     "use": "Primary cloud infrastructure (compute, storage, networking, databases, and managed encryption) hosting Grok Build and Grok Bot production services, isolated Cloud Agent and Grok Bot runner environments, and customer-owned BYOC/self-hosted data plane accounts.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2428769635XL",
+     "as_declared": "FR2428769635XL",
+     "certified": true,
+     "use": "FedRAMP certification package management, assessment workspace, and public and controlled FedRAMP Trust Center repository for FR2631054484.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Cloudflare",
+     "provider": "Cloudflare, Inc.",
+     "certified": false,
+     "use": "Edge WAF, CDN, DNS, and DDoS protection for selected web and API ingress routes, plus mTLS egress proxy support for runner environments."
+    },
+    {
+     "id": null,
+     "as_declared": "WorkOS",
+     "provider": "WorkOS, Inc.",
+     "certified": false,
+     "use": "Customer enterprise SSO (SAML 2.0 and OIDC) identity federation and SCIM directory provisioning into Grok Build and Grok Bot."
+    },
+    {
+     "id": null,
+     "as_declared": "Temporal Cloud",
+     "provider": "Temporal Technologies, Inc.",
+     "certified": false,
+     "use": "Managed durable workflow orchestration for Cloud Agents and Grok Bot agent-loop execution with KMS-encrypted payloads."
+    },
+    {
+     "id": null,
+     "as_declared": "OpenAI API",
+     "provider": "OpenAI, L.L.C.",
+     "certified": false,
+     "use": "Third-party model inference for customer-selected OpenAI models under Zero Data Retention (ZDR) arrangements where supported."
+    },
+    {
+     "id": null,
+     "as_declared": "Anthropic API",
+     "provider": "Anthropic, PBC",
+     "certified": false,
+     "use": "Third-party model inference for customer-selected Claude models under Zero Data Retention (ZDR) arrangements where supported."
+    },
+    {
+     "id": null,
+     "as_declared": "Google Vertex AI",
+     "provider": "Google LLC",
+     "certified": false,
+     "use": "Third-party model inference for customer-selected Gemini and partner models under Zero Data Retention (ZDR) arrangements where supported."
+    },
+    {
+     "id": null,
+     "as_declared": "xAI Grok Inference",
+     "provider": "xAI Corp.",
+     "certified": false,
+     "use": "Model inference and routing for Grok models; SpaceXSI inference data centers are outside the FR2631054484 AWS boundary."
     }
    ],
    "used_by": [],
@@ -25362,6 +23984,14 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
+     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
      "use": "Stores the platform's signed container images",
      "resolved": "id",
      "listed": true
@@ -25381,13 +24011,6 @@
      "use": "Stores encrypted backups",
      "resolved": "id",
      "listed": true
-    },
-    {
-     "id": null,
-     "as_declared": "Anthropic API",
-     "provider": "Anthropic",
-     "certified": false,
-     "use": "AI model provider: answers the pipeline's AI steps. Customer source code and extracted business rules are sent to the API over an encrypted connection to a restricted list of allowed addresses. This service is not FedRAMP-authorized."
     },
     {
      "id": null,
@@ -27330,6 +25953,165 @@
      "as_declared": "FR2000863987A",
      "certified": true,
      "use": "Infrastructure and platform hosting for customer tenants that select the Cloudflare for Government environment.",
+     "resolved": "id",
+     "listed": true
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2707358106": {
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "AWS GovCloud (US) is an AWS Region designed to allow US government agencies and customers supporting the US government to move more sensitive workloads into the cloud. In addition to complying with FedRAMP requirements, the AWS GovCloud (US) framework adheres to U.S. International Traffic in Arms Regulations (ITAR) regulations. Additional information is available at http://aws.amazon.com/govcloud-us/. Federal agencies interested in collaborative continuous monitoring with AWS should reach out to: aws-collaborative-conmon@amazon.com",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2523939103",
+     "as_declared": "FR2523939103",
+     "certified": true,
+     "use": "Elastic Cloud is a fully managed SaaS offering that brings the power of the Elastic Stack - including Elasticsearch, Kibana, and advanced capabilities like machine learning, alerting, and monitoring - to the cloud. Designed for key use cases in Observability, Security, Search (including Vector Search), Elastic Cloud makes it easy to ingest, search, and analyze data from any source in real time. Deployments are preconfigured with use-case-optimized hardware profiles for logging, search, and analytics workloads, and can be customized to meet your performance or compliance needs. Elastic Cloud supports enterprise-grade security with features like role-based access control, SAML authentication, and encryption aligned with FedRAMP High standards. As an open platform, Elastic Cloud also supports cross-cluster search and hybrid data architectures, allowing customers to unify data across Elastic's cloud, self-managed environments, and other Elastic-compatible data sources.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "FR1812058188",
+     "certified": true,
+     "use": "GitHub is a collaborative development platform inspired by the way you work. From open source (https://github.com/open-source) to business (https://github.com/business), you can plan, build, review, and ship software at work - all while tracking bugs and discussing ideas. You can securely develop your organization's software on GitHub, whether you work for a small startup or a large agency.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2201340492",
+     "as_declared": "FR2201340492",
+     "certified": true,
+     "use": "The KnowBe4 Platform includes KSAT (KnowBe4 Security Awareness Training) / PhishER / PhishER Plus. KSAT, which includes security awareness training and simulated phishing, is designed to provide users with an interactive platform to better manage IT security problems of social engineering, spear-phishing, and ransomware attacks. PhishER (and its add-on PhishER Plus) is a Security Orchestration, Automation, and Response (SOAR) platform that can be used to manage emails that KSAT users report as suspicious or malicious. The purpose of this platform is to provide an organization with a way to evaluate suspicious emails making it through to the inbox of users. The ModStore and Compliance Plus are libraries of available training modules that can be used within the KSAT platform or in external learning management systems. The Phish Alert Button (PAB) is an optional component placed in the inbox of a customer end user. This allows end users to report a suspected phishing simulation and any suspicious email message to their security team. The PAB integrates with KSAT and PhishER / PhishER Plus. KnowBe4 products and features in scope are: KSAT Learning Management System and all included training content (ModStore, Compliance Plus), KSAT Simulated Phishing Platform, PhishER / PhishER Plus, Phish Alert Button (optional). KnowBe4 Products currently excluded from scope: SecurityCoach, and Free Tools (SecondChance, RanSim, Password Exposure Test, Weak Password Test, Breached Password Test, Browser Password Inspector). KnowBe4 products share a central configuration and authentication settings area located within the KSAT Platform. This is included in scope and is used throughout the KnowBe4 suite of products.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1824057433",
+     "as_declared": "FR1824057433",
+     "certified": true,
+     "use": "Microsoft 365 (M365) Government Community Cloud-High (GCC-H) is a product family of cloud-hosted messaging and collaboration services. These cloud-based services are designed to provide organizations with streamlined communication, high availability, comprehensive security, and simplified information technology (IT) management. M365 GCC-H provides the interactivity of on-premises client and server applications with the flexibility and scalability of web-based services. M365 leverages Azure as the IaaS/PaaS for the underlying infrastructure and hardware. Therefore, M365 relies on Azure-inherited services. For more information on these Azure services, refer to the Azure ATO package.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2131856836",
+     "as_declared": "FR2131856836",
+     "certified": true,
+     "use": "Okta for Government High service offering provides centralized identity and access management capabilities to customers who want to manage access across any application or device, whether they are on-premises in the customer's office/data center or in the cloud. The Okta IDaaS platform is the primary application platform provided to customers. The IDaaS application provides several important features/capabilities, which are listed below. - Universal Directory: Okta Universal Directory provides a single view across all these groups with AD and LDAP directory integrations and out-of-the-box connections with HR systems, CSV files, and third-party IdPs. Integration with Applications: Okta comes with pre-integrated applications that customers can select to allow their users to access them through the Okta Integration Network, either in their enterprise or in a cloud - Okta API Integration: Customers can also integrate their own applications with Okta API - Okta Sign-In Widget (SIW): SIW is the out of the box end user experience that our customers can deploy in an Okta hosted environment. SIW provides configurable user registration, sign in and recovery experience. - Okta Software Development Kit (SDKs): SDKs allow customers to build their own identity experience using Okta as a back end. - Okta Customer Organization Logging: Okta's prebuilt monitoring, logging, and reporting tools make it easy to analyze security posture, user access events, lifecycle management transitions, security risks and other identity-related data. - Okta Admin Dashboard: Okta's Admin Dashboard provides central administration and provisioning of users and the applications they can access. - Adaptive Multi-Factor Authentication (aMFA): Adaptive MFA provides an additional layer of security for access control, which gives Okta customers the ability to create contextual access policies that assess risk factors such as device, network, location, travel, IP, and other context at each step of the authentication process. Single Sign-On (SSO): Okta SSO creates a seamless user experience by providing single sign-on to all the web and mobile applications users need to access. - Okta Verify: Okta Verify is Okta's native desktop and mobile application that can be used for mobile client-based MFA authentication. Okta Verify supports the following authentication mechanisms against a customers' organization: Time-based One-time Password (TOTP), Okta Push Challenge-Response, and Okta FastPass (signed once challenge) - Okta FastPass - NIST 800-63B AAL2/AAL3 authenticator",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2428769635",
+     "as_declared": "FR2428769635",
+     "certified": true,
+     "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes-including compliance planning, solution implementation, gap assessments, and documentation-for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Paramify supports adherence to control catalog requirements including NIST 800-53 (FedRAMP, FISMA, GovRAMP, TX-RAMP), NIST 800-171 (CMMC), and standards such as SOC 2, HIPAA, and ISO 27001, with support for additional catalogs and profiles continually expanding. SSP and ATO Package Management - Fast and Easy Setup: Upload previous SSPs or use the intake process to identify your system's elements and security capabilities. Paramify then generates a roadmap to support your risk management and compliance objectives. - Streamlined Control Implementation & Optimization: Visualize progress and manage security program capabilities through a unified dashboard that tracks system elements and responsibilities. - ATO Package Generation: Produce accurate SSP documentation in both digital (OSCAL) and human-readable formats, with flexible export options that support various file types, including but not limited to OSCAL, PDF, Word, and Excel. - Incorporate Changes Efficiently: As your risk management approach evolves, maintaining stack profiles in Paramify reduces manual update errors across documentation. Paramify automatically synchronizes updates to your SSP, CRM, CIS, policies, procedures, and other records to support compliance with evolving data protection requirements. Continuous Monitoring and Issue Management - Automated POA&M Documentation: Automatically manage and update POA&M documentation via a centralized task-priority view, eliminating the need to manage from multiple spreadsheets or scan files. - Vulnerability Management with Duplicate Detection: Automatically close resolved vulnerabilities and employ duplicate detection to ensure accurate issue tracking. - Automated Risk Adjustment: Apply risk adjustments across multiple issues automatically to support consistent prioritization of remediation efforts. - Automated Inventory Reconciliation: Configure and maintain inventory reconciliation rules to generate accurate workbooks automatically, without manual review of scan files-including those for ephemeral virtual hosts. Integration with Your Organization's Processes - Workflow Management: Integrate with issue management tools (e.g., Jira, ServiceNow, GitLab) to facilitate collaboration between DevOps and security teams for timely issue remediation. - Evidence Management: Unified evidence approach that minimizes or eliminates duplicate collection efforts. - API Integrations: Paramify's open API supports custom integrations with system components to facilitate connectivity and interoperability. Available in SaaS and self-hosted implementations.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2003061248",
+     "as_declared": "FR2003061248",
+     "certified": true,
+     "use": "Salesforce is the #1 CRM, enabling public sector organizations to modernize service. Salesforce helps public sector organizations to transform digital service delivery, achieve faster time to value, and improve mission success with automation tools, purpose-built solutions, and smart insights that help move the mission forward - all within a compliant cloud environment. Government Cloud Plus is a dedicated instance of Salesforce's industry leading Platform as a Service (PaaS) and Software as a Service (SaaS) applications, enabling organizations to scale and secure apps on an authorized government cloud so they can accelerate mission success. Government Cloud Plus has been designed to provide high levels of performance, reliability, and security.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1814276801",
+     "as_declared": "FR1814276801",
+     "certified": true,
+     "use": "Tenable One for Government is a SaaS platform that protects customers from advanced attacks by providing visibility into and assessment of the entire attack surface spanning IT, cloud, identities, hybrid apps, OT, IoT and unseen assets. The platform includes vulnerability management and enumeration, compliance management, cyber risk analysis and inventory capabilities. Included in this platform are Tenable Vulnerability Management FedRAMP, Tenable Web App Scanning FedRAMP, Tenable Identity Exposure (on-prem), Tenable Cloud Security FedRAMP (in process), Tenable OT Security (on-prem), Asset Inventory FedRAMP and Lumin Exposure View FedRAMP. These Tenable solutions can be licensed as part of Tenable One for Government, or individually to meet customers' unique requirements.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2308034636A",
+     "as_declared": "FR2308034636A",
+     "certified": true,
+     "use": "Wiz for U.S. Government Wiz for U.S. Government (\"Wiz for Gov\") is a cloud-native environment and product line that delivers a unified view of risk across a customer's full cloud environment, from code to production. Wiz for Gov helps public sector agencies meet FedRAMP and FISMA compliance needs by focusing on the issues that matter most. The Wiz for Gov unified product line has three different components to secure your stack: Wiz Cloud for Gov Wiz Cloud focuses on assessing and prioritizing risk by analyzing vulnerabilities, misconfigurations, malware, identities, network paths, data, and AI risks. At its core is the Wiz Security Graph, which maps relationships between cloud resources to find \"toxic combinations\" that represent real risk. This approach automates risk assessments in alignment with OMB A-130's definition of risk as a function of the magnitude of harm and the likelihood of occurrence. It prioritizes these risks and routes them to relevant teams, providing a clear view of the attack path, blast radius, and recommended remediation steps. Wiz Code for Gov Wiz Code extends visibility into the development lifecycle to help enforce secure-by-design practices. By connecting directly to code repositories, Wiz provides full traceability from production issues back to the corresponding source code and owner. Wiz also integrates with CI/CD pipelines to enforce policies during image scanning and Infrastructure as Code (IaC) reviews, helping to identify risks earlier and accelerate time to production readiness. This shared view helps security and development teams collaborate, ensuring accountability and reducing mean time to remediation (MTTR). Wiz Defend for Gov Wiz Defend modernizes cloud threat detection and response by reducing alert fatigue and surfacing the root cause of issues faster. It leverages a cloud native runtime sensor, logs, and threat intelligence to identify malicious activity and enrich detected events with cloud context, providing SOC analysts with the information needed to assess threat impact and blast radius. This enhances active cyber defense across the full environment-including identity, workload runtime, network, data, and control plane components-and helps teams align response actions with the MITRE ATT&CK framework.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Eudia",
+     "provider": "Eudia",
+     "certified": false,
+     "use": ""
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2707358115": {
+   "built_on": [
+    {
+     "id": "F1209051525",
+     "as_declared": "F1209051525",
+     "certified": true,
+     "use": "Azure Commercial Cloud. Hosts Cimplifi's own applications and their data.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2004753002",
+     "as_declared": "FR2004753002",
+     "certified": true,
+     "use": "Relativity aiR Government (FedRAMP Marketplace: RelativityOne Government). Cimplifi delivers its eDiscovery, FOIA and public records, contract analysis and data processing services on this platform, and its applications CI Reporting, CI Click, CI Translate, CI Image and CI Search run inside it. Relativity operates the platform.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1512167750",
+     "as_declared": "F1512167750",
+     "certified": true,
+     "use": "Okta IDaaS Regulated Cloud. Sign-in for Cimplifi Government, in an organization dedicated to it.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2023864279A",
+     "as_declared": "FR2023864279A",
+     "certified": true,
+     "use": "Datadog for Government. Receives the logs of Cimplifi's Azure environment and of Cimplifi's applications inside Relativity aiR Government.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1807853629A",
+     "as_declared": "FR1807853629A",
+     "certified": true,
+     "use": "CrowdStrike Falcon Platform for Government. Endpoint protection on Cimplifi's laptops and servers.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2308034636A",
+     "as_declared": "FR2308034636A",
+     "certified": true,
+     "use": "Wiz for U.S. Government. Scans Cimplifi's Azure environment for vulnerabilities and configuration weaknesses.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "FR1812058188",
+     "certified": true,
+     "use": "GitHub Enterprise Cloud. Holds the source code of Cimplifi's applications and builds and deploys them.",
      "resolved": "id",
      "listed": true
     }
