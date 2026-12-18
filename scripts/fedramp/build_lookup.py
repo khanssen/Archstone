@@ -860,9 +860,41 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
     if (!v) return 'not shown';
     return /Federal Risk and Authorization Management Program/.test(v) ? 'FedRAMP PMO (no third-party assessor)' : v;
   }
+  var FR_REPO = 'https://github.com/FedRAMP/marketplace-fedramp-gov-data/commit/';
+  // Edits FedRAMP made to its own published records, newest first, one line per day, file and commit.
+  function renderRecordChanges(evs) {
+    var days = [], at = {};
+    evs.forEach(function (e) {
+      var k = e.date + e.src + e.commit;
+      if (!at[k]) { at[k] = { date: e.date, src: e.src, commit: e.commit, t: [] }; days.push(at[k]); }
+      var day = function (d) { return fmtDate(d) || d; }, f = (FIELD['cert_' + e.field] || e.field || '').toLowerCase();
+      if (e.what === 'first') {
+        at[k].t.push('first published: ' + [e.status, e.track || 'no track shown', e.path && e.path + ' path', e['class']].filter(Boolean).join(', '));
+      } else if (e.what === 'removed') at[k].t.push('entry removed: ' + e.status + ', ' + day(e.on));
+      else if (e.what === 'backdated') at[k].t.push('entry added for an earlier date: ' + e.status + ', ' + day(e.on));
+      else if (e.field === 'date') at[k].t.push(e.status + ' date changed: ' + day(e.from) + ' → ' + day(e.to));
+      else if (e.field === 'status') at[k].t.push('entry for ' + day(e.on) + ' changed: ' + e.from + ' → ' + e.to);
+      else at[k].t.push(f + (!e.from ? ' added: ' + e.to : !e.to ? ' removed: ' + e.from : ' changed: ' + e.from + ' → ' + e.to));
+    });
+    var html = '<p class="ct">Edits FedRAMP made to what it had already published about this listing, newest first. Its status changelog is ' +
+      'edited in place and shows only the current values, so these come from the dated versions in FedRAMP’s public repository, from July 17, 2026. ' +
+      'Bulk renames of status names are left out.</p><ol class="tl">' +
+      days.reverse().map(function (d) {
+        return '<li><span class="d">' + esc(fmtDate(d.date) || d.date) + '</span><span>' + (d.src === 'pkg' ? 'Package file' : 'Status changelog') + ' ' +
+          esc(d.t.join('; ')) + ' <a class="src" href="' + FR_REPO + esc(d.commit) + '" rel="noopener" target="_blank">FedRAMP commit ' + esc(d.commit.slice(0, 7)) + '</a></span></li>';
+      }).join('') + '</ol>';
+    // A listing whose only edits are fields being filled in gets the list folded away.
+    var changed = evs.some(function (e) { return e.what === 'removed' || e.what === 'backdated' || (e.what === 'edit' && e.from); });
+    return changed ? '<h3>How FedRAMP’s records changed</h3>' + html
+      : '<details><summary>How FedRAMP’s records changed: fields added only</summary>' + html + '</details>';
+  }
   function renderHistory(x) {
     var out = [];
     var cur = x.current;
+    if (x.conflict) {
+      out.push('<p class="flag">FedRAMP’s published records disagree on this listing’s track: its package file says ' + esc(x.conflict['package']) +
+        ', and the marketplace says ' + esc(x.conflict.marketplace) + '. This page follows the marketplace.</p>');
+    }
     var au = x.authorizations || [];
     if (au.length > 1) {
       var last = au.length - 1;
@@ -953,6 +985,7 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
       out.push('<h3>Timeline</h3><p class="ct">Status changes back to ' + esc((status[status.length - 1] || tl[tl.length - 1]).date.slice(0, 4)) +
         ', newest first. FedRAMP backfilled much of its status changelog in October 2026, so older dates are as FedRAMP recorded them.</p><ol class="tl">' +
         status.map(item).join('') + '</ol>');
+      if ((x.record_changes || []).length) out.push(renderRecordChanges(x.record_changes));
       if (other.length) out.push('<details><summary>' + other.length + ' field and ATO changes</summary><ol class="tl">' + other.map(item).join('') + '</ol></details>');
     }
     return out.join('');

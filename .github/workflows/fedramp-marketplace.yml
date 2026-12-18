@@ -130,6 +130,16 @@ jobs:
           echo "::error::Could not push the ATO ledger after 3 attempts."
           exit 1
 
+      - name: Record edits to FedRAMP's own records
+        # FedRAMP edits its status changelog in place; only its repository's history shows what an entry said
+        # before. Appends the days since the last run to record-changes.json (scripts/fedramp/record_changes.py),
+        # which needs that history, so this is a full clone (about 35 MB). On any failure the file stays as it is.
+        id: records
+        continue-on-error: true
+        run: |
+          git clone --quiet --single-branch https://github.com/FedRAMP/marketplace-fedramp-gov-data "$RUNNER_TEMP/fedramp-full"
+          python scripts/fedramp/record_changes.py --fr-repo "$RUNNER_TEMP/fedramp-full" --out data/fedramp/record-changes.json
+
       - name: Check product pages of listings missing from the export
         # Evidence for the removals section: is the listing's own marketplace page still up?
         continue-on-error: true
@@ -204,6 +214,7 @@ jobs:
             --old-feed data/fedramp/legacy/old-feed-history.json.gz \
             --ledger data/fedramp/ato-ledger.json \
             --status-log "$RUNNER_TEMP/status-changelog.json" \
+            --record-changes data/fedramp/record-changes.json \
             --graph data/fedramp/graph.json \
             --out fedramp-lookup/l \
             --index data/fedramp/off-marketplace.json
@@ -389,6 +400,10 @@ jobs:
       - name: Warn if the assessor check couldn't run
         if: steps.assessors.outcome == 'failure'
         run: echo "::warning::Couldn't compare assessors.json with FedRAMP's directory today; the page keeps the last confirmed date."
+
+      - name: Warn if FedRAMP's record edits couldn't be read
+        if: steps.records.outcome == 'failure'
+        run: echo "::warning::Couldn't read the history of FedRAMP's marketplace repository today; record-changes.json is unchanged. If the log says its history was rewritten, keep the file and look into it."
 
       - name: Report a failed download
         if: steps.fetch.outcome == 'failure'

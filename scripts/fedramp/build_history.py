@@ -19,6 +19,11 @@ Every package ID any source has ever shown gets a file, delisted ones included. 
             assessor and impact level FedRAMP showed while it was in force. Today's export shows only
             the latest, so earlier ones exist only in this history.
 
+  record_changes
+            edits FedRAMP made to its own published records for the listing, from record_changes.py:
+            entries changed in place, removed or backdated in the status changelog, and changes to the
+            package file. conflict is set when the package file and the marketplace name different tracks
+
 Sources: data/fedramp/raw/ (exports), data/fedramp/legacy/old-feed-history.json.gz (frozen),
 data/fedramp/ato-ledger.json, and FedRAMP's fedramp-status-changelog.json (passed with --status-log).
 """
@@ -144,6 +149,7 @@ def main() -> None:
     ap.add_argument("--old-feed", required=True, type=Path, help="data/fedramp/legacy/old-feed-history.json.gz")
     ap.add_argument("--ledger", required=True, type=Path)
     ap.add_argument("--status-log", type=Path, help="FedRAMP's fedramp-status-changelog.json")
+    ap.add_argument("--record-changes", type=Path, help="data/fedramp/record-changes.json from record_changes.py (optional)")
     ap.add_argument("--graph", type=Path, help="relationships from build_graph.py (optional)")
     ap.add_argument("--out", required=True, type=Path, help="directory for <package id>.json files")
     ap.add_argument("--index", type=Path, help="also write a slim index of every listing")
@@ -275,6 +281,23 @@ def main() -> None:
                 best["label"] = LABELS.get(field, field)
                 r["kept"][field] = best
 
+    # 6. Edits to FedRAMP's own records, and whether its package file and the marketplace agree on the track.
+    conflicts = 0
+    if args.record_changes and args.record_changes.exists():
+        for pid, evs in json.loads(args.record_changes.read_text(encoding="utf-8"))["listings"].items():
+            if pid not in L:
+                continue
+            r = L[pid]
+            r["record_changes"] = evs
+            pkg = None
+            for e in evs:
+                if e["src"] == "pkg":
+                    pkg = e["track"] if e["what"] == "first" else e["to"] if e["field"] == "track" else pkg
+            shown = (r["current"] or {}).get("cert_type")
+            if pkg and shown and pkg.split()[0] != shown.split()[0]:      # "20x Pilot" is 20x
+                r["conflict"] = {"package": pkg, "marketplace": shown}
+                conflicts += 1
+
     if args.graph and args.graph.exists():
         g = json.loads(args.graph.read_text(encoding="utf-8"))
         for pid, rel in g.get("listings", {}).items():
@@ -310,7 +333,8 @@ def main() -> None:
     on = sum(r["on_marketplace"] for r in L.values())
     print(f"build_history: {len(L)} listings ({on} on the marketplace, {len(L) - on} off it); "
           f"{sum(len(r['timeline']) for r in L.values())} timeline events; "
-          f"{sum(len(r['kept']) for r in L.values())} kept fields; {multi} with more than one authorization -> {args.out}")
+          f"{sum(len(r['kept']) for r in L.values())} kept fields; {multi} with more than one authorization; "
+          f"{conflicts} whose package file and marketplace track differ -> {args.out}")
 
 
 if __name__ == "__main__":
