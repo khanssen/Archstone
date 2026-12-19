@@ -1,7 +1,7 @@
 {
  "cards": {
   "time": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "14 of 59",
     "certified within 90 days",
@@ -15,7 +15,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "fastest": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "22 days",
     "fastest 20x certification",
@@ -29,13 +29,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "recent": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "8",
     "first-time 20x certifications in 30 days",
     "Momentum",
     "pos",
-    "8 products received their first 20x certification in the 30 days to Dec 18, 2026, none of them from a GRC or compliance-automation vendor. Examples: Ardoq, Baseten Inference Platform, MyEvaluations.",
+    "8 products received their first 20x certification in the 30 days to Dec 19, 2026, none of them from a GRC or compliance-automation vendor. Examples: Ardoq, Baseten Inference Platform, MyEvaluations.",
     "timeline",
     ""
    ],
@@ -43,13 +43,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "queue": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "145",
     "products in the 20x queue",
     "Demand",
     "pos",
-    "145 cloud products are working toward a 20x certification, 43 of them added in the last 30 days.",
+    "145 cloud products are working toward a 20x certification, 38 of them added in the last 30 days.",
     "pipeline",
     ""
    ],
@@ -57,7 +57,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "share": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "29%",
     "new FedRAMP certifications came through 20x",
@@ -71,7 +71,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "class_c": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "17",
     "20x certifications at Class C",
@@ -85,7 +85,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "adopters": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "3",
     "agencies have relied on a 20x product (1*)",
@@ -99,13 +99,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "pilots": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "20 of 24",
     "pilot certifications without an agency ATO",
     "Pilot follow-through",
     "gap",
-    "20 of the 24 products first certified in the 20x pilot have no agency ATO on record, a median 378 days after certification.",
+    "20 of the 24 products first certified in the 20x pilot have no agency ATO on record, a median 379 days after certification.",
     "timeline",
     ""
    ],
@@ -113,7 +113,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "ai": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "60 of 145",
     "products in the 20x queue are AI",
@@ -127,7 +127,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "grc": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "1 of 12",
     "GRC vendors' 20x certifications with an agency customer",
@@ -141,7 +141,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "scale": {
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "slide": [
     "2,481",
     "agency ATOs across 577 certified products",

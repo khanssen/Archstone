@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-18.json.gz",
+ "snapshot": "products-2026-12-19.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
