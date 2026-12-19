@@ -9093,3 +9093,10 @@ input::placeholder, textarea::placeholder, .form-control::placeholder{ color:#9a
    the strip under the bar take the bar's colour so the footer ends cleanly. */
 .footer::before { display: none; }
 .footer { background: linear-gradient(to bottom, #002a3c calc(100% - 40px), #011e2a calc(100% - 40px)); }
+
+/* Footer links wrap on phones; unwrapped, they made every page wider than the screen. */
+@media (max-width: 575px) {
+  .footer-bottom .footer-nav ul { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .footer-bottom .footer-nav ul li { margin: 0; }
+  .footer-bottom .footer-nav ul li::before { display: none; }   /* the "/" separators overhang the edge */
+}

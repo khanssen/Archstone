@@ -68,3 +68,13 @@
   .home-slide-2 .single-slide .slide-txt h1.banner-title,
   .home-slide-2 .single-slide .slide-txt h2.banner-title { font-size: 38px; }
 }
+
+/* Hero text and controls */
+.home-slide-2 .single-slide .slide-txt { text-align: left; }
+.home-slide-2 .single-slide .slide-txt .custom-btn { background: #455359; color: #ffffff !important; text-decoration: none; border: 2px solid #455359; padding: 14px 26px; font-size: 18px; overflow: hidden; vertical-align: middle; margin-right: 22px; }
+.home-slide-2 .single-slide .slide-txt .custom-btn:hover { background: #0a5879; border-color: #0a5879; }
+.home-slide-2 .single-slide .slide-txt .slide-link { display: inline-block; vertical-align: middle; padding: 8px 0; font-size: 17px; font-weight: 600; }
+.home-slide-2 .slide-video .cai-player__play { font-size: 18px; }
+.home-slide-2 .hero-pause { position: absolute; z-index: 3; bottom: 10px; left: calc(50% + 76px); padding: 4px 12px; font-size: 14px; line-height: 1.4; color: #455359; background: transparent; border: 1px solid #455359; border-radius: 4px; }
+.home-slide-2 .hero-pause:hover { background: #455359; color: #ffffff; }
+.home-slide-2 .hero-pause:focus-visible { outline: 2px solid #0a5879; outline-offset: 3px; }

@@ -26,46 +26,55 @@
     // fades the headline in and out on every autoplay tick.
     if ($home2.length && $home2.children('.single-slide').length > 1) {
       $home2.addClass('owl-carousel');   // Owl's layout CSS is scoped to .owl-carousel
-      // Respect reduced-motion: slides stay put, the dots still work.
+      // Respect reduced motion: no autoplay and no transitions. style.css turns animations and
+      // transitions off for these visitors, so Owl must not wait for one to finish.
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Only the visible slide can be tabbed to or read out; Owl leaves the others and its clones reachable.
+      const syncSlides = function () {
+        setTimeout(function () {
+          $home2.find('.owl-item').each(function () { this.inert = !this.classList.contains('active'); });
+          $home2.find('.owl-dot').each(function (i) {
+            this.setAttribute('aria-label', 'Show slide ' + (i + 1));
+            this.setAttribute('aria-current', this.classList.contains('active') ? 'true' : 'false');
+          });
+        }, 0);
+      };
+      $home2.on('initialized.owl.carousel changed.owl.carousel refreshed.owl.carousel', syncSlides);
+
       $home2.owlCarousel({
         items: 1,
         nav: false,
         loop: true,
         dots: true,
-        smartSpeed: 450,
+        smartSpeed: reduceMotion ? 0 : 450,
         autoplay: !reduceMotion,
         autoplayTimeout: 8000,       // long enough to read a slide
         autoplayHoverPause: true,
-        animateOut: 'fadeOut',
-        navText: [
-          "<i class='flaticon-left-arrow'></i>",
-          "<i class='flaticon-next-1'></i>"
-        ]
+        animateOut: reduceMotion ? false : 'fadeOut'
       });
 
-      // Once someone presses play on a video slide, stop rotating for good.
-      document.addEventListener('cai:play', function () {
-        $home2.trigger('stop.owl.autoplay');
-      });
+      if (!reduceMotion) {
+        let stopped = false;         // the visitor's choice; focus and hover don't override it
+        const $pause = $('<button type="button" class="hero-pause"></button>').appendTo($home2);
+        const setStopped = function (value) {
+          stopped = value;
+          $pause.text(stopped ? 'Play' : 'Pause').attr('aria-label', stopped ? 'Play slideshow' : 'Pause slideshow');
+          $home2.trigger(stopped ? 'stop.owl.autoplay' : 'play.owl.autoplay');
+        };
+        $pause.text('Pause').attr('aria-label', 'Pause slideshow').on('click', function () { setStopped(!stopped); });
 
-      $home2.on('translate.owl.carousel', function () {
-        $('.banner-title').removeClass('animated fadeInLeft').css('opacity', '0');
-        $('.slide-txt p, .slide-txt span').removeClass('animated fadeInLeft').css('opacity', '0');
-        $('.slide-txt .custom-btn').removeClass('animated fadeInDown').css('opacity', '0');
-        $('.slide-img').removeClass('animated fadeInUp').css('opacity', '0');
-        $('.slide-bg.sb-1').removeClass('animated fadeInLeft').css('opacity', '0');
-        $('.slide-bg.sb-2').removeClass('animated fadeInRight').css('opacity', '0');
-      });
+        // Hold still while the keyboard is on a slide or a control.
+        $home2.on('focusin', function () { $home2.trigger('stop.owl.autoplay'); });
+        $home2.on('focusout', function (e) {
+          if (!stopped && !this.contains(e.relatedTarget)) { $home2.trigger('play.owl.autoplay'); }
+        });
 
-      $home2.on('translated.owl.carousel', function () {
-        $('.banner-title').addClass('animated fadeInLeft').css('opacity', '1');
-        $('.slide-txt p, .slide-txt span').addClass('animated fadeInLeft').css('opacity', '1');
-        $('.slide-txt .custom-btn').addClass('animated fadeInDown').css('opacity', '1');
-        $('.slide-img').addClass('animated fadeInUp').css('opacity', '1'); // fixed: was 0
-        $('.slide-bg.sb-1').addClass('animated fadeInLeft').css('opacity', '1');
-        $('.slide-bg.sb-2').addClass('animated fadeInRight').css('opacity', '1');
-      });
+        // Once someone presses play on a video slide, stop rotating until they restart it.
+        document.addEventListener('cai:play', function (e) {
+          if ($home2.find('iframe').length) { setStopped(true); }
+        });
+      }
     }
 
     // Home 3
