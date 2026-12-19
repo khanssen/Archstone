@@ -41,3 +41,30 @@
 
 /* Slide images carry width/height attributes for layout stability; keep them responsive. */
 .home-slide-2 .slide-img img { max-width: 100%; height: auto; }
+
+/* Hero height. Owl makes the hero as tall as its tallest slide, so cap the images, trim the template's
+   padding, and centre shorter slides in the space instead of leaving it all underneath them. */
+.home-slide-2.owl-loaded .owl-stage { display: flex; }
+.home-slide-2.owl-loaded .owl-item { display: flex; }
+.home-slide-2 .single-slide { display: flex; width: 100%; padding: 36px 0 20px; }
+.home-slide-2 .slide-img { padding: 0; }
+.home-slide-2 .slide-img img { width: auto; max-height: 340px; }
+.home-slide-2 .single-slide .slide-txt h1.banner-title,
+.home-slide-2 .single-slide .slide-txt h2.banner-title { font-size: 60px; margin: 10px 0; }
+.home-slide-2 .single-slide .slide-txt p { margin: 18px 0 26px; }
+.home-slide-2 .home20x-panel { padding: 40px 44px; }
+.home-slide-2.owl-carousel .owl-dots { padding-bottom: 16px; }
+@media only screen and (max-width: 1200px) {
+  .home-slide-2 .single-slide .slide-txt h1.banner-title,
+  .home-slide-2 .single-slide .slide-txt h2.banner-title { font-size: 48px; }
+}
+@media only screen and (max-width: 767px) {
+  .home-slide-2 { padding-top: 80px; }   /* clears the fixed header */
+  .home-slide-2 .single-slide { padding: 24px 0 16px; }
+  .home-slide-2 .slide-img,
+  .home-slide-2 .slide-video .slide-img.cai-series { margin-bottom: 20px; }
+  .home-slide-2 .slide-img img { max-height: 200px; margin: 0 auto; }
+  .home-slide-2 .home20x-panel { padding: 26px 24px; }
+  .home-slide-2 .single-slide .slide-txt h1.banner-title,
+  .home-slide-2 .single-slide .slide-txt h2.banner-title { font-size: 38px; }
+}

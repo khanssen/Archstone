@@ -1,7 +1,7 @@
 /* Homepage 20x figures: hero panel and the strip under the hero. Loads after hero.css. */
 
 /* Hero panel: sits where the slide image normally goes. */
-.home-slide-2 .home20x-panel { width: 100%; max-width: 500px; background: #455359; border-radius: 6px; padding: 56px 44px; box-shadow: 0 10px 30px rgba(27, 40, 51, 0.18); }
+.home-slide-2 .home20x-panel { width: 100%; max-width: 500px; background: #455359; border-radius: 6px; padding: 40px 44px; box-shadow: 0 10px 30px rgba(27, 40, 51, 0.18); }
 .home20x-panel b { display: block; font-family: Poppins, sans-serif; font-weight: 600; font-size: 92px; line-height: 1; letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
 .home20x-panel em { display: block; font-style: normal; font-size: 22px; line-height: 1.4; color: #fff; margin: 20px 0 28px; }
 .home20x-panel small { display: block; font-size: 14px; line-height: 1.5; color: #d5dfe4; }
@@ -28,7 +28,7 @@
 
 @media (max-width: 991px) {
   .home20x__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-slide-2 .home20x-panel { padding: 40px 28px; }
+  .home-slide-2 .home20x-panel { padding: 30px 28px; }
   .home20x-panel b { font-size: 64px; }
 }
 @media (max-width: 767px) {
