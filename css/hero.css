@@ -75,6 +75,19 @@
 .home-slide-2 .single-slide .slide-txt .custom-btn:hover { background: #0a5879; border-color: #0a5879; }
 .home-slide-2 .single-slide .slide-txt .slide-link { display: inline-block; vertical-align: middle; padding: 8px 0; font-size: 17px; font-weight: 600; }
 .home-slide-2 .slide-video .cai-player__play { font-size: 18px; }
-.home-slide-2 .hero-pause { position: absolute; z-index: 3; bottom: 10px; left: calc(50% + 76px); padding: 4px 12px; font-size: 14px; line-height: 1.4; color: #455359; background: transparent; border: 1px solid #455359; border-radius: 4px; }
+.home-slide-2 .hero-pause { position: absolute; z-index: 3; bottom: 17px; left: calc(50% + 90px); padding: 4px 12px; font-size: 14px; line-height: 1.4; color: #455359; background: transparent; border: 1px solid #455359; border-radius: 4px; }
 .home-slide-2 .hero-pause:hover { background: #455359; color: #ffffff; }
 .home-slide-2 .hero-pause:focus-visible { outline: 2px solid #0a5879; outline-offset: 3px; }
+
+/* Arrows flank the dots, so they never cover slide text on phones or small laptops. */
+.home-slide-2.owl-carousel .owl-nav { margin: 0; }
+.home-slide-2.owl-carousel .owl-dots { padding-right: 76px; }   /* centres dots, arrows and Pause as one group */
+@media (prefers-reduced-motion: reduce) {   /* no Pause button */
+  .home-slide-2.owl-carousel .owl-dots { padding-right: 0; }
+  .home-slide-2.owl-carousel .owl-nav button { margin-left: 38px !important; }
+}
+.home-slide-2.owl-carousel .owl-nav button { position: absolute; z-index: 3; top: auto; bottom: 11px; left: calc(50% - 154px); right: auto; transform: none; width: 42px; height: 42px; margin: 0; padding: 0; background: transparent !important; border: 1px solid #455359; border-radius: 4px; color: #455359; }
+.home-slide-2.owl-carousel .owl-nav button.owl-next { left: calc(50% + 36px); }
+.home-slide-2.owl-carousel .owl-nav button:hover { background: #455359 !important; color: #ffffff; }
+.home-slide-2.owl-carousel .owl-nav button:focus-visible { outline: 2px solid #0a5879; outline-offset: 3px; }
+.home-slide-2 .owl-nav svg { display: block; width: 22px; height: 22px; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }

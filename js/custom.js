@@ -44,15 +44,22 @@
 
       $home2.owlCarousel({
         items: 1,
-        nav: false,
+        nav: true,
         loop: true,
         dots: true,
         smartSpeed: reduceMotion ? 0 : 450,
         autoplay: !reduceMotion,
         autoplayTimeout: 8000,       // long enough to read a slide
         autoplayHoverPause: true,
-        animateOut: reduceMotion ? false : 'fadeOut'
+        animateOut: reduceMotion ? false : 'fadeOut',
+        navText: [
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+        ]
       });
+      // Owl marks its arrows role="presentation", which hides them from screen readers.
+      $home2.find('.owl-prev').removeAttr('role').attr('aria-label', 'Previous slide');
+      $home2.find('.owl-next').removeAttr('role').attr('aria-label', 'Next slide');
 
       if (!reduceMotion) {
         let stopped = false;         // the visitor's choice; focus and hover don't override it
