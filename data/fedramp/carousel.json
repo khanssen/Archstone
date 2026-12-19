@@ -195,6 +195,20 @@
    ],
    "page": "/fedramp-solicitations/",
    "src": "SAM.gov Contract Opportunities"
+  },
+  "home_adoption": {
+   "as_of": "2026-12-19",
+   "page": "/fedramp-20x-adoption/",
+   "src": "FedRAMP Marketplace export",
+   "slide": [
+    "4 of 49",
+    "certified 20x products have an agency ATO on record",
+    "",
+    "",
+    "",
+    "agencies",
+    ""
+   ]
   }
  }
 }
