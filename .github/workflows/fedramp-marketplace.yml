@@ -2,7 +2,7 @@ name: FedRAMP marketplace snapshot
 
 # Downloads the FedRAMP Marketplace product export, keeps a dated snapshot when
 # it changes, rebuilds /fedramp-20x-adoption/, /fedramp-lookup/ and the dated
-# 20x carousel on fedramp.html, and redeploys the site.
+# 20x figures on fedramp.html and the homepage, and redeploys the site.
 #
 # Manual fallback: export JSON from the marketplace yourself, commit it to
 # data/fedramp/inbox/, and push. This workflow picks it up instead of the browser.
@@ -188,6 +188,7 @@ jobs:
             --old-feed-20x data/fedramp/legacy/20x-old-feed-listings.json \
             --dropped-checks data/fedramp/dropped-checks.json \
             --feature-target fedramp.html \
+            --home-target index.html \
             --carousel-store data/fedramp/carousel.json \
             --carousel-held "$RUNNER_TEMP/carousel-held.md" \
             --sam-data fedramp-solicitations/data.json \
@@ -285,7 +286,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fedramp fedramp-20x-adoption fedramp-lookup fedramp.html
+          git add data/fedramp fedramp-20x-adoption fedramp-lookup fedramp.html index.html
           if git diff --cached --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed."

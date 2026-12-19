@@ -24,7 +24,7 @@ GitHub Pages cannot issue server-side redirects. Retired pages are kept as `noin
 
 ## Automation
 
-- **FedRAMP marketplace snapshot** (`.github/workflows/fedramp-marketplace.yml`). Runs daily. Downloads the FedRAMP Marketplace export, keeps a dated snapshot when it changes, rebuilds `/fedramp-20x-adoption/` and the dated 20x carousel on `fedramp.html`, commits the result and triggers a deploy. If the download fails, commit a JSON export by hand to `data/fedramp/inbox/` and push; the workflow uses it instead.
+- **FedRAMP marketplace snapshot** (`.github/workflows/fedramp-marketplace.yml`). Runs daily. Downloads the FedRAMP Marketplace export, keeps a dated snapshot when it changes, rebuilds `/fedramp-20x-adoption/` and the dated 20x figures on `fedramp.html` and `index.html`, commits the result and triggers a deploy. If the download fails, commit a JSON export by hand to `data/fedramp/inbox/` and push; the workflow uses it instead.
 - **CodeQL and Dependabot** are configured under `.github/`.
 
 ## Pre-push validation
