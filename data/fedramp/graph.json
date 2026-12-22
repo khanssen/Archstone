@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-19.json.gz",
+ "snapshot": "products-2026-12-22.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
@@ -23,7 +23,7 @@
     },
     {
      "id": "FR2706654524",
-     "use": "Amazon Web Services (AWS). Primary cloud infrastructure provider hosting the Domu Platform in US regions, including Amazon EC2 and AWS Lambda (compute), Amazon RDS for PostgreSQL (relational databases), Amazon S3 (object storage), Amazon EFS (encrypted file storage), Amazon ElastiCache for Redis (in-memory caching), Application Load Balancer (load balancing), Amazon SQS (message queuing), Amazon ECR (container image registry and image scanning), AWS IAM (identity and access management), Amazon CloudWatch (centralized log management and performance monitoring), and Amazon GuardDuty (threat detection)."
+     "use": "Amazon Web Services (AWS). Primary cloud infrastructure provider hosting Domu for Government in US regions, including Amazon EC2 and AWS Lambda (compute), Amazon RDS for PostgreSQL (relational databases), Amazon S3 (object storage), Amazon EFS (encrypted file storage), Amazon ElastiCache for Redis (in-memory caching), Application Load Balancer (load balancing), Amazon SQS (message queuing), Amazon ECR (container image registry and image scanning), AWS IAM (identity and access management), Amazon CloudWatch (centralized log management and performance monitoring), and Amazon GuardDuty (threat detection)."
     },
     {
      "id": "FR2619254906",
@@ -35,7 +35,7 @@
     },
     {
      "id": "FR2705259985",
-     "use": "AWS US East/West (FedRAMP Certified, Class C (Moderate)). Hosts all compute, storage and networking for the offering in the dedicated FedRAMP workload account, in US regions, including the self-hosted ClickHouse database used only for FedRAMP organizations. Self-hosted open-source PostHog also runs in the dedicated FedRAMP workload account, inside the boundary; it is not a third-party or cloud service. A separate AWS account holds the shared commercial PostHog analytics stack (self-hosted PostHog and its ClickHouse); that account serves commercial customers only, is not used for FedRAMP organizations and is outside the minimum assessment scope. Sole cloud hosting provider. Federal customer data is processed, stored and transmitted in US regions only. Mitigations: private encrypted RDS with TLS verification, dedicated Redis over TLS, AWS Network Firewall default drop with a TLS SNI allowlist, FIPS endpoints for the application task, administrative access through AWS IAM Identity Center limited to three administrators with no IAM users."
+     "use": "AWS US East/West (FedRAMP Certified, Class C (Moderate)). Hosts all compute, storage and networking for the offering in the dedicated FedRAMP workload account, in US regions, including the self-hosted ClickHouse database used only for FedRAMP organizations. Self-hosted open-source PostHog also runs in the FedRAMP workload account, inside the boundary; it is not a third-party or cloud service. The commercial PostHog account, the shared commercial PostHog analytics stack (self-hosted PostHog and its ClickHouse), serves commercial customers only, is not used for FedRAMP organizations and is outside the minimum assessment scope. Sole cloud hosting provider. Federal customer data is processed, stored and transmitted in US regions only. Mitigations: private encrypted RDS with TLS verification, dedicated Redis over TLS, AWS Network Firewall default drop with a TLS SNI allowlist, FIPS endpoints for the application task, administrative access through AWS IAM Identity Center limited to three administrators with no IAM users."
     },
     {
      "id": "FR2705259985",
@@ -94,16 +94,12 @@
      "use": "AWS US East/West, region us-east-1: Amazon Cognito (user directory, sign-in, multi-factor authentication), Amazon API Gateway and AWS Lambda (account, subscription and takeoff APIs), Amazon RDS for PostgreSQL (account and takeoff records) and Amazon Textract (table extraction from uploaded drawings)."
     },
     {
-     "id": "FR2702852019",
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition)."
-    },
-    {
      "id": "FR2702851992",
      "use": "Amazon Web Services (US East) hosts the whole Optifi cloud service: web hosting, API, compute, storage, databases, messaging, key management and email."
     },
     {
      "id": "FR2631054484",
-     "use": "Primary cloud infrastructure (compute, storage, networking, databases, and managed encryption) hosting Grok Build and Grok Bot production services, isolated Cloud Agent and Grok Bot runners, and customer-owned BYOC/self-hosted data plane accounts."
+     "use": "Primary cloud infrastructure (compute, storage, networking, databases, and managed encryption) hosting Grok Build and Grok Bot production services, isolated Cloud Agent and Grok Bot runners, and dedicated AWS accounts that run vendor database software."
     },
     {
      "id": "FR2604643715",
@@ -120,6 +116,10 @@
     {
      "id": "FR2631654537",
      "use": "Amazon Web Services (AWS US East/West). Primary cloud infrastructure provider hosting the Wisedocs Platform."
+    },
+    {
+     "id": "FR2701557044",
+     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused."
     },
     {
      "id": "FR2701557044",
@@ -166,6 +166,10 @@
      "use": "Resource Name: Amazon Web Services, Inc (AWS Commercial)\nGeneral Usage & Configuration: Cloud Infrastructure as a Service (IaaS) and Platform as a Service (PaaS) configured using AWS Organizations, IAM Identity Center, isolated VPCs, and centralized encryption.\nJustification for Use: Delivers scalable, highly available compute, storage, networking, and managed database services to host critical workloads.\nMitigation Measures: Implement AWS KMS encryption at rest and in transit, GuardDuty threat monitoring, CloudTrail audit logging, AWS WAF, and multi-factor authentication for all IAM identities.\nCompensating Controls: Automated compliance drift evaluation via AWS Config, and mandatory egress filtering through centralized firewalls."
     },
     {
+     "id": "FR2633053633",
+     "use": "Amazon Web Services hosts a portion of the first-party inference clusters. It also stores customer data."
+    },
+    {
      "id": "FR2633058235",
      "use": "Underlying cloud infrastructure hosting the offering."
     },
@@ -202,10 +206,6 @@
      "use": "Leveraged as a FedRAMP Rev 5 Class C (Moderate) IaaS/PaaS provider hosting compute, object storage, and networking components for Moderate-impact telemetry, threat intelligence, and cloud services."
     },
     {
-     "id": "F1605107898",
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition)."
-    },
-    {
      "id": "F1206111371",
      "use": "Underlying IaaS for customer workloads."
     }
@@ -213,7 +213,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 47
+   "platform_dependents": 46
   },
   "AGENCYNITCIAAS": {
    "built_on": [],
@@ -430,6 +430,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2618738935",
+     "use": "Google Workspace provides the internal documentation repository for ATX Defense CMMC Space developers and administrators."
+    },
+    {
      "id": "FR2628647233",
      "use": "Corporate identity, email, and collaboration services supporting Dispel personnel who operate and administer the DZTE service."
     },
@@ -464,10 +468,6 @@
     {
      "id": "FR2704760660",
      "use": "Google Workspace (formerly G Suite) is comprised of Google's multi-tenant public and hybrid cloud instances and leverages Google Services. ** The entire authorized security boundary of Google Services is documented, assessed, and managed against the FedRAMP High baseline of security and privacy controls. Services that are denoted with an asterisk (*) do not meet the SA-9(5) requirement. Please review the JAB P-ATO letter for more information."
-    },
-    {
-     "id": "FR2618738935",
-     "use": "Google Workspace provides the internal documentation repository for ATX Defense CMMC Space developers and administrators."
     },
     {
      "id": "FR2700555844",
@@ -520,6 +520,10 @@
     {
      "id": "FR2629068830",
      "use": "Google Workspace provides FedRAMP-authorized workspace services for CSP staff support and business communications related to the CSO."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used to host Google Workspace accounts for email, docs, and collaboration specific for Confluent's FedRAMP program."
     },
     {
      "id": "FR2525556241",
@@ -966,6 +970,14 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2628650874",
+     "use": "Microsoft Azure Commercial (FedRAMP Certified, Rev5, Class D/High; F1209051525) is the sole hosting platform for the Tarly Cowork authorization boundary and its Tarly-operated shared public-data services. Current production services include Container Apps, PostgreSQL Flexible Server, Storage, Key Vault, Container Registry, Front Door Premium with managed WAF, Azure DNS, Entra ID, Log Analytics and Azure Monitor, Microsoft Defender for Cloud, Azure AI services, and Azure Communication Services Email. Cowork does not use Service Bus as a direct application-runtime connection; the separate Tarly-operated shared-data ingestion plane contains an Azure Service Bus namespace that can affect the freshness and integrity of public records Cowork later reads. Listing status does not establish inheritance for every deployed service, feature or region. Microsoft documents the certified Azure Communication Services Email offering in Azure Government under the Microsoft 365 GCC High reference FR1824057433. The configured production Email endpoint is in Azure Commercial; certification eligibility for that exact resource is not established, and no Azure Commercial or GCC High inheritance is claimed for it."
+    },
+    {
+     "id": "FR2707651312",
+     "use": "Provides production infrastructure IaaS, internal communication, and productivity tools."
+    },
+    {
      "id": "FR2707460359",
      "use": "Microsoft Azure Commercial Cloud (FedRAMP High): hosting for the Maven AGI Platform in US regions (compute, storage, databases, networking), including Azure OpenAI Service for AI model inference."
     },
@@ -988,10 +1000,6 @@
     {
      "id": "FR2704735972",
      "use": "Microsoft Entra ID (Azure Commercial Cloud). OAuth2 identity provider used to authenticate users and administrators accessing the platform."
-    },
-    {
-     "id": "FR2628650874",
-     "use": "Microsoft Azure Commercial (FedRAMP Certified, Rev5, Class D/High; F1209051525) is the sole hosting platform for the Tarly Cowork authorization boundary and its Tarly-operated shared public-data services. Current production services include Container Apps, PostgreSQL Flexible Server, Storage, Key Vault, Container Registry, Front Door Premium with managed WAF, Azure DNS, Entra ID, Log Analytics and Azure Monitor, Microsoft Defender for Cloud, Azure AI services, and Azure Communication Services Email. Cowork does not use Service Bus as a direct application-runtime connection; the separate Tarly-operated shared-data ingestion plane contains an Azure Service Bus namespace that can affect the freshness and integrity of public records Cowork later reads. Listing status does not establish inheritance for every deployed service, feature or region. Microsoft documents the certified Azure Communication Services Email offering in Azure Government under the Microsoft 365 GCC High reference FR1824057433. The configured production Email endpoint is in Azure Commercial; certification eligibility for that exact resource is not established, and no Azure Commercial or GCC High inheritance is claimed for it."
     },
     {
      "id": "FR2631258135",
@@ -1020,6 +1028,10 @@
     {
      "id": "FR2633957417",
      "use": "Provides the cloud infrastructure and platform services supporting CSO workloads and system components."
+    },
+    {
+     "id": "FR2633053633",
+     "use": "Microsoft Azure hosts a portion of the first-party inference clusters. It also stores organization and account data."
     },
     {
      "id": "FR2632054530",
@@ -1444,7 +1456,7 @@
      "text": "FedRAMP's page lists 81 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
     }
    ],
-   "platform_dependents": 96
+   "platform_dependents": 98
   },
   "F1211011660": {
    "built_on": [],
@@ -1642,15 +1654,6 @@
     },
     {
      "id": "FR2102652499",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -2182,15 +2185,6 @@
    "built_on": [
     {
      "id": "FR2001938710A",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -3008,15 +3002,6 @@
   "F1511207635": {
    "built_on": [
     {
-     "id": "FR1823368486",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -3079,15 +3064,6 @@
   "F1512017638": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1812058188",
      "as_declared": null,
      "certified": true,
@@ -3137,6 +3113,10 @@
     {
      "id": "FR2628943630",
      "use": "The CARTN FedRAMP SaaS offering uses Okta Identity-as-a-Service (IDaaS) Regulated Cloud to provide user authentication and authorization for the CARTN web portal and mobile application. Okta manages end-user identities, enforces multi-factor authentication, and applies access policies that govern which users may access CARTN and the data and functions available to them, providing centralized and auditable identity management for the service."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as the workforce identity provider for Confluent's FedRAMP systems and customer IAM solution for CCG."
     },
     {
      "id": "FR1913470600",
@@ -3998,6 +3978,14 @@
      "use": "AWS GovCloud hosts the Boltline production environment, including compute, storage, database, identity, networking, encryption, logging, and email services inherited into the authorization boundary."
     },
     {
+     "id": "FR2409863458XL",
+     "use": "Used to host services that make up CCG's control plane, and also hosts the data plane for customer workloads. Services used includes, but is not limited to, EC2, EBS, EKS, S3, VPC, RDS, DynamoDB, Opensearch, Elasticache, Lambda, Cloudwatch, Cloudtrail, AMP, Aurora, SES, Backup, ACM, IAM, Route53. Confluent by default will determine to use services that have a FedRAMP certification. Any usages of AWS GovCloud services that do not have a certification will have a documented risk assessment completed."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as CCG's observability solution."
+    },
+    {
      "id": "FR2317253567",
      "use": "Leveraged as a FedRAMP Rev 5 Class D (High) IaaS/PaaS provider hosting compute, storage, databases, and KMS for processing and storing federal security telemetry, logs, and configuration data."
     },
@@ -4021,7 +4009,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 36
+   "platform_dependents": 37
   },
   "F1603077867": {
    "built_on": [
@@ -4661,115 +4649,6 @@
     }
    ]
   },
-  "F1605107898": {
-   "built_on": [
-    {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
-     "certified": true,
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition).",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR1823447014",
-     "as_declared": "FR1823447014",
-     "certified": true,
-     "use": "Operations alert visibility.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "FR2428769635XL",
-     "as_declared": "FR2428769635XL",
-     "certified": true,
-     "use": "GRC platform and Trust Center.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": null,
-     "as_declared": "CrowdStrike Falcon",
-     "provider": "CrowdStrike, Inc.",
-     "certified": false,
-     "use": "Endpoint detection and response, vulnerability management, container image scanning, CSPM and DSPM."
-    },
-    {
-     "id": null,
-     "as_declared": "Microsoft Entra ID",
-     "provider": "Microsoft Corporation",
-     "certified": false,
-     "use": "Workforce identity source for administrative access."
-    },
-    {
-     "id": null,
-     "as_declared": "GitHub Enterprise Cloud",
-     "provider": "GitHub, Inc.",
-     "certified": false,
-     "use": "Source control for software and infrastructure code deployed to production."
-    },
-    {
-     "id": null,
-     "as_declared": "Atlassian Jira",
-     "provider": "Atlassian Corporation",
-     "certified": false,
-     "use": "Change and work authorization."
-    },
-    {
-     "id": null,
-     "as_declared": "Salesforce",
-     "provider": "Salesforce, Inc.",
-     "certified": false,
-     "use": "Customer support cases and customer maintenance notifications."
-    },
-    {
-     "id": null,
-     "as_declared": "Qualys Policy Audit",
-     "provider": "Qualys, Inc.",
-     "certified": false,
-     "use": "Configuration compliance scanning."
-    },
-    {
-     "id": null,
-     "as_declared": "PagerDuty",
-     "provider": "PagerDuty, Inc.",
-     "certified": false,
-     "use": "On-call alerting."
-    },
-    {
-     "id": null,
-     "as_declared": "Site24x7",
-     "provider": "Zoho Corporation",
-     "certified": false,
-     "use": "External availability monitoring."
-    },
-    {
-     "id": null,
-     "as_declared": "Cobalt",
-     "provider": "Cobalt Labs, Inc.",
-     "certified": false,
-     "use": "Independent penetration testing."
-    },
-    {
-     "id": null,
-     "as_declared": "nOps Compute Copilot",
-     "provider": "nOps",
-     "certified": false,
-     "use": "Compute cost optimization for autoscaled capacity."
-    },
-    {
-     "id": null,
-     "as_declared": "Harness",
-     "provider": "Harness Inc.",
-     "certified": false,
-     "use": "Deployment orchestration."
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "F1606087903A": {
    "built_on": [
     {
@@ -5206,15 +5085,6 @@
   },
   "FR1708752710": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -5738,15 +5608,6 @@
   "FR1730842236": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1506096710",
      "as_declared": null,
      "certified": true,
@@ -5933,6 +5794,10 @@
    "built_on": [],
    "used_by": [
     {
+     "id": "FR2618738935",
+     "use": "Google Cloud (Google Services / GCP products and underlying infrastructure) hosts the CMMC Space VDI."
+    },
+    {
      "id": "FR2628647233",
      "use": "FedRAMP-authorized SIEM/SOAR platform providing security information and event management (SIEM) and security orchestration, automation, and response (SOAR) for continuous security monitoring of the DZTE service."
     },
@@ -5947,10 +5812,6 @@
     {
      "id": "FR2704958436",
      "use": "Google Cloud Firebase Authentication signs users in and issues tokens."
-    },
-    {
-     "id": "FR2618738935",
-     "use": "Google Cloud (Google Services / GCP products and underlying infrastructure) hosts the CMMC Space VDI."
     },
     {
      "id": "FR2700555844",
@@ -6002,7 +5863,7 @@
     },
     {
      "id": "FR2633053633",
-     "use": "Google Cloud Platform (Vertex AI) serves model inference for FedRAMP customers; GCP also hosts production data stores (AlloyDB)."
+     "use": "Google Cloud Platform stores and processes customer data. It hosts product clusters, databases (including AlloyDB), storage, and a portion of the first-party inference clusters. Vertex AI serves a portion of inference requests, and Google Cloud AI services process customer content for purposes that include search."
     },
     {
      "id": "FR2632054530",
@@ -6023,6 +5884,10 @@
     {
      "id": "FR2612446381",
      "use": "Google Services provides the High-impact FedRAMP-authorized IaaS/PaaS foundation and underlying infrastructure used by Canopy."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used to host services that make up CCG's control plane. Services used includes, but is not limited to, GKE, BigQuery, VPC, Managed Airflow, and GCS."
     },
     {
      "id": "FR2532557612",
@@ -6048,7 +5913,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 27
+   "platform_dependents": 28
   },
   "FR1807853629A": {
    "built_on": [],
@@ -6350,15 +6215,6 @@
   "FR1812058188": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1919750997",
      "as_declared": null,
      "certified": true,
@@ -6427,6 +6283,10 @@
      "use": "GitHub is a collaborative development platform inspired by the way you work. From open source (https://github.com/open-source) to business (https://github.com/business), you can plan, build, review, and ship software at work - all while tracking bugs and discussing ideas. You can securely develop your organization's software on GitHub, whether you work for a small startup or a large agency."
     },
     {
+     "id": "FR2702851998",
+     "use": "GitHub is a collaborative development platform inspired by the way you work. From open source (https://github.com/open-source) to business (https://github.com/business), you can plan, build, review, and ship software at work - all while tracking bugs and discussing ideas. You can securely develop your organization's software on GitHub, whether you work for a small startup or a large agency."
+    },
+    {
      "id": "FR2700857472",
      "use": "Source control, code review, and the GitHub Actions builds that publish release images to the in-boundary Amazon ECR. FedRAMP Low, below the Moderate baseline. Compensating measures: the OIDC trust is scoped to the repository; branch protection and role-based access use SSO with multi-factor authentication; the ECR repositories are immutable; images are scanned by Amazon Inspector; and production pulls only from in-boundary ECR."
     },
@@ -6461,6 +6321,10 @@
     {
      "id": "FR2211452029",
      "use": ""
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as Confluent's software version control system for all code."
     },
     {
      "id": "FR2106555313",
@@ -6830,247 +6694,11 @@
     {
      "id": "FR2211452029",
      "use": ""
-    },
-    {
-     "id": "FR2000174962",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1708752710",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2412062433",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2128235497",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1918442180",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2424553196",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2017462201",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2328145448",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2309544938",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2234550858",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2402468053",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1404304159",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2100845343",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2327655698",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1834348080",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1812058188",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2234334891",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1512017638",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2027958176",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2324452533",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2335051964",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2118080669",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2406453618",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2422436886",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2120962552",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2129953050",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2335153827",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2225648574",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "F1303191948",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2032665434",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2332364851",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2119265538",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2134455708",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2526948870",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2235229299",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2202555908",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2113157410",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2309954376",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2234256499",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2418039495",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1730842236",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2213647361",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2118555665",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2421252644",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2421252636",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2433985791",
-     "use": "",
-     "source": "former_dependents"
     }
    ],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 46,
-     "text": "FedRAMP's page lists 46 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ]
+   "flags": []
   },
   "FR1814557199": {
    "built_on": [
@@ -7570,6 +7198,10 @@
     {
      "id": "FR2632755834",
      "use": "Zendesk Customer Support and Help Desk Platform is used for customer support and help desk functions."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as the customer support portal for CCG customers."
     }
    ],
    "hosts": [],
@@ -7858,27 +7490,11 @@
     {
      "id": "FR2633957417",
      "use": "Provides application performance monitoring and operational visibility for the CSO."
-    },
-    {
-     "id": "F1511207635",
-     "use": "",
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR2119265538",
-     "use": "",
-     "source": "former_dependents"
     }
    ],
    "hosts": [],
    "hosted_in": [],
-   "flags": [
-    {
-     "kind": "dependents_shown_as_resources",
-     "count": 2,
-     "text": "FedRAMP's page lists 2 products that use this listing as third-party resources inside its minimum assessment scope; they were its Dependent Products until Nov 2, 2026"
-    }
-   ]
+   "flags": []
   },
   "FR1823447014": {
    "built_on": [
@@ -7913,10 +7529,6 @@
     {
      "id": "FR2122150307",
      "use": "Customer support and internal operations"
-    },
-    {
-     "id": "FR2702852019",
-     "use": "Operations alert visibility."
     },
     {
      "id": "FR2631654537",
@@ -8307,10 +7919,6 @@
      "id": "FR2113557839",
      "use": "",
      "source": "former_dependents"
-    },
-    {
-     "id": "F1605107898",
-     "use": "Operations alert visibility."
     }
    ],
    "hosts": [],
@@ -8650,15 +8258,6 @@
   },
   "FR1834348080": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823149273",
      "as_declared": null,
@@ -9037,7 +8636,12 @@
      "source": "former_dependents"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as the VPN solution for Confluent's FedRAMP systems."
+    }
+   ],
    "hosts": [],
    "hosted_in": [],
    "flags": []
@@ -9194,15 +8798,6 @@
   },
   "FR1918442180": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1603087869",
      "as_declared": null,
@@ -9903,15 +9498,6 @@
   "FR2000174962": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2004446306",
      "as_declared": null,
      "certified": true,
@@ -10333,6 +9919,10 @@
    ],
    "used_by": [
     {
+     "id": "FR2409863458XL",
+     "use": "Used for security logging and auditing."
+    },
+    {
      "id": "FR2000174962",
      "use": "",
      "source": "former_dependents"
@@ -10746,15 +10336,6 @@
   "FR2017462201": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -10948,15 +10529,6 @@
   },
   "FR2027958176": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -11300,15 +10872,6 @@
   "FR2032665434": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -11518,15 +11081,6 @@
   },
   "FR2100845343": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -12032,23 +11586,6 @@
    "hosted_in": [],
    "flags": []
   },
-  "FR2113157410": {
-   "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
   "FR2113346550": {
    "built_on": [
     {
@@ -12234,15 +11771,6 @@
   "FR2118080669": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR2004446306",
      "as_declared": null,
      "certified": true,
@@ -12268,15 +11796,6 @@
   },
   "FR2118555665": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823149273",
      "as_declared": null,
@@ -12304,24 +11823,6 @@
   "FR2119265538": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1823368486",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -12347,15 +11848,6 @@
   },
   "FR2120962552": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1809360201",
      "as_declared": null,
@@ -12388,6 +11880,10 @@
     {
      "id": "FR2633957417",
      "use": "Provides feature management and feature-flagging capabilities supporting controlled application releases."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as the feature flag solution for CCG's services."
     },
     {
      "id": "FR2106555313",
@@ -12771,15 +12267,6 @@
   "FR2128235497": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
      "as_declared": null,
      "certified": true,
@@ -12807,23 +12294,6 @@
     },
     {
      "id": "F1305072116",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
-  "FR2129953050": {
-   "built_on": [
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -13107,15 +12577,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -13381,15 +12842,6 @@
   },
   "FR2202555908": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -13740,15 +13192,6 @@
    "built_on": [
     {
      "id": "FR1919071020A",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -14178,15 +13621,6 @@
    "built_on": [
     {
      "id": "F1509237360",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -14679,15 +14113,6 @@
   "FR2234256499": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -14723,15 +14148,6 @@
   "FR2234334891": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
      "as_declared": null,
      "certified": true,
@@ -14757,15 +14173,6 @@
   },
   "FR2234550858": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1823447014",
      "as_declared": null,
@@ -14874,15 +14281,6 @@
   },
   "FR2235229299": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR1918740338",
      "as_declared": null,
@@ -15211,15 +14609,6 @@
   "FR2309544938": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -15236,15 +14625,6 @@
   },
   "FR2309954376": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1209051525",
      "as_declared": null,
@@ -15325,6 +14705,10 @@
     {
      "id": "FR2618542150",
      "use": "The PagerDuty Operations Cloud is a comprehensive platform that enables automated detection, diagnosis, and response to a wide range of events, including customer support alerts, suspicious or abnormal behavior, system disruptions, and performance-impacting incidents. By leveraging advanced event orchestration and intelligent aggregation features, PagerDuty enhances the signal-to-noise ratio, allowing organizations to prioritize critical alerts while minimizing distractions from less significant events. With automated actions, the platform can trigger predefined workflows before human intervention is needed, accelerating resolution times and ensuring seamless incident management. On-call scheduling capabilities ensure continuous 24/7 coverage of critical activities, empowering teams to swiftly triage events, including customer support tickets, system alerts, and operational disruptions, and effectively mobilize the appropriate responders to manage incident resolution and recovery. Real-time status updates and external-facing status pages keep stakeholders informed throughout the resolution process."
+    },
+    {
+     "id": "FR2409863458XL",
+     "use": "Used as the paging solution as part of CCG's incident response process to alert employees of potential service issues."
     },
     {
      "id": "FR2527132001",
@@ -16052,15 +15436,6 @@
   "FR2324452533": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
      "as_declared": null,
      "certified": true,
@@ -16192,15 +15567,6 @@
   "FR2327655698": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1829538820",
      "as_declared": null,
      "certified": true,
@@ -16211,23 +15577,6 @@
     },
     {
      "id": "F1209051525",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
-  "FR2328145448": {
-   "built_on": [
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -16286,15 +15635,6 @@
   },
   "FR2332364851": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR2004446306",
      "as_declared": null,
@@ -16535,15 +15875,6 @@
   "FR2335051964": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1603087869",
      "as_declared": null,
      "certified": true,
@@ -16569,15 +15900,6 @@
   },
   "FR2335153827": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "FR2004446306",
      "as_declared": null,
@@ -16754,15 +16076,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -16852,15 +16165,6 @@
     },
     {
      "id": "FR2226228379",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -16967,6 +16271,102 @@
      "resolved": "id",
      "listed": true,
      "source": "former_dependents"
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2409863458XL": {
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "Used to host services that make up CCG's control plane, and also hosts the data plane for customer workloads. Services used includes, but is not limited to, EC2, EBS, EKS, S3, VPC, RDS, DynamoDB, Opensearch, Elasticache, Lambda, Cloudwatch, Cloudtrail, AMP, Aurora, SES, Backup, ACM, IAM, Route53. Confluent by default will determine to use services that have a FedRAMP certification. Any usages of AWS GovCloud services that do not have a certification will have a documented risk assessment completed.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "Used as CCG's observability solution.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2004446306",
+     "as_declared": "FR2004446306",
+     "certified": true,
+     "use": "Used for security logging and auditing.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "FR1812058188",
+     "certified": true,
+     "use": "Used as Confluent's software version control system for all code.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1805751477",
+     "as_declared": "FR1805751477",
+     "certified": true,
+     "use": "Used to host services that make up CCG's control plane. Services used includes, but is not limited to, GKE, BigQuery, VPC, Managed Airflow, and GCS.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1206081364",
+     "as_declared": "F1206081364",
+     "certified": true,
+     "use": "Used to host Google Workspace accounts for email, docs, and collaboration specific for Confluent's FedRAMP program.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2120962552",
+     "as_declared": "FR2120962552",
+     "certified": true,
+     "use": "Used as the feature flag solution for CCG's services.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1512167750",
+     "as_declared": "F1512167750",
+     "certified": true,
+     "use": "Used as the workforce identity provider for Confluent's FedRAMP systems and customer IAM solution for CCG.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2310974411",
+     "as_declared": "FR2310974411",
+     "certified": true,
+     "use": "Used as the paging solution as part of CCG's incident response process to alert employees of potential service issues.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1913470600",
+     "as_declared": "FR1913470600",
+     "certified": true,
+     "use": "Used as the VPN solution for Confluent's FedRAMP systems.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1821856903",
+     "as_declared": "FR1821856903",
+     "certified": true,
+     "use": "Used as the customer support portal for CCG customers.",
+     "resolved": "id",
+     "listed": true
     }
    ],
    "used_by": [],
@@ -17200,15 +16600,6 @@
   "FR2412062433": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1512167750",
      "as_declared": null,
      "certified": true,
@@ -17439,15 +16830,6 @@
   "FR2418039495": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823447014",
      "as_declared": null,
      "certified": true,
@@ -17561,15 +16943,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -17626,15 +16999,6 @@
      "source": "former_dependents"
     },
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "F1209051525",
      "as_declared": null,
      "certified": true,
@@ -17678,15 +17042,6 @@
   "FR2422436886": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1730866868",
      "as_declared": null,
      "certified": true,
@@ -17703,15 +17058,6 @@
   },
   "FR2424553196": {
    "built_on": [
-    {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
     {
      "id": "F1512167750",
      "as_declared": null,
@@ -17916,10 +17262,6 @@
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes including compliance planning, solution implementation, gap assessments, and continuous reporting. Knocknoc uses Paramify Cloud to manage its FedRAMP compliance program and to host its FedRAMP Trust Center. Paramify Cloud publishes Knocknoc’s Certification Package Overview and other certification deliverables, and manages agency access requests for restricted deliverables. Paramify Cloud does not store or process Knocknoc customer data."
     },
     {
-     "id": "FR2702851998",
-     "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
-    },
-    {
      "id": "FR2633957417",
      "use": "Supports security authorization, control documentation, and compliance management activities for the CSO."
     }
@@ -17952,8 +17294,8 @@
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
     },
     {
-     "id": "FR2702852019",
-     "use": "GRC platform and Trust Center."
+     "id": "FR2702851998",
+     "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
     },
     {
      "id": "FR2631054484",
@@ -17994,10 +17336,6 @@
     {
      "id": "FR2618542150",
      "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines."
-    },
-    {
-     "id": "F1605107898",
-     "use": "GRC platform and Trust Center."
     }
    ],
    "hosts": [],
@@ -18272,15 +17610,6 @@
    "built_on": [
     {
      "id": "FR2201340492",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
-     "id": "FR1814276801",
      "as_declared": null,
      "certified": true,
      "use": "",
@@ -19604,15 +18933,6 @@
   "FR2526948870": {
    "built_on": [
     {
-     "id": "FR1814276801",
-     "as_declared": null,
-     "certified": true,
-     "use": "",
-     "resolved": "id",
-     "listed": true,
-     "source": "former_dependents"
-    },
-    {
      "id": "FR1823149273",
      "as_declared": null,
      "certified": true,
@@ -19908,6 +19228,18 @@
      "provider": "",
      "since": "2026-12-14",
      "own_listing": null
+    },
+    {
+     "name": "Harness Autonomous SDLC Platform for Government",
+     "provider": "",
+     "since": "2026-12-18",
+     "own_listing": null
+    },
+    {
+     "name": "Ironflow AI - Flow ERP",
+     "provider": "",
+     "since": "2026-12-26",
+     "own_listing": null
     }
    ],
    "hosted_in": [],
@@ -20003,6 +19335,14 @@
     {
      "kind": "hosted_without_listing",
      "text": "Apex Portal, FS Core & FS Commercial runs inside this platform's package and has no marketplace listing of its own"
+    },
+    {
+     "kind": "hosted_without_listing",
+     "text": "Harness Autonomous SDLC Platform for Government runs inside this platform's package and has no marketplace listing of its own"
+    },
+    {
+     "kind": "hosted_without_listing",
+     "text": "Ironflow AI - Flow ERP runs inside this platform's package and has no marketplace listing of its own"
     }
    ]
   },
@@ -21292,7 +20632,7 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "Primary cloud infrastructure (compute, storage, networking, databases, and managed encryption) hosting Grok Build and Grok Bot production services, isolated Cloud Agent and Grok Bot runners, and customer-owned BYOC/self-hosted data plane accounts.",
+     "use": "Primary cloud infrastructure (compute, storage, networking, databases, and managed encryption) hosting Grok Build and Grok Bot production services, isolated Cloud Agent and Grok Bot runners, and dedicated AWS accounts that run vendor database software.",
      "resolved": "id",
      "listed": true
     },
@@ -21351,7 +20691,7 @@
      "as_declared": "xAI Grok Inference",
      "provider": "xAI Corp.",
      "certified": false,
-     "use": "Model inference and routing for customer-selected Grok models. These requests are processed in SpaceXSI (xAI) inference data centers, which are outside the FR2631054484 AWS boundary and were not part of the assessed boundary."
+     "use": "Model inference and routing for customer-selected Grok models. These requests are processed in SpaceXSI (xAI) inference data centers, which are outside the FR2631054484 Minimum Assessment Scope and were not assessed."
     }
    ],
    "used_by": [],
@@ -22456,7 +21796,23 @@
      "id": "FR1805751477",
      "as_declared": "FR1805751477",
      "certified": true,
-     "use": "Google Cloud Platform (Vertex AI) serves model inference for FedRAMP customers; GCP also hosts production data stores (AlloyDB).",
+     "use": "Google Cloud Platform stores and processes customer data. It hosts product clusters, databases (including AlloyDB), storage, and a portion of the first-party inference clusters. Vertex AI serves a portion of inference requests, and Google Cloud AI services process customer content for purposes that include search.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
+     "use": "Amazon Web Services hosts a portion of the first-party inference clusters. It also stores customer data.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "F1209051525",
+     "as_declared": "F1209051525",
+     "certified": true,
+     "use": "Microsoft Azure hosts a portion of the first-party inference clusters. It also stores organization and account data.",
      "resolved": "id",
      "listed": true
     },
@@ -22465,21 +21821,21 @@
      "as_declared": "Cloudflare",
      "provider": "Cloudflare, Inc.",
      "certified": false,
-     "use": "Edge ingress operating in proxy mode: DNS, TLS termination, WAF, and rate limiting for all customer traffic before forwarding to Anthropic load balancers."
+     "use": "Edge ingress operating in proxy mode in front of Anthropic's customer-facing domains: DNS, TLS termination, WAF, DDoS protection, and rate limiting before forwarding to Anthropic load balancers. Some API traffic does not pass through Cloudflare."
     },
     {
      "id": null,
      "as_declared": "WorkOS",
      "provider": "WorkOS, Inc.",
      "certified": false,
-     "use": "Enterprise single sign-on broker. Hosts customer organization SSO configuration, domain verification, and identity-provider connections; issues SP-initiated authorization URLs."
+     "use": "Enterprise single sign-on and SCIM directory sync broker. Hosts customer organization SSO configuration, domain verification, and identity-provider connections; issues SP-initiated authorization URLs."
     },
     {
      "id": null,
      "as_declared": "Datadog",
      "provider": "Datadog, Inc.",
      "certified": false,
-     "use": "Logging and monitoring for production services. Contains log data that could affect the security of customer data."
+     "use": "Logging and monitoring for production services. Datadog receives logs, metrics, and distributed traces from Anthropic's services."
     },
     {
      "id": null,
@@ -22497,10 +21853,17 @@
     },
     {
      "id": null,
-     "as_declared": "ElevenLabs",
-     "provider": "ElevenLabs, Inc.",
+     "as_declared": "hCaptcha",
+     "provider": "Intuition Machines, Inc.",
      "certified": false,
-     "use": "Text-to-speech service for voice output features; processes customer content passed for synthesis."
+     "use": "Bot detection, such as when users sign in on the web or authorize Claude Code. Receives account and device metadata."
+    },
+    {
+     "id": null,
+     "as_declared": "Sift",
+     "provider": "Sift Science, Inc.",
+     "certified": false,
+     "use": "Fraud risk scoring for accounts. Receives account and device metadata."
     }
    ],
    "used_by": [
@@ -24030,6 +23393,14 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
+     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "AGENCYAMAZONEW",
+     "as_declared": "AGENCYAMAZONEW",
+     "certified": true,
      "use": "Stores the platform's signed container images",
      "resolved": "id",
      "listed": true
@@ -24049,13 +23420,6 @@
      "use": "Stores encrypted backups",
      "resolved": "id",
      "listed": true
-    },
-    {
-     "id": null,
-     "as_declared": "Anthropic API",
-     "provider": "Anthropic",
-     "certified": false,
-     "use": "AI model provider: answers the pipeline's AI steps. Customer source code and extracted business rules are sent to the API over an encrypted connection to a restricted list of allowed addresses. This service is not FedRAMP-authorized."
     },
     {
      "id": null,
@@ -24484,49 +23848,25 @@
    "built_on": [
     {
      "id": "F1603047866",
-     "as_declared": "AWS GovCloud",
+     "as_declared": "F1603047866",
      "certified": true,
      "use": "AWS GovCloud (US) is an AWS Region designed to allow US government agencies and customers supporting the US government to move more sensitive workloads into the cloud. In addition to complying with FedRAMP requirements, the AWS GovCloud (US) framework adheres to U.S. International Traffic in Arms Regulations (ITAR) regulations. Additional information is available at http://aws.amazon.com/govcloud-us/. Federal agencies interested in collaborative continuous monitoring with AWS should reach out to: aws-collaborative-conmon@amazon.com",
-     "resolved": "name",
-     "listed": true
-    },
-    {
-     "id": "FR1807853629A",
-     "as_declared": "CrowdStrike Falcon Platform for Government",
-     "certified": true,
-     "use": "The primary purpose of the CrowdStrike Falcon Platform is to provide organizations with a comprehensive cybersecurity solution that encompasses the following system functions: Endpoint Security - Advanced endpoint security capabilities to protect laptops, desktops, servers, and virtual machines from various cyber threats. Threat Intelligence - Cloud-based intelligence engine to collect and analyze threat data from millions of endpoints worldwide. Managed Security - Managed security services with a team of security experts actively monitoring and responding to security events. Cloud Security - Cloud security capabilities to protect organizations' cloud environments. Security and IT Operations - Integration of security and IT operations for a unified view of security posture. Identity Protection - Identity protection capabilities to safeguard user identities and prevent unauthorized access. Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs. Charlotte AI - Delivers automated triage analysis for endpoint, identity and cloud detections and enables security teams to activate LLM inferencing within Falcon Fusion SOAR workflows.",
-     "resolved": "name",
-     "listed": true
-    },
-    {
-     "id": "FR2428769635",
-     "as_declared": "Paramify Cloud - 20x Moderate",
-     "certified": true,
-     "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines.",
-     "resolved": "name",
-     "listed": true
-    }
-   ],
-   "used_by": [],
-   "hosts": [],
-   "hosted_in": [],
-   "flags": []
-  },
-  "FR2702852019": {
-   "built_on": [
-    {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
-     "certified": true,
-     "use": "Infrastructure provider hosting the EVP service: compute (EC2, including Elastic Load Balancing and Auto Scaling; EBS), storage (S3), in-memory caching (ElastiCache for Valkey), networking and delivery (VPC, CloudFront), containers (ECS, ECR), serverless (Lambda), messaging (SQS), email (SES), keys and secrets (KMS, Secrets Manager), identity and governance (IAM, IAM Identity Center, Organizations), logging and monitoring (CloudTrail, CloudWatch, Athena, Config, Inspector, Systems Manager, Macie), and the optional AI features (Transcribe, Translate, Polly, Bedrock with Anthropic Claude, Rekognition).",
      "resolved": "id",
      "listed": true
     },
     {
-     "id": "FR1823447014",
-     "as_declared": "FR1823447014",
+     "id": "FR1807853629A",
+     "as_declared": "FR1807853629A",
      "certified": true,
-     "use": "Operations alert visibility.",
+     "use": "The primary purpose of the CrowdStrike Falcon Platform is to provide organizations with a comprehensive cybersecurity solution that encompasses the following system functions: Endpoint Security - Advanced endpoint security capabilities to protect laptops, desktops, servers, and virtual machines from various cyber threats. Threat Intelligence - Cloud-based intelligence engine to collect and analyze threat data from millions of endpoints worldwide. Managed Security - Managed security services with a team of security experts actively monitoring and responding to security events. Cloud Security - Cloud security capabilities to protect organizations' cloud environments. Security and IT Operations - Integration of security and IT operations for a unified view of security posture. Identity Protection - Identity protection capabilities to safeguard user identities and prevent unauthorized access. Next-Gen SIEM - Logging and analysis capabilities to collect, correlate, and analyze security events and logs. Charlotte AI - Delivers automated triage analysis for endpoint, identity and cloud detections and enables security teams to activate LLM inferencing within Falcon Fusion SOAR workflows.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1812058188",
+     "as_declared": "FR1812058188",
+     "certified": true,
+     "use": "GitHub is a collaborative development platform inspired by the way you work. From open source (https://github.com/open-source) to business (https://github.com/business), you can plan, build, review, and ship software at work - all while tracking bugs and discussing ideas. You can securely develop your organization's software on GitHub, whether you work for a small startup or a large agency.",
      "resolved": "id",
      "listed": true
     },
@@ -24534,86 +23874,37 @@
      "id": "FR2428769635XL",
      "as_declared": "FR2428769635XL",
      "certified": true,
-     "use": "GRC platform and Trust Center.",
+     "use": "The Paramify Cloud (Paramify) is a software platform that automates risk management processes - including compliance planning, solution implementation, gap assessments, and continuous reporting - for cloud service providers, government agencies, and members of the Defense Industrial Base (DIB). Trusted by leading CSPs like Adobe, Cisco, Trellix, Palo Alto Networks, and Flock Safety. Living Gap Assessment Visualize compliance progress with Paramify's intuitive real-time dashboard. Track controls, manage gaps, and easily organize people, places, and components, ensuring audit readiness for FedRAMP 20X, GovRAMP, and other frameworks. Instant Audit-Ready Documentation Automate compliance, generate audit-ready deliverables like System Security Plans (SSPs), POA&Ms, and Customer Responsibility Matrices in days, not months. Continuously validate compliance with real-time automated validation tools for FedRAMP 20X and other frameworks. Fast, Cost-Effective Monitoring Continuously monitor, validate, and report compliance 90% faster at a quarter of the cost. Paramify's automated tools and Evidence Repository simplify compliance, reducing costs and enhancing efficiency. Integrated with issue management tools like Jira, it streamlines workflows, helping you meet tight deadlines.",
      "resolved": "id",
      "listed": true
     },
     {
      "id": null,
-     "as_declared": "CrowdStrike Falcon",
-     "provider": "CrowdStrike, Inc.",
+     "as_declared": "Jira",
+     "provider": "Atlassian",
      "certified": false,
-     "use": "Endpoint detection and response, vulnerability management, container image scanning, CSPM and DSPM."
+     "use": "A project management tool developed by Atlassian for bug tracking, issue tracking, and agile project management, commonly used in software development."
     },
     {
      "id": null,
-     "as_declared": "Microsoft Entra ID",
-     "provider": "Microsoft Corporation",
+     "as_declared": "Jira Service Management",
+     "provider": "Atlassian",
      "certified": false,
-     "use": "Workforce identity source for administrative access."
+     "use": "Jira Service Desk, now known as Jira Service Management, is an IT service management (ITSM) solution that empowers IT and service teams to deliver fast, accountable, and reliable service to their users."
     },
     {
      "id": null,
-     "as_declared": "GitHub Enterprise Cloud",
-     "provider": "GitHub, Inc.",
+     "as_declared": "Keycloak",
+     "provider": "The Linux Foundation",
      "certified": false,
-     "use": "Source control for software and infrastructure code deployed to production."
+     "use": "Keycloak is an open-source identity and access management solution that provides authentication, authorization, and user federation. It supports single sign-on (SSO), identity brokering, and social login integrations. Keycloak enables secure access control for applications and services, making it easier for organizations to manage user identities and protect resources."
     },
     {
      "id": null,
-     "as_declared": "Atlassian Jira",
-     "provider": "Atlassian Corporation",
+     "as_declared": "Terraform",
+     "provider": "HashiCorp",
      "certified": false,
-     "use": "Change and work authorization."
-    },
-    {
-     "id": null,
-     "as_declared": "Salesforce",
-     "provider": "Salesforce, Inc.",
-     "certified": false,
-     "use": "Customer support cases and customer maintenance notifications."
-    },
-    {
-     "id": null,
-     "as_declared": "Qualys Policy Audit",
-     "provider": "Qualys, Inc.",
-     "certified": false,
-     "use": "Configuration compliance scanning."
-    },
-    {
-     "id": null,
-     "as_declared": "PagerDuty",
-     "provider": "PagerDuty, Inc.",
-     "certified": false,
-     "use": "On-call alerting."
-    },
-    {
-     "id": null,
-     "as_declared": "Site24x7",
-     "provider": "Zoho Corporation",
-     "certified": false,
-     "use": "External availability monitoring."
-    },
-    {
-     "id": null,
-     "as_declared": "Cobalt",
-     "provider": "Cobalt Labs, Inc.",
-     "certified": false,
-     "use": "Independent penetration testing."
-    },
-    {
-     "id": null,
-     "as_declared": "nOps Compute Copilot",
-     "provider": "nOps",
-     "certified": false,
-     "use": "Compute cost optimization for autoscaled capacity."
-    },
-    {
-     "id": null,
-     "as_declared": "Harness",
-     "provider": "Harness Inc.",
-     "certified": false,
-     "use": "Deployment orchestration."
+     "use": "Open-source infrastructure as code software tool created by HashiCorp. It enables users to define and provision data center infrastructure using a declarative configuration language."
     }
    ],
    "used_by": [],
@@ -25408,7 +24699,7 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "AWS US East/West (FedRAMP Certified, Class C (Moderate)). Hosts all compute, storage and networking for the offering in the dedicated FedRAMP workload account, in US regions, including the self-hosted ClickHouse database used only for FedRAMP organizations. Self-hosted open-source PostHog also runs in the dedicated FedRAMP workload account, inside the boundary; it is not a third-party or cloud service. A separate AWS account holds the shared commercial PostHog analytics stack (self-hosted PostHog and its ClickHouse); that account serves commercial customers only, is not used for FedRAMP organizations and is outside the minimum assessment scope. Sole cloud hosting provider. Federal customer data is processed, stored and transmitted in US regions only. Mitigations: private encrypted RDS with TLS verification, dedicated Redis over TLS, AWS Network Firewall default drop with a TLS SNI allowlist, FIPS endpoints for the application task, administrative access through AWS IAM Identity Center limited to three administrators with no IAM users.",
+     "use": "AWS US East/West (FedRAMP Certified, Class C (Moderate)). Hosts all compute, storage and networking for the offering in the dedicated FedRAMP workload account, in US regions, including the self-hosted ClickHouse database used only for FedRAMP organizations. Self-hosted open-source PostHog also runs in the FedRAMP workload account, inside the boundary; it is not a third-party or cloud service. The commercial PostHog account, the shared commercial PostHog analytics stack (self-hosted PostHog and its ClickHouse), serves commercial customers only, is not used for FedRAMP organizations and is outside the minimum assessment scope. Sole cloud hosting provider. Federal customer data is processed, stored and transmitted in US regions only. Mitigations: private encrypted RDS with TLS verification, dedicated Redis over TLS, AWS Network Firewall default drop with a TLS SNI allowlist, FIPS endpoints for the application task, administrative access through AWS IAM Identity Center limited to three administrators with no IAM users.",
      "resolved": "id",
      "listed": true
     },
@@ -25605,7 +24896,7 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "Amazon Web Services (AWS). Primary cloud infrastructure provider hosting the Domu Platform in US regions, including Amazon EC2 and AWS Lambda (compute), Amazon RDS for PostgreSQL (relational databases), Amazon S3 (object storage), Amazon EFS (encrypted file storage), Amazon ElastiCache for Redis (in-memory caching), Application Load Balancer (load balancing), Amazon SQS (message queuing), Amazon ECR (container image registry and image scanning), AWS IAM (identity and access management), Amazon CloudWatch (centralized log management and performance monitoring), and Amazon GuardDuty (threat detection).",
+     "use": "Amazon Web Services (AWS). Primary cloud infrastructure provider hosting Domu for Government in US regions, including Amazon EC2 and AWS Lambda (compute), Amazon RDS for PostgreSQL (relational databases), Amazon S3 (object storage), Amazon EFS (encrypted file storage), Amazon ElastiCache for Redis (in-memory caching), Application Load Balancer (load balancing), Amazon SQS (message queuing), Amazon ECR (container image registry and image scanning), AWS IAM (identity and access management), Amazon CloudWatch (centralized log management and performance monitoring), and Amazon GuardDuty (threat detection).",
      "resolved": "id",
      "listed": true
     },
@@ -26325,6 +25616,50 @@
      "provider": "Microsoft",
      "certified": false,
      "use": "EarthSoft uses Azure DevOps to support software development lifecycle activities, source code management, work item tracking, change management, and build and release processes for EQuIS Online."
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2707651312": {
+   "built_on": [
+    {
+     "id": "F1209051525",
+     "as_declared": "F1209051525",
+     "certified": true,
+     "use": "Provides production infrastructure IaaS, internal communication, and productivity tools.",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "AccuWeather",
+     "provider": "AccuWeather",
+     "certified": false,
+     "use": "Provides current weather forecasts and weather alerts."
+    },
+    {
+     "id": null,
+     "as_declared": "Atlassian",
+     "provider": "Atlassian",
+     "certified": false,
+     "use": "Supports source-code management, internal ticketing, and the internal knowledge base."
+    },
+    {
+     "id": null,
+     "as_declared": "Google Maps",
+     "provider": "Google",
+     "certified": false,
+     "use": "Geocodes user-provided addresses for locations."
+    },
+    {
+     "id": null,
+     "as_declared": "Odoo",
+     "provider": "Odoo",
+     "certified": false,
+     "use": "Supports customer invoicing and subscription management, external support and ticketing, and employee and HR management."
     }
    ],
    "used_by": [],

@@ -1,13 +1,13 @@
 {
  "cards": {
   "time": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
-    "14 of 59",
+    "14 of 63",
     "certified within 90 days",
     "Time to certification",
     "",
-    "Of the 2026-program 20x listings in the process at least 90 days, 14 of 59 were certified within 90. 43 are still waiting. Pilot listings are left out; the pilot ran to a fixed window.",
+    "Of the 2026-program 20x listings in the process at least 90 days, 14 of 63 were certified within 90. 46 are still waiting. Pilot listings are left out; the pilot ran to a fixed window.",
     "timeline",
     ""
    ],
@@ -15,7 +15,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "fastest": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
     "22 days",
     "fastest 20x certification",
@@ -29,13 +29,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "recent": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
-    "8",
+    "10",
     "first-time 20x certifications in 30 days",
     "Momentum",
     "pos",
-    "8 products received their first 20x certification in the 30 days to Dec 19, 2026, none of them from a GRC or compliance-automation vendor. Examples: Ardoq, Baseten Inference Platform, MyEvaluations.",
+    "10 products received their first 20x certification in the 30 days to Dec 22, 2026, none of them from a GRC or compliance-automation vendor. Examples: Tarly Cowork, Moody’s for Government, Ardoq.",
     "timeline",
     ""
    ],
@@ -43,13 +43,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "queue": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
     "145",
     "products in the 20x queue",
     "Demand",
     "pos",
-    "145 cloud products are working toward a 20x certification, 38 of them added in the last 30 days.",
+    "145 cloud products are working toward a 20x certification, 34 of them added in the last 30 days.",
     "pipeline",
     ""
    ],
@@ -57,13 +57,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "share": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
     "29%",
     "new FedRAMP certifications came through 20x",
     "Share of new certifications",
     "",
-    "49 of the 171 products certified since Jul 25, 2025 took the 20x route.",
+    "51 of the 175 products certified since Jul 25, 2025 took the 20x route.",
     "monthly",
     ""
    ],
@@ -71,13 +71,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "class_c": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
-    "17",
+    "18",
     "20x certifications at Class C",
     "Highest class issued",
     "",
-    "17 of the 49 certified 20x products hold Class C, the highest class any 20x product holds. 15 of them were first certified in the pilot. FedRAMP says a class indicates the level of assurance, not an impact level.",
+    "18 of the 51 certified 20x products hold Class C, the highest class any 20x product holds. 15 of them were first certified in the pilot. FedRAMP says a class indicates the level of assurance, not an impact level.",
     "by-class",
     ""
    ],
@@ -85,13 +85,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "adopters": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
-    "3",
+    "4",
     "agencies have relied on a 20x product (1*)",
     "Agency adopters",
     "",
-    "The Election Assistance Commission and the Department of Agriculture rely on 20x products. FedRAMP's earlier data also showed the Department of Veterans Affairs, the heaviest FedRAMP user with 122 traditional ATOs, on one*.",
+    "The Election Assistance Commission, the Department of Agriculture and the Pension Benefit Guaranty Corporation rely on 20x products. FedRAMP's earlier data also showed the Department of Veterans Affairs, the heaviest FedRAMP user with 122 traditional ATOs, on one*.",
     "agencies",
     "* FedRAMP published this ATO only in its old marketplace feed and no longer publishes it."
    ],
@@ -99,13 +99,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "pilots": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
     "20 of 24",
     "pilot certifications without an agency ATO",
     "Pilot follow-through",
     "gap",
-    "20 of the 24 products first certified in the 20x pilot have no agency ATO on record, a median 379 days after certification.",
+    "20 of the 24 products first certified in the 20x pilot have no agency ATO on record, a median 382 days after certification.",
     "timeline",
     ""
    ],
@@ -113,13 +113,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "ai": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
-    "60 of 145",
+    "59 of 145",
     "products in the 20x queue are AI",
     "What is coming",
     "",
-    "Providers tag 60 of the 145 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
+    "Providers tag 59 of the 145 products in the 20x queue as artificial intelligence. The first wave of 20x was dominated by compliance tools.",
     "pipeline",
     ""
    ],
@@ -127,7 +127,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "grc": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
     "1 of 12",
     "GRC vendors' 20x certifications with an agency customer",
@@ -141,10 +141,10 @@
    "src": "FedRAMP Marketplace export"
   },
   "scale": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "slide": [
-    "2,481",
-    "agency ATOs across 577 certified products",
+    "2,479",
+    "agency ATOs across 580 certified products",
     "FedRAMP at scale",
     "",
     "The most relied-on product on the marketplace is Microsoft 365 Government Community Cloud & Supporting Services (Microsoft), with 52 agencies. 37 of the ATOs are kept from FedRAMP's earlier data*.",
@@ -155,13 +155,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "removed": {
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-22",
    "slide": [
-    "2",
-    "20x listings removed from the marketplace",
+    "1",
+    "20x listing removed from the marketplace",
     "Attrition",
     "gap",
-    "2 20x listings have dropped off the marketplace since tracking began, 0 of them after certification. Listings re-issued under a new marketplace ID are not counted.",
+    "One 20x listing, Vbrick Enterprise Video Platform, has dropped off the marketplace since tracking began, before certification. Listings re-issued under a new marketplace ID are not counted.",
     "removed",
     ""
    ],
@@ -169,13 +169,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "sam_20x": {
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-21",
    "slide": [
-    "0 of 56",
+    "0 of 60",
     "SAM.gov opportunities citing FedRAMP mention 20x",
     "What buyers ask for",
     "gap",
-    "Since Aug 31, 2026, when 20x became obtainable at Moderate, 56 contract opportunities on SAM.gov cited FedRAMP in the notice text. None mentioned 20x.",
+    "Since Aug 31, 2026, when 20x became obtainable at Moderate, 60 contract opportunities on SAM.gov cited FedRAMP in the notice text. None mentioned 20x.",
     "since-20x",
     ""
    ],
@@ -183,13 +183,13 @@
    "src": "SAM.gov Contract Opportunities"
   },
   "sam_level": {
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-21",
    "slide": [
-    "17 of 56",
+    "18 of 60",
     "name a FedRAMP impact level",
     "How buyers word it",
     "",
-    "Of the 56 SAM.gov opportunities citing FedRAMP in the notice text since Aug 31, 2026, 17 named an impact level, most often Moderate. The other 39 asked for FedRAMP without saying which.",
+    "Of the 60 SAM.gov opportunities citing FedRAMP in the notice text since Aug 31, 2026, 18 named an impact level, most often Moderate. The other 42 asked for FedRAMP without saying which.",
     "since-20x",
     ""
    ],
@@ -197,11 +197,11 @@
    "src": "SAM.gov Contract Opportunities"
   },
   "home_adoption": {
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "page": "/fedramp-20x-adoption/",
    "src": "FedRAMP Marketplace export",
    "slide": [
-    "4 of 49",
+    "4 of 51",
     "certified 20x products have an agency ATO on record",
     "",
     "",
