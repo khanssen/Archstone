@@ -1,13 +1,13 @@
 {
  "cards": {
   "time": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
-    "14 of 63",
+    "15 of 64",
     "certified within 90 days",
     "Time to certification",
     "",
-    "Of the 2026-program 20x listings in the process at least 90 days, 14 of 63 were certified within 90. 46 are still waiting. Pilot listings are left out; the pilot ran to a fixed window.",
+    "Of the 2026-program 20x listings in the process at least 90 days, 15 of 64 were certified within 90. 46 are still waiting. Pilot listings are left out; the pilot ran to a fixed window.",
     "timeline",
     ""
    ],
@@ -15,7 +15,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "fastest": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "22 days",
     "fastest 20x certification",
@@ -29,13 +29,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "recent": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "10",
     "first-time 20x certifications in 30 days",
     "Momentum",
     "pos",
-    "10 products received their first 20x certification in the 30 days to Dec 22, 2026, none of them from a GRC or compliance-automation vendor. Examples: Tarly Cowork, Moody’s for Government, Ardoq.",
+    "10 products received their first 20x certification in the 30 days to Dec 24, 2026, none of them from a GRC or compliance-automation vendor. Examples: Tarly Cowork, Moody’s for Government, Ardoq.",
     "timeline",
     ""
    ],
@@ -43,13 +43,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "queue": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "145",
     "products in the 20x queue",
     "Demand",
     "pos",
-    "145 cloud products are working toward a 20x certification, 34 of them added in the last 30 days.",
+    "145 cloud products are working toward a 20x certification, 32 of them added in the last 30 days.",
     "pipeline",
     ""
    ],
@@ -57,7 +57,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "share": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "29%",
     "new FedRAMP certifications came through 20x",
@@ -71,7 +71,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "class_c": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "18",
     "20x certifications at Class C",
@@ -85,7 +85,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "adopters": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "4",
     "agencies have relied on a 20x product (1*)",
@@ -99,13 +99,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "pilots": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "20 of 24",
     "pilot certifications without an agency ATO",
     "Pilot follow-through",
     "gap",
-    "20 of the 24 products first certified in the 20x pilot have no agency ATO on record, a median 382 days after certification.",
+    "20 of the 24 products first certified in the 20x pilot have no agency ATO on record, a median 384 days after certification.",
     "timeline",
     ""
    ],
@@ -113,7 +113,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "ai": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "59 of 145",
     "products in the 20x queue are AI",
@@ -127,7 +127,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "grc": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "1 of 12",
     "GRC vendors' 20x certifications with an agency customer",
@@ -141,7 +141,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "scale": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "2,479",
     "agency ATOs across 580 certified products",
@@ -155,7 +155,7 @@
    "src": "FedRAMP Marketplace export"
   },
   "removed": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "slide": [
     "1",
     "20x listing removed from the marketplace",
@@ -197,7 +197,7 @@
    "src": "SAM.gov Contract Opportunities"
   },
   "home_adoption": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-24",
    "page": "/fedramp-20x-adoption/",
    "src": "FedRAMP Marketplace export",
    "slide": [
