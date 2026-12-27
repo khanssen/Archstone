@@ -1286,9 +1286,14 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     r5grc = a["grc_by_track"]["Rev5"]
     r5grc_with = sum(1 for r in r5grc if r["n_agencies"])
     intro = []
+    # Does setting GRC vendors aside actually raise the share? Only then do the figures "understate" it.
+    # (Dec 10, 2026: Paramify's USDA ATO brought the two shares level, and the old wording claimed a
+    # difference that wasn't there.)
+    ng_up = (grc["n"] and ng["share"] is not None and tw["share"] is not None
+             and pct(ng["share"]) != pct(tw["share"]) and ng["share"] > tw["share"])
     if grc["n"]:
         intro.append(
-            f'Those figures understate the program. GRC and compliance-automation vendors are heavily '
+            f'{"Those figures understate the program. " if ng_up else ""}GRC and compliance-automation vendors are heavily '
             f'over-represented: they hold <b>{grc["n"]} of the {tw["n"]}</b> 20x certifications ({pct(grc["n"] / tw["n"])}). '
             f'By the category providers choose for their own listings, GRC tools are {pct(ttag["share"])} of 20x '
             f'certifications against {pct(rtag["share"])} of traditional FedRAMP authorizations issued over the same period.')
@@ -1299,8 +1304,14 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
                             f'behind them — just not through 20x, where the wave of GRC listings tracks vendors '
                             f'selling 20x readiness more than agency demand.' if r5grc else "")
             intro.append(f'None of those {grc["n"]} has an agency customer.{agencies_buy}')
+        if ng_up:
+            vs = f', not {pct(tw["share"])}'
+        elif ng["share"] is not None and tw["share"] is not None and pct(ng["share"]) == pct(tw["share"]):
+            vs = ', the same share as the program overall'
+        else:
+            vs = f', lower than the {pct(tw["share"])} overall'
         intro.append(f'Set the GRC vendors aside and <b>{ng["with"]} of the remaining {ng["n"]}</b> have an agency '
-                     f'({pct(ng["share"])}), not {pct(tw["share"])}.')
+                     f'({pct(ng["share"])}){vs}.')
     if a["adopters"]:
         ai_ad = [r for r in a["adopters"] if r["ai"]]
         names = [r["product"] for r in sorted(a["adopters"], key=lambda r: r["date"] or "9999")]
