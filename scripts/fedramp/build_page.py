@@ -1480,8 +1480,18 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             f'<tr><td class="n">{p["entered"] or "—"}</td><td data-v="{esc(p["product"])}">{card(p)}</td>'
             f'<td class="hide-sm">{esc(p["csp"])}</td><td class="hide-sm">{"Traditional" if trad else "20x"}</td>'
             f'<td class="hide-sm">{esc(p["status"])}</td><td class="hide-sm">{esc(p["assessor"]) or "—"}</td>'
+            f'<td class="ck" data-v="{"Yes" if p["ai_tag"] else "No"}">{"✓" if p["ai_tag"] else "–"}</td>'
             f'<td class="hide-sm" data-v="{esc("|".join(p["notes"]) or "—")}">{esc("; ".join(p["notes"])) or "—"}</td></tr>')
     n_pipe, n_amb_rows = len(a["pipeline_rows"]), len(a["ambiguous"])
+    # Queue AI share: the providers' own "Artificial Intelligence (AI)" category. Shown only when most of
+    # the queue has categories, the same rule that holds back the carousel card.
+    ai_ok = a["pipeline"]["n"] and a["pipeline_tagged"] / a["pipeline"]["n"] >= .8
+    ai_big = (f'<div><span class="num">{a["pipeline_ai"]}</span><span class="lbl">tagged AI by their providers</span></div>'
+              if ai_ok else "")
+    ai_note = ('<p class="note"><b>AI</b> here is the "Artificial Intelligence (AI)" business category providers choose for '
+               'their own listing; nobody verifies it. Some AI products do not carry it, so the count may be low. '
+               'Filter the AI column in <a href="#pipeline-list">every listing in the 20x queue</a> to see them.</p>'
+               if ai_ok else "")
 
     def class_row(name, sub, st, total=False):
         share = st["share"] or 0
@@ -1836,8 +1846,10 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <div class="big">
         <div><span class="num">{a["pipeline"]["n"]}</span><span class="lbl">20x products in process</span></div>
         <div><span class="num gap">{a["pipeline"]["with"]}</span><span class="lbl">with an agency named</span></div>
+        {ai_big}
       </div>
       <p class="note">Products in Initial Implementation or In Process on the 20x track. A traditional agency-path authorization needs a sponsoring agency before it starts; a 20x one does not, and so far none in the queue has one.{amb_txt}</p>
+      {ai_note}
       {prov(a, digest, "20x products not yet certified, excluding Legacy FedRAMP Ready")}
     </section>
 
@@ -1880,9 +1892,9 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
 
     <section class="fig wide" id="pipeline-list">
       <h2>Every listing in the 20x queue</h2>
-      <p class="note">The {a["pipeline"]["n"]} listings on the 20x track that are in intake or review{f", plus the {n_amb_rows} intake listings the marketplace labels traditional with no sponsoring agency" if n_amb_rows else ""}. Newest first by the date each entered the process. Class and impact level are not set on any listing until certification, so they are left out.</p>
+      <p class="note">The {a["pipeline"]["n"]} listings on the 20x track that are in intake or review{f", plus the {n_amb_rows} intake listings the marketplace labels traditional with no sponsoring agency" if n_amb_rows else ""}. Newest first by the date each entered the process. Class and impact level are not set on any listing until certification, so they are left out. The AI column is the provider's own business category{"; the traditional-labeled listings are not in the AI count above" if n_amb_rows else ""}.</p>
       {fold(f'Show all {len(pipe_rows)} listings', f'''<div class="list tbl" data-filter><table>
-        <thead><tr><th class="n" data-sort data-sort-on="-1">Entered</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Marketplace label</th><th class="hide-sm">Status</th><th class="hide-sm">Assessor</th><th class="hide-sm">Notes</th></tr></thead>
+        <thead><tr><th class="n" data-sort data-sort-on="-1">Entered</th><th>Product</th><th class="hide-sm">Provider</th><th class="hide-sm">Marketplace label</th><th class="hide-sm">Status</th><th class="hide-sm">Assessor</th><th class="ck">AI (self-tagged)</th><th class="hide-sm">Notes</th></tr></thead>
         <tbody>{"".join(pipe_rows)}</tbody>
       </table></div>''')}
       {prov(a, digest, f"{n_pipe} listings: 20x not yet certified, excluding Legacy FedRAMP Ready, plus traditional-labeled Initial Implementation listings with no agency")}
@@ -1899,7 +1911,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
       <li><b>Traditional FedRAMP</b> is the agency and JAB authorization track. The marketplace export, and the CSV download on this page, label it "Rev5".</li>
       <li><b>Assessors</b> are the 3PAO each provider names on its listing, matched to FedRAMP's directory of recognized assessors (a copy is kept in this site's repository and compared with FedRAMP's published directory daily; last confirmed identical {fmt_date(ASSESSORS["checked"]) if ASSESSORS["checked"] else "periodically"}), with the spelling variants providers use mapped to one name. For listings still in process the named assessor is the provider's own statement.</li>
       <li><b>GRC and compliance vendors</b> are identified from a separately maintained provider classification feed (data as of {fmt_date(a["grc_date"])}), matched by provider name, and shown alongside the GRC business category providers choose for their own marketplace listings.</li>
-      <li><b>AI platforms</b> are identified from a short provider list maintained alongside the GRC feed and applied to 20x products only. The marketplace's own "Artificial Intelligence (AI)" category is not used here: several AI products, including ChatGPT and Gemini, are not tagged with it.</li>
+      <li><b>AI platforms</b> are identified from a short provider list maintained alongside the GRC feed and applied to 20x products only. The marketplace's own "Artificial Intelligence (AI)" category is not used for certified products: several AI products, including ChatGPT and Gemini, are not tagged with it. The list cannot cover the queue, which changes daily, so the queue's AI count uses the self-declared category and is marked as such; read it as a floor.</li>
       <li><b>Reclassification.</b> No 20x record in the current export carries status history from before 2025 or an agency ATO inherited from a traditional authorization. A product certified on both tracks counts separately on each; its agencies on the traditional listing count toward traditional FedRAMP. A listing that is only FedRAMP Ready on one track is not counted as a match, since Ready is not an authorization. Snapshots are kept so that a record converted in place will show up when two exports are compared.</li>
       <li><b>Track labels for new listings.</b> Listings in the Initial Implementation intake status carry a traditional or 20x track label that does not always match the program the provider is pursuing, and at least one provider is listed twice, once on each track. Certified products and agency ATOs are not affected; counts of products still in process should be read as approximate.</li>
       <li><b>Limits.</b> Withdrawn and expired products are not in the export. Class A 20x entries without a certification date are included in totals and left out of anything plotted by date.</li>
@@ -2617,8 +2629,9 @@ def render_feature(a: dict, store_path: Path | None = None, held_report: Path | 
     # 9. AI in the queue.
     if pipe["n"]:
         add("ai", share(a["pipeline_tagged"], pipe["n"]) >= .8, "business categories missing on the queue",
-            lambda: (f'{a["pipeline_ai"]} of {pipe["n"]}', "products in the 20x queue are AI", "What is coming", N,
+            lambda: (f'{a["pipeline_ai"]} of {pipe["n"]}', "20x queue listings their providers tag as AI", "What is coming", N,
                      f'Providers tag {a["pipeline_ai"]} of the {pipe["n"]} products in the 20x queue as artificial intelligence. '
+                     f'Not every AI product carries the tag, so the true number may be higher. '
                      f'The first wave of 20x was dominated by compliance tools.', "pipeline", ""))
     # 10. GRC vendors.
     add("grc", ledger and grc["n"] > 0, "ATO ledger not available",
@@ -2805,7 +2818,7 @@ def inject_feature(target: Path, html_: str) -> bool:
 
 HOME_MARKS = {k: (f"<!-- 20x-home-{k}:start (generated by scripts/fedramp/build_page.py; do not edit by hand) -->",
                   f"<!-- 20x-home-{k}:end -->") for k in ("slide", "strip")}
-HOME_TILES = ("queue", "time", "sam_20x")   # carousel cards reused on the homepage, after the adoption figure
+HOME_TILES = ("ai", "time", "sam_20x")   # carousel cards reused on the homepage, after the adoption figure
 
 
 def render_home(a: dict, store_path: Path, held_report: Path | None = None) -> dict[str, str]:
