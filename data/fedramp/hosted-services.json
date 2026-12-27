@@ -52,6 +52,7 @@
   "not_hosts": {
     "FR2634047811": "86Borders: the service list is its own internal tooling and dependencies (A-LIGN, Paramify, Atlassian), not hosted products.",
     "F1603047866": "AWS GovCloud: AWS's own services; flagged on CloudFormation's description.",
-    "AGENCYAMAZONEW": "AWS US East/West: AWS's own services; flagged on CloudFormation's description."
+    "AGENCYAMAZONEW": "AWS US East/West: AWS's own services; flagged on CloudFormation's description.",
+    "FR2707358106": "EudiaGov: the service list is its own stack, AWS GovCloud components plus FedRAMP-certified dependencies it declares as third-party resources (Elastic, GitHub, M365 GCC High, Salesforce, Tenable, Wiz), not hosted products."
   }
 }
