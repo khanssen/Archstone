@@ -183,6 +183,14 @@ def normalise(p: dict, grc: set[str], ai: set[str] | None = None) -> dict:
         "tl": (tl := timeline(p, p.get("cert_type") == "Rev5")),
         # Pilot for timing: first authorized in the pilot, whatever program it is in now.
         "pilot": p.get("cert_type") == "20x Pilot" or tl["first_track"] == "20x Pilot",
+        # Program the current certification came from. FedRAMP relabeled Persona "20x Pilot" -> "20x" on
+        # Dec 17, 2026 with no new certification: its certified date is still the pilot certification's.
+        # A listing re-certified under the 2026 program gets a new date (Perplexity) and counts as 20x.
+        "cert_program": ("20x Pilot" if p.get("cert_type") == "20x Pilot" or any(
+            e.get("cert_type") == "20x Pilot" and str(e.get("description") or "").endswith("to FedRAMP Certified")
+            and "from FedRAMP Certified" not in str(e.get("description") or "")
+            and (e.get("date") or "")[:10] == (p.get("cert_date") or "")[:10] and p.get("cert_date")
+            for e in (p.get("event_log") or [])) else (p.get("cert_type") or "")),
         "kept_agencies": list(p.get("_kept_agencies") or []),
         "first_event": min([(e.get("date") or "")[:10] for e in (p.get("event_log") or []) if e.get("date")]
                            or [(p.get("status_date") or "")[:10]]),
@@ -191,6 +199,7 @@ def normalise(p: dict, grc: set[str], ai: set[str] | None = None) -> dict:
         "legacy": list(p.get("_legacy") or []),
         "assessor": assessor,
         "assessor_kind": a_kind,
+        "assessor_kept": p.get("_assessor_kept") or "",
         "assessor_id": a_name,
         "grc": provider_key(p.get("csp") or "") in grc,
         "grc_tag": GRC_TAG in (p.get("business_categories") or []),
@@ -1429,6 +1438,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
                      f'a date stay undated.</li>')
 
     # Who assessed 20x
+    def kept_mark(r):
+        return f' <small>(last listed {fmt_date(r["assessor_kept"])})</small>' if r.get("assessor_kept") else ""
     at = a["assessors"]
     def prod_list(ps):
         return "; ".join(esc(r["csp"]) + " — " + card(r) + (' <span class="tag grc">GRC</span>' if r["grc"] else "")
@@ -1454,6 +1465,12 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     if at["other"]:
         bits = [f'{esc(k)} ({len(v)})' for k, v in sorted(at["other"].items())]
         asr_notes.append(f'Named as assessor on 20x listings but not in the FedRAMP assessor directory: {", ".join(bits)}.')
+    kp = a.get("assessors_kept") or []
+    if kp:
+        bits = [f'{esc(k["product"])} ({esc(next((r["assessor"] for r in a["tw_cert"] if r["id"] == k["id"]), ""))}, '
+                f'last listed {fmt_date(k["last"])})' for k in kp]
+        asr_notes.append(f'{words(len(kp)).capitalize()} certified {"listing keeps" if len(kp) == 1 else "listings keep"} '
+                         f'an assessor the current export no longer shows: {"; ".join(bits)}.')
     asr_note_html = "".join(f'<p class="note" style="margin-top:var(--s-3)">{t}</p>' for t in asr_notes)
     asr_basis = (f'assessor named on each 20x listing, matched to the FedRAMP assessor directory '
                  f'({ASSESSORS["count"]} recognized assessors, checked {fmt_date(ASSESSORS["checked"])})'
@@ -1482,7 +1499,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             f'<td class="hide-sm">{esc(p["cls"])}</td><td class="hide-sm">{esc(p["impact"])}</td>'
             f'<td class="n{" zero" if p["n_agencies"] == 0 else ""}">{p["n_agencies"]}</td>'
             f'<td class="hide-sm" data-v="{esc("|".join(p["agencies"]) or "—")}">{esc("; ".join(p["agencies"])) or "—"}</td>'
-            f'<td class="hide-sm">{esc(p["assessor"]) or "—"}</td></tr>')
+            f'<td class="hide-sm">{esc(p["assessor"]) or "—"}{kept_mark(p)}</td></tr>')
 
     pipe_rows = []
     for p in a["pipeline_rows"]:
@@ -1523,8 +1540,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
             f", {imp.get('Unknown', 0)} not listed" if imp.get("Unknown") else "")
 
     class_rows = "".join(class_row(c["cls"], impact_txt(c["impacts"]), c) for c in a["by_class"])
-    pil = [r for r in a["tw_cert"] if r["cert_type"] == "20x Pilot"]
-    opn = [r for r in a["tw_cert"] if r["cert_type"] != "20x Pilot"]
+    pil = [r for r in a["tw_cert"] if r["cert_program"] == "20x Pilot"]
+    opn = [r for r in a["tw_cert"] if r["cert_program"] != "20x Pilot"]
     class_rows += class_row("20x Pilot", "invitation-only, all classes", stats(pil), total=True)
     class_rows += class_row("Open 20x", "all classes", stats(opn))
     class_rows += class_row("All 20x", f'{a["tw_stats"]["n"]} certified', a["tw_stats"], total=True)
@@ -1576,16 +1593,17 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     def grc_by_type():
         order = [("Rev5", "Agency", "Traditional, agency path", "sponsored by an agency from the start"),
                  ("Rev5", "JAB", "Traditional, JAB path", "Joint Authorization Board"),
+                 ("Rev5", "Program", "Traditional, program path", "certified by the FedRAMP PMO"),
                  ("20x Pilot", "Program", "20x Pilot", "certified by the FedRAMP PMO"),
                  ("20x", "Program", "20x", "certified by the FedRAMP PMO")]
         ps_all = a["grc_by_track"]["Rev5"] + a["grc_by_track"]["20x"]
         rows_ = []
         for ctype, path, name, sub in order:
-            ps = [r for r in ps_all if r["cert_type"] == ctype and r["path"] == path]
+            ps = [r for r in ps_all if r["cert_program"] == ctype and r["path"] == path]
             if ps:
                 rows_.append((name, sub, ps, False))
         x20 = a["grc_by_track"]["20x"]
-        if len({r["cert_type"] for r in x20}) > 1:
+        if len({r["cert_program"] for r in x20}) > 1:
             rows_.append(("All 20x", "Pilot and current combined", x20, True))
         top = max(len(r[2]) for r in rows_)
         out = ""
@@ -1871,7 +1889,7 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
         <div><span class="num">{n_proc_only}</span><span class="lbl">more are named only on 20x listings still in process</span></div>
         <div><span class="num">{len(ua)}</span><span class="lbl">certified 20x products list no recognized assessor</span></div>
       </div>
-      <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. A count is the number of listings that name the firm, not a measure of quality. For listings still in process the name is the provider's own statement and can change before certification, and work a provider has not yet put on the marketplace is not counted. Hover a bar for the products. "With agency ATO" excludes the FedRAMP PMO.</p>
+      <p class="note">The assessor each provider names on its marketplace listing, matched to FedRAMP's directory of recognized assessors. A count is the number of listings that name the firm, not a measure of quality. For listings still in process the name is the provider's own statement and can change before certification, and work a provider has not yet put on the marketplace is not counted. FedRAMP's export sometimes drops the assessor from a certified listing and later restores it. A certified listing therefore keeps the last recognized 3PAO it named until the export names a different one; a blank entry, the FedRAMP PMO or placeholder text does not replace it. Hover a bar for the products. "With agency ATO" excludes the FedRAMP PMO.</p>
       <div class="legend"><span>{legend_swatch("asr-c")}Certified 20x products</span><span>{legend_swatch("asr-p")}20x listings in process</span><span>{legend_swatch("asr-none")}Certified, no recognized assessor</span></div>
       <div class="scroll">{assessor_chart(at)}</div>
       {fold("Every assessor and the products it assessed", f'''<div class="list tbl" data-filter><table>
@@ -2068,6 +2086,44 @@ def require_sponsors(raw_dir: Path, current: Path, products: list[dict], limit: 
     if len(lost) >= limit:
         sys.exit(f"build_page: {len(lost)} agency-path authorizations list no agency in this export though earlier "
                  f"exports named one (e.g. {', '.join(lost[:4])}). The export is incomplete. Not building.")
+
+
+def carry_assessors(raw_dir: Path, current: Path, products: list[dict]) -> list[dict]:
+    """A certified 20x listing keeps the last recognized 3PAO any earlier export named for it, until the
+    export names a different recognized 3PAO. A blank, the FedRAMP PMO, or placeholder text does not
+    replace it: a finished assessment doesn't un-happen because a field went empty. The export has
+    blanked assessors on certified listings without notice (Perplexity, Dec 2 and Dec 16, 2026; FedFlex
+    from Dec 11, 2026). Listings still in process are left as the export has them, since there the
+    assessor is the provider's own statement and can legitimately be dropped. Returns what was kept."""
+    def eligible(p):
+        return p.get("cert_type") != "Rev5" and str(p.get("status") or "").startswith("FedRAMP Certified")
+    need = {p["id"] for p in products if eligible(p) and classify_assessor(p.get("independent_assessor") or "")[0] != "3pao"}
+    if not need:
+        return []
+    cur_date = snapshot_date(current)
+    last: dict[str, tuple[str, str]] = {}
+    for f in sorted(raw_dir.glob("products-*.json.gz")):       # oldest to newest, so the latest wins
+        if snapshot_date(f) >= cur_date:
+            continue
+        try:
+            ps, _ = load_snapshot(f)
+        except SystemExit:
+            continue
+        for p in ps:
+            if p["id"] in need and classify_assessor(p.get("independent_assessor") or "")[0] == "3pao":
+                last[p["id"]] = (snapshot_date(f), p["independent_assessor"])
+    kept = []
+    for p in products:
+        if p["id"] in last:
+            d, raw = last[p["id"]]
+            kept.append({"id": p["id"], "product": (p.get("cso") or "").strip(), "last": d,
+                         "now": " ".join((p.get("independent_assessor") or "").split())})
+            p["independent_assessor"] = raw
+            p["_assessor_kept"] = d
+    if kept:
+        print(f"build_page: assessor blank or unrecognized on {len(kept)} certified 20x listings; kept the last "
+              f"recognized 3PAO", file=sys.stderr)
+    return kept
 
 
 def carry_impact(raw_dir: Path, current: Path, products: list[dict]) -> dict | None:
@@ -3024,6 +3080,7 @@ def main() -> None:
     carried = carry_categories(args.raw_dir, args.snapshot, products) if args.raw_dir else None
     dates_carried = carry_dates(args.raw_dir, args.snapshot, products) if args.raw_dir else None
     impact_carried = carry_impact(args.raw_dir, args.snapshot, products) if args.raw_dir else None
+    assessors_kept = carry_assessors(args.raw_dir, args.snapshot, products) if args.raw_dir else []
     require_impact(products)
     if args.raw_dir:
         require_sponsors(args.raw_dir, args.snapshot, products)
@@ -3036,6 +3093,7 @@ def main() -> None:
     a["unlisted_pilots"] = unlisted_pilots(args.old_feed_20x, products)
     a["dates_carried"] = dates_carried
     a["impact_carried"] = impact_carried
+    a["assessors_kept"] = assessors_kept
     a["gsa_pmo"] = any(GSA in (p.get("agency_authorizations") or []) and GSA in agency_skip(p) for p in products)
     a["dropped_atos"] = dropped_agency_atos(args.raw_dir, args.snapshot, products) if args.raw_dir else []
     a["grc_date"] = grc_feed.get("updated") or snap

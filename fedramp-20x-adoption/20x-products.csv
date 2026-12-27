@@ -1,7 +1,7 @@
 snapshot,id,provider,product,cert_type,status,class,impact,authorized,grc_vendor,grc_self_tagged,agency_count,agencies,assessor
 2026-12-24,FR2527955211,Flock Safety,Flock Safety Platform,20x Pilot,FedRAMP Certified,Class B,Unknown,2025-07-25,no,no,0,,Baker Tilly
 2026-12-24,FR2525556241,Vanta Inc.,Vanta - Trust Management Platform,20x Pilot,FedRAMP Certified,Class B,Unknown,2025-07-25,yes,yes,0,,Schellman
-2026-12-24,FR2529359931,Anitian,FedFlex,20x Pilot,FedRAMP Certified,Class B,Unknown,2025-08-07,yes,no,0,,
+2026-12-24,FR2529359931,Anitian,FedFlex,20x Pilot,FedRAMP Certified,Class B,Unknown,2025-08-07,yes,no,0,,A-LIGN
 2026-12-24,FR2529360449,Secureframe,Secureframe Platform,20x Pilot,FedRAMP Certified,Class C,Unknown,2025-08-07,yes,no,0,,Coalfire
 2026-12-24,FR2532557612,A-LIGN,A-SCEND,20x Pilot,FedRAMP Certified,Class B,Unknown,2025-09-17,yes,no,0,,RISCPoint
 2026-12-24,FR2533435144,Syneren Technologies Corporation,Configurable Case Management Application Platform (CMAP),20x Pilot,FedRAMP Certified,Class B,Unknown,2025-09-30,no,no,0,,Kompleye
