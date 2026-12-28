@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-24.json.gz",
+ "snapshot": "products-2026-12-28.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
@@ -79,7 +79,7 @@
     },
     {
      "id": "FR2631258135",
-     "use": "AWS US East/West — supporting services: Amazon SES (outbound transactional email and, since 2026-10-29, email received for project addresses), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and received email), SQS (received-email notifications), GuardDuty (threat detection), and Amazon Bedrock (Claude model inference entered in us-west-2, for organizations not in CUI mode only, with Bedrock's data retention set to none in us-west-2, us-east-1 and us-east-2; prompts may include customer document text). By design: A Claude call of an organization neither in CUI mode nor with US data residency goes through the model's global cross-Region inference profile, which may serve it from any AWS commercial Region. US data residency, which a Specset administrator sets for an organization, limits its calls to the United States profiles, which serve a request from us-east-1, us-east-2 or us-west-2, and CUI mode keeps an organization off this route. Wes Hather, CPO, decided on 2026-10-15 that commercial organizations' models use global endpoints while organizations in CUI mode stay in the United States, and Gordon Hempton, CEO, approved the change on 2026-10-16; he approved the US data residency setting on 2026-11-20. For an organization not in CUI mode, notification bodies may carry project content, and a submittal-review notification attaches the marked-up review PDF (on unless the project turns it off) and the review spreadsheet (off unless the project turns it on). Since 2026-10-21 05:32 UTC an organization in CUI mode receives, in place of each notification that can carry project content, a notice with a link and no project content or attachment; the link resolves only for an authenticated member of the organization. Since 2026-10-29 Amazon SES also receives email for project addresses (projects.specset.com): SES accepts the message outside the boundary, scans it, writes it to a KMS-encrypted S3 bucket in the same account and notifies an encrypted SQS queue, and the workers read the queue and the object and delete them. Project addresses are only for organizations with the project email feature and never for organizations in CUI mode; no organization has the feature as of 2026-10-30, and the bucket deletes a message after four days."
+     "use": "AWS US East/West — supporting services: Amazon SES (outbound transactional email and, since 2026-10-29, email received for project addresses), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and received email), SQS (received-email notifications), GuardDuty (threat detection), Amazon Bedrock (Claude model inference entered in us-west-2, for organizations not in CUI mode only, with Bedrock's data retention set to none in us-west-2, us-east-1 and us-east-2; prompts may include customer document text), Amazon Textract (text detection on scanned submittal pages, for organizations not in CUI mode only: one page image per call, sent inline to DetectDocumentText at Textract's FIPS endpoint in us-west-2, with no copy stored in the account), and Amazon Bedrock AgentCore Web Search (web searches and product-documentation lookups of organizations with US data residency, off until the application release that sends them there: model-generated search queries and the text a user types into a product-documentation lookup, called in us-west-2; customer documents are not sent). Since 2026-12-21 the AWS organization's AI services opt-out policy, attached to its root, opts Specset's content out of being stored or used by AWS to develop or improve its AI services, Textract included; Amazon Bedrock AgentCore is not among the services that policy lists. By design: A Claude call of an organization neither in CUI mode nor with US data residency goes through the model's global cross-Region inference profile, which may serve it from any AWS commercial Region. US data residency, which a Specset administrator sets for an organization, limits its calls to the United States profiles, which serve a request from us-east-1, us-east-2 or us-west-2, and CUI mode keeps an organization off this route. Wes Hather, CPO, decided on 2026-10-15 that commercial organizations' models use global endpoints while organizations in CUI mode stay in the United States, and Gordon Hempton, CEO, approved the change on 2026-10-16; he approved the US data residency setting on 2026-11-20. For an organization not in CUI mode, notification bodies may carry project content, and a submittal-review notification attaches the marked-up review PDF (on unless the project turns it off) and the review spreadsheet (off unless the project turns it on). Since 2026-10-21 05:32 UTC an organization in CUI mode receives, in place of each notification that can carry project content, a notice with a link and no project content or attachment; the link resolves only for an authenticated member of the organization. Since 2026-10-29 Amazon SES also receives email for project addresses (projects.specset.com): SES accepts the message outside the boundary, scans it, writes it to a KMS-encrypted S3 bucket in the same account and notifies an encrypted SQS queue, and the workers read the queue and the object and delete them. Project addresses are only for organizations with the project email feature and never for organizations in CUI mode; no organization has the feature as of 2026-10-30, and the bucket deletes a message after four days."
     },
     {
      "id": "FR2632731472",
@@ -116,10 +116,6 @@
     {
      "id": "FR2631654537",
      "use": "Amazon Web Services (AWS US East/West). Primary cloud infrastructure provider hosting the Wisedocs Platform."
-    },
-    {
-     "id": "FR2701557044",
-     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused."
     },
     {
      "id": "FR2701557044",
@@ -19731,7 +19727,7 @@
    "used_by": [
     {
      "id": "FR2631258135",
-     "use": "Perplexity Enterprise and API Platform (FedRAMP Certified, Class C) — web search for AI features of organizations neither in CUI mode nor with US data residency. Receives model-generated search queries and the text a user types into a product-documentation lookup; customer documents are not sent. By design: Web searches and web-grounded product-documentation lookups of an organization neither in CUI mode nor with US data residency are answered by Perplexity's Agent API, which keeps responses server-side; no zero-data-retention agreement is in place, so personal information in those queries is kept until 30 days after the service ends. US data residency, which a Specset administrator sets for an organization, turns its web search and web-grounded product-documentation lookups off, and CUI mode sends them to Vertex AI Web Grounding for Enterprise, requested through the Assured Workloads project, instead. Gordon Hempton, CEO, decided on 2026-12-04."
+     "use": "Perplexity Enterprise and API Platform (FedRAMP Certified, Class C) — web search for AI features of organizations neither in CUI mode nor with US data residency. Receives model-generated search queries and the text a user types into a product-documentation lookup; customer documents are not sent. By design: Web searches and web-grounded product-documentation lookups of an organization neither in CUI mode nor with US data residency are answered by Perplexity's Agent API, which keeps responses server-side; no zero-data-retention agreement is in place, so personal information in those queries is kept until 30 days after the service ends. US data residency, which a Specset administrator sets for an organization, turns its web search and web-grounded product-documentation lookups off until the application release that sends them to Amazon Bedrock AgentCore Web Search (under AWS US East/West), and CUI mode sends them to Vertex AI Web Grounding for Enterprise, requested through the Assured Workloads project, instead. Gordon Hempton, CEO, decided on 2026-12-04."
     }
    ],
    "hosts": [],
@@ -21106,7 +21102,7 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "AWS US East/West — supporting services: Amazon SES (outbound transactional email and, since 2026-10-29, email received for project addresses), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and received email), SQS (received-email notifications), GuardDuty (threat detection), and Amazon Bedrock (Claude model inference entered in us-west-2, for organizations not in CUI mode only, with Bedrock's data retention set to none in us-west-2, us-east-1 and us-east-2; prompts may include customer document text). By design: A Claude call of an organization neither in CUI mode nor with US data residency goes through the model's global cross-Region inference profile, which may serve it from any AWS commercial Region. US data residency, which a Specset administrator sets for an organization, limits its calls to the United States profiles, which serve a request from us-east-1, us-east-2 or us-west-2, and CUI mode keeps an organization off this route. Wes Hather, CPO, decided on 2026-10-15 that commercial organizations' models use global endpoints while organizations in CUI mode stay in the United States, and Gordon Hempton, CEO, approved the change on 2026-10-16; he approved the US data residency setting on 2026-11-20. For an organization not in CUI mode, notification bodies may carry project content, and a submittal-review notification attaches the marked-up review PDF (on unless the project turns it off) and the review spreadsheet (off unless the project turns it on). Since 2026-10-21 05:32 UTC an organization in CUI mode receives, in place of each notification that can carry project content, a notice with a link and no project content or attachment; the link resolves only for an authenticated member of the organization. Since 2026-10-29 Amazon SES also receives email for project addresses (projects.specset.com): SES accepts the message outside the boundary, scans it, writes it to a KMS-encrypted S3 bucket in the same account and notifies an encrypted SQS queue, and the workers read the queue and the object and delete them. Project addresses are only for organizations with the project email feature and never for organizations in CUI mode; no organization has the feature as of 2026-10-30, and the bucket deletes a message after four days.",
+     "use": "AWS US East/West — supporting services: Amazon SES (outbound transactional email and, since 2026-10-29, email received for project addresses), Route 53 (DNS), S3 (CI build cache, CloudTrail audit logs, and received email), SQS (received-email notifications), GuardDuty (threat detection), Amazon Bedrock (Claude model inference entered in us-west-2, for organizations not in CUI mode only, with Bedrock's data retention set to none in us-west-2, us-east-1 and us-east-2; prompts may include customer document text), Amazon Textract (text detection on scanned submittal pages, for organizations not in CUI mode only: one page image per call, sent inline to DetectDocumentText at Textract's FIPS endpoint in us-west-2, with no copy stored in the account), and Amazon Bedrock AgentCore Web Search (web searches and product-documentation lookups of organizations with US data residency, off until the application release that sends them there: model-generated search queries and the text a user types into a product-documentation lookup, called in us-west-2; customer documents are not sent). Since 2026-12-21 the AWS organization's AI services opt-out policy, attached to its root, opts Specset's content out of being stored or used by AWS to develop or improve its AI services, Textract included; Amazon Bedrock AgentCore is not among the services that policy lists. By design: A Claude call of an organization neither in CUI mode nor with US data residency goes through the model's global cross-Region inference profile, which may serve it from any AWS commercial Region. US data residency, which a Specset administrator sets for an organization, limits its calls to the United States profiles, which serve a request from us-east-1, us-east-2 or us-west-2, and CUI mode keeps an organization off this route. Wes Hather, CPO, decided on 2026-10-15 that commercial organizations' models use global endpoints while organizations in CUI mode stay in the United States, and Gordon Hempton, CEO, approved the change on 2026-10-16; he approved the US data residency setting on 2026-11-20. For an organization not in CUI mode, notification bodies may carry project content, and a submittal-review notification attaches the marked-up review PDF (on unless the project turns it off) and the review spreadsheet (off unless the project turns it on). Since 2026-10-21 05:32 UTC an organization in CUI mode receives, in place of each notification that can carry project content, a notice with a link and no project content or attachment; the link resolves only for an authenticated member of the organization. Since 2026-10-29 Amazon SES also receives email for project addresses (projects.specset.com): SES accepts the message outside the boundary, scans it, writes it to a KMS-encrypted S3 bucket in the same account and notifies an encrypted SQS queue, and the workers read the queue and the object and delete them. Project addresses are only for organizations with the project email feature and never for organizations in CUI mode; no organization has the feature as of 2026-10-30, and the bucket deletes a message after four days.",
      "resolved": "id",
      "listed": true
     },
@@ -21146,7 +21142,7 @@
      "id": "FR2604643715",
      "as_declared": "FR2604643715",
      "certified": true,
-     "use": "Perplexity Enterprise and API Platform (FedRAMP Certified, Class C) — web search for AI features of organizations neither in CUI mode nor with US data residency. Receives model-generated search queries and the text a user types into a product-documentation lookup; customer documents are not sent. By design: Web searches and web-grounded product-documentation lookups of an organization neither in CUI mode nor with US data residency are answered by Perplexity's Agent API, which keeps responses server-side; no zero-data-retention agreement is in place, so personal information in those queries is kept until 30 days after the service ends. US data residency, which a Specset administrator sets for an organization, turns its web search and web-grounded product-documentation lookups off, and CUI mode sends them to Vertex AI Web Grounding for Enterprise, requested through the Assured Workloads project, instead. Gordon Hempton, CEO, decided on 2026-12-04.",
+     "use": "Perplexity Enterprise and API Platform (FedRAMP Certified, Class C) — web search for AI features of organizations neither in CUI mode nor with US data residency. Receives model-generated search queries and the text a user types into a product-documentation lookup; customer documents are not sent. By design: Web searches and web-grounded product-documentation lookups of an organization neither in CUI mode nor with US data residency are answered by Perplexity's Agent API, which keeps responses server-side; no zero-data-retention agreement is in place, so personal information in those queries is kept until 30 days after the service ends. US data residency, which a Specset administrator sets for an organization, turns its web search and web-grounded product-documentation lookups off until the application release that sends them to Amazon Bedrock AgentCore Web Search (under AWS US East/West), and CUI mode sends them to Vertex AI Web Grounding for Enterprise, requested through the Assured Workloads project, instead. Gordon Hempton, CEO, decided on 2026-12-04.",
      "resolved": "id",
      "listed": true
     },
@@ -21155,7 +21151,7 @@
      "as_declared": "Intercom",
      "provider": "Intercom, Inc.",
      "certified": false,
-     "use": "In-app customer support chat for organizations neither in CUI mode nor with US data residency. Processes customer user contact details, support conversation content and the address and title of the page the messenger is open on; no project documents. The messenger never loads for an organization in CUI mode or with US data residency, and those organizations' memberships are never shared with Intercom."
+     "use": "Earlier customer support conversations. Until 2026-12-24 Intercom was the in-app support chat for organizations neither in CUI mode nor with US data residency. Since then the application provides that chat itself and stores its messages inside the boundary, and it no longer loads Intercom's messenger or shares user details with Intercom for any organization. Intercom still holds the earlier conversations, including the screenshots customers attached, with customer users' contact details and the address and title of the page the messenger was open on. It also receives the replies customers send to its emails, which Specset staff read and answer there. Specset sends it no project documents."
     },
     {
      "id": null,
@@ -21177,6 +21173,20 @@
      "provider": "US National Oceanic and Atmospheric Administration (federal agency)",
      "certified": false,
      "use": "Public weather and tide data for project daily logs. Receives a project site's latitude and longitude only; forecasts and tide data are returned to the daily log. Nothing is stored at the service. A US federal government data service, not a cloud service offering."
+    },
+    {
+     "id": null,
+     "as_declared": "USGS The National Map imagery services",
+     "provider": "US Geological Survey (federal agency)",
+     "certified": false,
+     "use": "Public aerial photographs of a site, for agents with the code sandbox. Receives the corners of the area, the image size and Specset's contact address only. Not used for organizations in CUI mode or with US data residency. A US federal government data service, not a cloud service offering."
+    },
+    {
+     "id": null,
+     "as_declared": "Google Maps Platform Map Tiles API",
+     "provider": "Google LLC",
+     "certified": false,
+     "use": "Satellite imagery under a site's 3D models, shown in the viewer only. Off until an organization allows it, someone who manages the project turns it on for that site, and the viewer agrees. Google receives the area shown, zoom and tile coordinates, and may keep and use them under its terms; it receives no user, project, model or document. Not used for organizations in CUI mode or with US data residency, or for projects with a contract or task order number."
     },
     {
      "id": null,
@@ -23393,14 +23403,6 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "AI model provider: answers the pipeline's AI steps with Anthropic Claude models served by Amazon Bedrock. Customer source code and extracted business rules are sent to Amazon Bedrock inside the AWS environment over an encrypted connection; model calls to any other address are refused.",
-     "resolved": "id",
-     "listed": true
-    },
-    {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
-     "certified": true,
      "use": "Stores the platform's signed container images",
      "resolved": "id",
      "listed": true
@@ -23420,6 +23422,13 @@
      "use": "Stores encrypted backups",
      "resolved": "id",
      "listed": true
+    },
+    {
+     "id": null,
+     "as_declared": "Anthropic API",
+     "provider": "Anthropic",
+     "certified": false,
+     "use": "AI model provider: answers the pipeline's AI steps. Customer source code and extracted business rules are sent to the API over an encrypted connection to a restricted list of allowed addresses. This service is not FedRAMP-authorized."
     },
     {
      "id": null,
