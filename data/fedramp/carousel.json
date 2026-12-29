@@ -169,13 +169,13 @@
    "src": "FedRAMP Marketplace export"
   },
   "sam_20x": {
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-28",
    "slide": [
-    "0 of 60",
+    "0 of 61",
     "SAM.gov opportunities citing FedRAMP mention 20x",
     "What buyers ask for",
     "gap",
-    "Since Aug 31, 2026, when 20x became obtainable at Moderate, 60 contract opportunities on SAM.gov cited FedRAMP in the notice text. None mentioned 20x.",
+    "Since Aug 31, 2026, when 20x became obtainable at Moderate, 61 contract opportunities on SAM.gov cited FedRAMP in the notice text. None mentioned 20x.",
     "since-20x",
     ""
    ],
@@ -183,13 +183,13 @@
    "src": "SAM.gov Contract Opportunities"
   },
   "sam_level": {
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-28",
    "slide": [
-    "18 of 60",
+    "18 of 61",
     "name a FedRAMP impact level",
     "How buyers word it",
     "",
-    "Of the 60 SAM.gov opportunities citing FedRAMP in the notice text since Aug 31, 2026, 18 named an impact level, most often Moderate. The other 42 asked for FedRAMP without saying which.",
+    "Of the 61 SAM.gov opportunities citing FedRAMP in the notice text since Aug 31, 2026, 18 named an impact level, most often Moderate. The other 43 asked for FedRAMP without saying which.",
     "since-20x",
     ""
    ],
