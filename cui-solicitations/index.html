@@ -465,8 +465,7 @@ footer a{color:var(--ink-soft)}
     (data.periods||[]).slice(1).forEach((p,pi)=>{const mi=months.indexOf(p.start.slice(0,7));if(mi<0)return;
       const dim=new Date(Date.UTC(+p.start.slice(0,4),+p.start.slice(5,7),0)).getUTCDate();
       const lx=pl+mi*bw+bw*(+p.start.slice(8,10)-1)/dim;
-      s+=`<line x1="${lx}" x2="${lx}" y1="4" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="3 3"><title>${esc(fmt(p.start))}: ${esc(p.label)}</title></line>`+
-        `<text x="${lx-4}" y="${12+pi*13}" text-anchor="end" style="fill:var(--ink)">${esc(p.label)}</text>`});
+      s+=`<line x1="${lx}" x2="${lx}" y1="4" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="3 3"><title>${esc(fmt(p.start))}: ${esc(p.label)}</title></line>`});
     document.getElementById("chart").innerHTML=s+"</svg>";
     document.getElementById("legend").innerHTML=bs.map(b=>`<span><i class="sw" style="background:${COLORS[b]}"></i>${esc(b)}</span>`).join("");
   }
