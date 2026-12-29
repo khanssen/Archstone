@@ -1,6 +1,6 @@
 name: SAM.gov CUI solicitations page
 # Copies the SAM.gov tracker's CUI data (khanssen/sam-fedramp-tracker docs/cui.json, refreshed Mondays) into
-# /cui-solicitations/, rebuilds the page in the site's layout, and redeploys. Same checks as the FedRAMP
+# /cui-solicitations/, rebuilds the page in the site's layout, refreshes the figures on nist-800-171.html, and redeploys. Same checks as the FedRAMP
 # solicitations page; it runs on its own so a problem with one page never holds up the other.
 
 on:
@@ -36,12 +36,12 @@ jobs:
             https://raw.githubusercontent.com/khanssen/sam-fedramp-tracker/main/docs/cui.json
 
       - name: Build the page
-        run: python scripts/sam/build_sam_page.py --page cui --data "$RUNNER_TEMP/cui.json" --nav-source index.html --out cui-solicitations
+        run: python scripts/sam/build_sam_page.py --page cui --data "$RUNNER_TEMP/cui.json" --nav-source index.html --out cui-solicitations --embed nist-800-171.html
 
       - name: Commit if changed
         id: commit
         run: |
-          git add cui-solicitations   # staged first, so the first build of a new folder counts as a change
+          git add cui-solicitations nist-800-171.html   # staged first, so the first build of a new folder counts as a change
           if git diff --cached --quiet; then
             echo "No change."; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
