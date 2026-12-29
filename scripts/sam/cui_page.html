@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CUI and NIST SP 800-171 in SAM.gov solicitations | Archstone Security</title>
+<meta name="description" content="Which federal contract notices on SAM.gov name CUI, the GSA CUI guide and NIST SP 800-171, and which revision they ask for. Updated weekly.">
+<link rel="canonical" href="%%SITE%%/cui-solicitations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archstone Security">
+<meta property="og:title" content="CUI and NIST SP 800-171 in SAM.gov solicitations">
+<meta property="og:description" content="Which revision of NIST SP 800-171 federal solicitations ask for, civilian and defense. Updated weekly.">
+<meta property="og:url" content="%%SITE%%/cui-solicitations/">
+<meta name="data-generated" content="%%GENERATED%%">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="preload" href="/font/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<style>%%BASECSS%%
+%%SAMCSS%%
+@media (min-width:761px){.sam #kpis{grid-template-columns:repeat(3,1fr)}}</style>
+</head>
+<body>
+%%NAV%%
+<main class="wrap sam">
+  <p class="eyebrow">Archstone Security · Research · NIST SP 800-171</p>
+  <h1>CUI in SAM.gov solicitations</h1>
+  <p class="sub">Which revision of NIST SP 800-171 federal contract notices ask for, and which notices mention CUI without naming a standard. Covers notices posted since <span id="start"></span>, when GSA moved its CUI guide to Revision 3. Updated weekly. <span id="gen"></span></p>
+  <p class="xlink">Related: <a href="/nist-800-171.html">where the 800-171 requirement comes from</a> and <a href="/fedramp-solicitations/">FedRAMP in SAM.gov solicitations</a>.</p>
+
+  <section class="panel window" id="rev3">
+    <p class="eyebrow2">Revision 3</p>
+    <h2>Who is asking for 800-171 Revision 3</h2>
+    <p class="tags" style="margin-top:-6px">DoD holds its contractors to Revision 2 by class deviation. GSA's <a href="https://www.gsa.gov/system/files/Protecting-Controlled-Unclassified-Information-%28CUI%29-in-Nonfederal-Systems-and-Organizations-Process-%5BCIO-IT-Security-21-112-Rev-1%5D.pdf" target="_blank" rel="noopener">CUI guide</a> (CIO-IT Security-21-112, Revision 1) uses Revision 3, and the <a href="https://www.federalregister.gov/citation/91-FR-37550" target="_blank" rel="noopener">proposed FAR CUI rule</a> would apply Revision 3 government-wide. The FAR rule is not final.</p>
+    <p class="lede" id="lede"></p>
+    <div class="kpis in" id="kpis"></div>
+    <h3 style="font-size:14px;margin:0 0 8px">Every opportunity naming Revision 3 or the GSA guide</h3>
+    <div class="tablewrap" id="r3table"></div>
+    <div class="pager" id="r3pager"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Civilian and defense</h2>
+    <p class="tags" style="margin-top:-6px">Each opportunity counts once, under the strongest language any of its notices used.</p>
+    <div class="tablewrap" id="split"></div>
+  </section>
+
+  <section class="panel">
+    <h2>New in the last 7 days</h2>
+    <p class="tags" style="margin-top:-6px">Opportunities that name a standard or guide. Notices that only mention CUI are in the full list below.</p>
+    <div class="tablewrap" id="newtable"></div>
+    <div class="pager" id="newpager"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Open now</h2>
+    <p class="tags" style="margin-top:-6px">Opportunities that name a standard or guide, have no award on SAM.gov, and whose response deadline hasn't passed (based on today's date in your browser).</p>
+    <div class="tablewrap" id="opentable"></div>
+    <div class="pager" id="openpager"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Opportunities per month, by strongest language</h2>
+    <p class="tags" style="margin-top:-6px">Counted by first posted date. The dashed line marks the proposed FAR CUI rule, June 23, 2026.</p>
+    <label class="tags"><input type="checkbox" id="showCui"> include “CUI, no standard named”</label>
+    <div class="chart" id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Explore all opportunities</h2>
+    <div class="controls">
+      <input type="search" id="q" aria-label="Search all opportunities" placeholder="Search title, agency, solicitation #, awardee…" size="34">
+      <select id="fSide" aria-label="Civilian or defense"><option value="">Civilian and defense</option><option value="c">Civilian only</option><option value="d">Defense only</option></select>
+      <label><input type="checkbox" id="fCmmc"> mentions CMMC</label>
+      <label><input type="checkbox" id="fAward"> awarded</label>
+    </div>
+    <div class="tablewrap" id="alltable"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <footer class="panel">
+    <h2>How this works</h2>
+    <ul>
+      <li>Source: SAM.gov's public Contract Opportunities bulk data (current file plus fiscal-year archives), downloaded weekly. <a href="data.json">data.json</a> · <a href="https://github.com/khanssen/sam-fedramp-tracker/blob/main/data/cui_notices.csv">cui_notices.csv</a> · <a href="https://github.com/khanssen/sam-fedramp-tracker">source and method</a></li>
+      <li>Only the notice <b>title and description text</b> are searched. Requirements that appear only in attachments (PWS, SOW, RFP PDFs) or in clauses incorporated by reference are not captured, so counts are a floor.</li>
+      <li>A revision is counted only when the notice attaches it to 800-171 itself. If a notice says “800-171” and gives a revision for something else, such as a drawing, it is listed as no revision stated. No revision stated does not mean Revision 2 or Revision 3; the notice didn't say.</li>
+      <li>Each opportunity gets its strongest category: GSA CUI guide &gt; 800-171 Rev 3 &gt; 800-171, other revision &gt; 800-171, no revision stated &gt; 800-172 only &gt; GSA IT security guide (CIO-IT Security-09-48) only &gt; CUI, no standard named. The first category means the notice names CIO-IT Security-21-112, whether or not it says which revision of the guide.</li>
+      <li>Amendments and reposts are grouped into one opportunity by solicitation number and agency. Defense means the notice's department is the Department of Defense; everything else is civilian.</li>
+      <li>Classification is keyword-based. Always check the notice on SAM.gov.</li>
+      <li>Code: MIT. Data: public domain (U.S. government works; added classifications CC0). Not affiliated with GSA, NIST or SAM.gov.</li>
+    </ul>
+  </footer>
+</main>
+<script>
+(async function(){
+  const C=["#c2255c","#33586e","#b7791f","#6f93a8","#8a5aa8","#2b8a6e","#dcd8cc"];
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pill=b=>`<span class="pill" style="background:${COLORS[b]};${b===B[6]?"color:var(--ink)":""}">${esc(b)}</span>`;
+  const ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, sg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+
+  const data=await (await fetch("data.json",{cache:"no-cache"})).json();
+  const B=data.buckets, COLORS=Object.fromEntries(B.map((b,i)=>[b,C[i]])), NAMED=b=>b!==B[6], rank=Object.fromEntries(B.map((b,i)=>[b,i]));
+  const notices=data.rows.map(r=>Object.fromEntries(data.fields.map((f,i)=>[f,r[i]])));
+  document.getElementById("gen").textContent="Data generated "+data.generated.replace("T"," ").replace("+00:00"," UTC")+".";
+
+  const fmt=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  document.getElementById("start").textContent=fmt(data.startDate);
+
+  const today=new Date().toISOString().slice(0,10);
+  const OPEN=new Set(["solicitation","combined synopsis/solicitation","presolicitation","sources sought","special notice"]);
+  // group notices into opportunities; bucket = strongest language among the notices given
+  function group(list){
+    const opps=new Map();
+    for(const n of list){
+      let o=opps.get(n.OpportunityKey);
+      if(!o){o={key:n.OpportunityKey,notices:[],bucket:n.Bucket,first:n.PostedDate,latest:n};opps.set(n.OpportunityKey,o)}
+      o.notices.push(n);
+      if(rank[n.Bucket]<rank[o.bucket])o.bucket=n.Bucket;
+      if(n.PostedDate<o.first)o.first=n.PostedDate;
+      if(n.PostedDate>=o.latest.PostedDate)o.latest=n;
+    }
+    for(const o of opps.values()){
+      const u=f=>[...new Set(o.notices.flatMap(n=>(n[f]||"").split(";").filter(Boolean)))].sort();
+      o.revs=u("Revisions");o.cmmc=o.notices.some(n=>n.CMMC==="Y");o.civ=o.latest.Civilian==="Y";
+      const aw=o.notices.find(n=>n.Awardee);o.awardee=aw?aw.Awardee:"";o.amount=aw?aw.AwardAmount:"";
+      o.due=o.latest.ResponseDeadLine||"";
+      o.snip=(o.notices.find(n=>n.Bucket===o.bucket)||o.latest).Snippet;
+      o.r3=o.revs.includes("3")||o.bucket===B[0];
+      o.open=!o.awardee&&o.due>=today&&o.latest.Active!=="No"&&OPEN.has((o.latest.Type||"").toLowerCase());
+    }
+    return [...opps.values()].sort((a,b)=>b.latest.PostedDate.localeCompare(a.latest.PostedDate));
+  }
+  const all=group(notices), named=all.filter(o=>NAMED(o.bucket));
+  const genDay=data.generated.slice(0,10);
+  const kpiHTML=kp=>kp.map(([v,l])=>`<div class="kpi"><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join("");
+
+  const N=(f,os=all)=>os.filter(f).length;
+  const rev=x=>o=>o.revs.includes(x), r3=all.filter(o=>o.r3);
+  const lastPosted=notices.reduce((m,n)=>n.PostedDate>m?n.PostedDate:m,"");
+  const w=(n,one,many)=>`<b>${n.toLocaleString()}</b> ${n===1?one:many}`;
+  document.getElementById("lede").innerHTML=`From ${esc(fmt(data.startDate))} to ${esc(fmt(lastPosted))}, ${w(N(rev("3")),"opportunity named","opportunities named")} 800-171 Revision 3 (${N(o=>rev("3")(o)&&o.civ).toLocaleString()} civilian, ${N(o=>rev("3")(o)&&!o.civ).toLocaleString()} defense) and ${w(N(o=>o.bucket===B[0]),"named","named")} the GSA CUI guide. ${w(N(rev("2")),"named","named")} Revision 2.`;
+  document.getElementById("kpis").innerHTML=kpiHTML([[N(rev("3")),"name 800-171 Rev 3"],[N(o=>o.bucket===B[0]),"name the GSA CUI guide"],
+    [N(rev("2")),"name 800-171 Rev 2"],[N(o=>o.bucket===B[3]),"name 800-171 with no revision"],[N(o=>o.bucket===B[6]),"mention CUI, name no standard"],[N(o=>o.r3&&o.open),"Rev 3 or GSA guide, open now"]]);
+  const cnt=(b,f)=>N(o=>o.bucket===b&&f(o)), cv=o=>o.civ, df=o=>!o.civ;
+  document.getElementById("split").innerHTML=`<table><thead><tr><th>Strongest language</th><th class="r">Civilian</th><th class="r">Defense</th><th class="r">All</th><th class="r">Open now</th><th class="r">Awarded</th></tr></thead><tbody>`+
+    B.map(b=>`<tr><td>${pill(b)}</td>${[cv,df,()=>true,o=>o.open,o=>o.awardee].map(f=>`<td class="n r">${cnt(b,f).toLocaleString()}</td>`).join("")}</tr>`).join("")+
+    `<tr style="font-weight:600"><td>Total</td>${[cv,df,()=>true,o=>o.open,o=>o.awardee].map(f=>`<td class="n r">${N(f).toLocaleString()}</td>`).join("")}</tr></tbody></table>`;
+
+  // chart
+  const showCui=document.getElementById("showCui");showCui.checked=sg("showCui")==="1";
+  function drawChart(){
+    const bs=B.filter(b=>showCui.checked||NAMED(b));
+    const months=[];let d=new Date(data.startDate.slice(0,7)+"-01T00:00:00Z");const end=new Date(today.slice(0,7)+"-01T00:00:00Z");
+    while(d<=end){months.push(d.toISOString().slice(0,7));d.setUTCMonth(d.getUTCMonth()+1)}
+    const c=Object.fromEntries(months.map(m=>[m,Object.fromEntries(bs.map(b=>[b,0]))]));
+    for(const o of all){const m=o.first.slice(0,7);if(c[m]&&c[m][o.bucket]!==undefined)c[m][o.bucket]++}
+    const max=Math.max(1,...months.map(m=>bs.reduce((s,b)=>s+c[m][b],0)));
+    const W=Math.max(640,months.length*44),H=260,pl=34,pb=26,bw=(W-pl)/months.length;
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${Math.min(W,640)}px" role="img" aria-label="Monthly opportunities by category">`;
+    const step=Math.pow(10,Math.floor(Math.log10(max)));const tick=max/step>5?step*2:step;
+    for(let t=0;t<=max;t+=tick){const y=H-pb-(H-pb-10)*t/max;s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${t}</text>`}
+    months.forEach((m,i)=>{let y=H-pb;const x=pl+i*bw+bw*.15;
+      for(const b of bs){const v=c[m][b];if(!v)continue;const h=(H-pb-10)*v/max;y-=h;s+=`<rect x="${x}" y="${y}" width="${bw*.7}" height="${h}" fill="${COLORS[b]}"><title>${m} · ${b}: ${v}</title></rect>`}
+      if(i%2===0||months.length<14)s+=`<text x="${x+bw*.35}" y="${H-8}" text-anchor="middle">${m.slice(2).replace("-","/")}</text>`});
+    // milestone lines, placed proportionally within their month
+    (data.periods||[]).slice(1).forEach((p,pi)=>{const mi=months.indexOf(p.start.slice(0,7));if(mi<0)return;
+      const dim=new Date(Date.UTC(+p.start.slice(0,4),+p.start.slice(5,7),0)).getUTCDate();
+      const lx=pl+mi*bw+bw*(+p.start.slice(8,10)-1)/dim;
+      s+=`<line x1="${lx}" x2="${lx}" y1="4" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="3 3"><title>${esc(fmt(p.start))}: ${esc(p.label)}</title></line>`+
+        `<text x="${lx-4}" y="${12+pi*13}" text-anchor="end" style="fill:var(--ink)">${esc(p.label)}</text>`});
+    document.getElementById("chart").innerHTML=s+"</svg>";
+    document.getElementById("legend").innerHTML=bs.map(b=>`<span><i class="sw" style="background:${COLORS[b]}"></i>${esc(b)}</span>`).join("");
+  }
+  showCui.onchange=()=>{ss("showCui",showCui.checked?"1":"0");drawChart()};drawChart();
+
+  const money=a=>{const n=Number(String(a).replace(/[$,]/g,""));return n?" · $"+Math.round(n).toLocaleString("en-US"):""};
+  const tags=o=>[o.revs.length?"800-171 Rev "+o.revs.join(", "):"",o.cmmc?"CMMC":"",o.awardee?"Awarded: "+o.awardee+money(o.amount):""].filter(Boolean).join(" · ");
+  // A table of opportunities with a filter under each column header. The header (and its filters) is drawn
+  // once, so typing in a filter keeps focus; only the body and pager redraw. set(rows) swaps the base rows.
+  const COLS=[["cat","Category"],["opp","Opportunity"],["agency","Agency"],["type","Type"],["posted","Posted"],["due","Due"]];
+  const colVal={cat:o=>o.bucket,agency:o=>o.latest.Agency||"",type:o=>o.latest.Type||"",
+    opp:o=>[o.latest.Title,o.latest.SolNumber,tags(o),o.snip].join(" "),posted:o=>o.latest.PostedDate,due:o=>o.due||""};
+  const SELECT=new Set(["cat","agency","type"]);
+  let ftN=0;
+  function ftable(el,pager,{snip=false,ps=0,options=null}={}){
+    if(typeof el==="string")el=document.getElementById(el);
+    if(typeof pager==="string")pager=document.getElementById(pager);
+    const f=Object.fromEntries(COLS.map(([k])=>[k,""])),uid="ft"+(ftN++);
+    let base=[],page=0,built=false;
+    const opts=rows=>({cat:B.filter(b=>rows.some(o=>o.bucket===b)),
+      agency:[...new Set(rows.map(colVal.agency))].filter(Boolean).sort(),type:[...new Set(rows.map(colVal.type))].filter(Boolean).sort()});
+    function build(){
+      const o=opts(options||base);
+      el.innerHTML=`<table><thead><tr>${COLS.map(([,l])=>`<th>${l}</th>`).join("")}</tr><tr class="filters">`+
+        COLS.map(([k,l])=>`<th>${SELECT.has(k)
+          ?`<select data-k="${k}" aria-label="Filter ${l}"><option value="">All</option>${o[k].map(v=>`<option>${esc(v)}</option>`).join("")}</select>`
+          :`<input type="search" data-k="${k}" aria-label="Filter ${l}" placeholder="${k==="opp"?"Title, sol #, text…":"yyyy-mm"}" ${k==="opp"?"":'size="8"'}>`}</th>`).join("")+
+        `</tr></thead><tbody></tbody></table>`;
+      el.querySelectorAll("[data-k]").forEach(c=>c.addEventListener("input",()=>{f[c.dataset.k]=c.value.trim().toLowerCase();page=0;draw()}));
+      built=true;
+    }
+    function draw(){
+      const rows=base.filter(o=>COLS.every(([k])=>!f[k]||(SELECT.has(k)?colVal[k](o).toLowerCase()===f[k]:colVal[k](o).toLowerCase().includes(f[k]))));
+      const pages=ps?Math.max(1,Math.ceil(rows.length/ps)):1;page=Math.min(page,pages-1);
+      const shown=ps?rows.slice(page*ps,page*ps+ps):rows;
+      el.querySelector("tbody").innerHTML=shown.length?shown.map(o=>`<tr><td>${pill(o.bucket)}</td><td><a href="https://sam.gov/opp/${esc(o.latest.NoticeId)}/view" target="_blank" rel="noopener">${esc(o.latest.Title)}</a>
+      <div class="tags">${esc(o.latest.SolNumber)}${o.notices.length>1?` · ${o.notices.length} notices`:""}${tags(o)?" · "+esc(tags(o)):""}</div>
+      ${snip&&o.snip?`<div class="snip">…${esc(o.snip)}…</div>`:""}</td>
+      <td>${esc(o.latest.Agency)}${o.latest.SubTier&&o.latest.SubTier!==o.latest.Agency?`<div class="tags">${esc(o.latest.SubTier)}</div>`:""}</td><td>${esc(o.latest.Type)}</td><td class="n">${o.latest.PostedDate}</td><td class="n">${o.due||"—"}</td></tr>`).join("")
+        :`<tr><td colspan="6" class="empty">No opportunities match these filters.</td></tr>`;
+      if(!pager)return;
+      const active=COLS.some(([k])=>f[k]);
+      pager.innerHTML=(rows.length!==base.length||pages>1?`${rows.length.toLocaleString()}${rows.length!==base.length?" of "+base.length.toLocaleString():""} opportunities`:"")+
+        (pages>1?` · page ${page+1} of ${pages} <button data-p="-1" ${page?"":"disabled"}>Prev</button><button data-p="1" ${page<pages-1?"":"disabled"}>Next</button>`:"")+
+        (active?` <button data-clear>Clear filters</button>`:"");
+      pager.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{page+=+b.dataset.p;draw()});
+      const c=pager.querySelector("[data-clear]");if(c)c.onclick=()=>{el.querySelectorAll("[data-k]").forEach(x=>x.value="");COLS.forEach(([k])=>f[k]="");page=0;draw()};
+    }
+    return {set(rows,{reset=false}={}){
+      base=rows;if(reset)page=0;
+      if(!base.length&&!options){el.innerHTML=`<p class="empty">Nothing here.</p>`;built=false;if(pager)pager.innerHTML="";return}
+      if(!built)build();draw()}};
+  }
+  const wk=new Date(new Date(genDay+"T00:00:00Z")-7*864e5).toISOString().slice(0,10);
+  ftable("r3table","r3pager",{snip:true,ps:25}).set(r3.slice().sort((a,b)=>b.open-a.open||b.latest.PostedDate.localeCompare(a.latest.PostedDate)));
+  ftable("newtable","newpager",{snip:true,ps:25}).set(named.filter(o=>o.latest.PostedDate>=wk).sort((a,b)=>rank[a.bucket]-rank[b.bucket]));
+  ftable("opentable","openpager",{ps:25}).set(named.filter(o=>o.open).sort((a,b)=>rank[a.bucket]-rank[b.bucket]||a.due.localeCompare(b.due)));
+
+  // explorer
+  const $=id=>document.getElementById(id);
+  const allT=ftable("alltable","pager",{snip:true,ps:50,options:all});
+  function render(){
+    const q=$("q").value.trim().toLowerCase(),side=$("fSide").value,cm=$("fCmmc").checked,aw=$("fAward").checked;
+    allT.set(all.filter(o=>(!side||o.civ===(side==="c"))&&(!cm||o.cmmc)&&(!aw||o.awardee)&&
+      (!q||[o.latest.Title,o.latest.Agency,o.latest.SubTier,o.latest.SolNumber,o.awardee,o.snip].join(" ").toLowerCase().includes(q))),{reset:true});
+  }
+  ["q","fSide","fCmmc","fAward"].forEach(id=>$(id).addEventListener("input",render));
+  render();
+})().catch(e=>{const p=document.createElement("p");p.className="panel";p.textContent=`Couldn't load data: ${String(e)}`;document.querySelector("main").append(p)});
+</script>
+%%NAVJS%%
+</body>
+</html>

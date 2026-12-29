@@ -1,0 +1,62 @@
+name: SAM.gov CUI solicitations page
+# Copies the SAM.gov tracker's CUI data (khanssen/sam-fedramp-tracker docs/cui.json, refreshed Mondays) into
+# /cui-solicitations/, rebuilds the page in the site's layout, and redeploys. Same checks as the FedRAMP
+# solicitations page; it runs on its own so a problem with one page never holds up the other.
+
+on:
+  schedule:
+    - cron: "23 10 * * 2"   # Tuesdays: the tracker's Monday run can start hours late
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/sam/**", ".github/workflows/cui-solicitations.yml"]
+
+permissions:
+  contents: write
+  actions: write   # start the Pages deploy (pushes made with GITHUB_TOKEN don't trigger it)
+
+concurrency:
+  group: cui-solicitations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download the tracker's data
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/cui.json" \
+            https://raw.githubusercontent.com/khanssen/sam-fedramp-tracker/main/docs/cui.json
+
+      - name: Build the page
+        run: python scripts/sam/build_sam_page.py --page cui --data "$RUNNER_TEMP/cui.json" --nav-source index.html --out cui-solicitations
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add cui-solicitations   # staged first, so the first build of a new folder counts as a change
+          if git diff --cached --quiet; then
+            echo "No change."; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          GEN=$(python -c "import json;print(json.load(open('cui-solicitations/data.json'))['generated'][:10])")
+          git commit -m "SAM.gov CUI solicitations data $GEN"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git pull --rebase origin main; sleep $((attempt * 5))
+          done
+          echo "::error::Could not push after 3 attempts."; exit 1
+
+      - name: Deploy site
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
