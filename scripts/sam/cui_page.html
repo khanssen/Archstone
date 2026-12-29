@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CUI and NIST SP 800-171 in SAM.gov solicitations | Archstone Security</title>
-<meta name="description" content="Which federal contract notices on SAM.gov name CUI, the GSA CUI guide and NIST SP 800-171, and which revision they ask for. Updated weekly.">
+<meta name="description" content="Which federal contract notices on SAM.gov name CUI, the GSA CUI guide and NIST SP 800-171, and which revision. Updated weekly.">
 <link rel="canonical" href="%%SITE%%/cui-solicitations/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Archstone Security">
 <meta property="og:title" content="CUI and NIST SP 800-171 in SAM.gov solicitations">
-<meta property="og:description" content="Which revision of NIST SP 800-171 federal solicitations ask for, civilian and defense. Updated weekly.">
+<meta property="og:description" content="Which revision of NIST SP 800-171 federal solicitations name, civilian and defense. Updated weekly.">
 <meta property="og:url" content="%%SITE%%/cui-solicitations/">
 <meta name="data-generated" content="%%GENERATED%%">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,12 +27,12 @@
 <main class="wrap sam">
   <p class="eyebrow">Archstone Security · Research · NIST SP 800-171</p>
   <h1>CUI in SAM.gov solicitations</h1>
-  <p class="sub">Which revision of NIST SP 800-171 federal contract notices ask for, and which notices mention CUI without naming a standard. Covers notices posted since <span id="start"></span>, when GSA moved its CUI guide to Revision 3. Updated weekly. <span id="gen"></span></p>
+  <p class="sub">Which revision of NIST SP 800-171 federal contract notices name, and which notices mention CUI without naming a standard. Covers notices posted since <span id="start"></span>, when GSA moved its CUI guide to Revision 3. Updated weekly. <span id="gen"></span></p>
   <p class="xlink">Related: <a href="/nist-800-171.html">where the 800-171 requirement comes from</a> and <a href="/fedramp-solicitations/">FedRAMP in SAM.gov solicitations</a>.</p>
 
   <section class="panel window" id="rev3">
     <p class="eyebrow2">Revision 3</p>
-    <h2>Who is asking for 800-171 Revision 3</h2>
+    <h2>Who names 800-171 Revision 3</h2>
     <p class="tags" style="margin-top:-6px">DoD holds its contractors to Revision 2 by class deviation. GSA's <a href="https://www.gsa.gov/system/files/Protecting-Controlled-Unclassified-Information-%28CUI%29-in-Nonfederal-Systems-and-Organizations-Process-%5BCIO-IT-Security-21-112-Rev-1%5D.pdf" target="_blank" rel="noopener">CUI guide</a> (CIO-IT Security-21-112, Revision 1) uses Revision 3, and the <a href="https://www.federalregister.gov/citation/91-FR-37550" target="_blank" rel="noopener">proposed FAR CUI rule</a> would apply Revision 3 government-wide. The FAR rule is not final.</p>
     <p class="lede" id="lede"></p>
     <div class="kpis in" id="kpis"></div>
@@ -85,8 +85,9 @@
     <h2>How this works</h2>
     <ul>
       <li>Source: SAM.gov's public Contract Opportunities bulk data (current file plus fiscal-year archives), downloaded weekly. <a href="data.json">data.json</a> · <a href="https://github.com/khanssen/sam-fedramp-tracker/blob/main/data/cui_notices.csv">cui_notices.csv</a> · <a href="https://github.com/khanssen/sam-fedramp-tracker">source and method</a></li>
-      <li>Only the notice <b>title and description text</b> are searched. Requirements that appear only in attachments (PWS, SOW, RFP PDFs) or in clauses incorporated by reference are not captured, so counts are a floor.</li>
+      <li>Only the notice <b>title and description text</b> are searched. Requirements that appear only in attachments (PWS, SOW, RFP PDFs) are not captured, so counts are a floor.</li>
       <li>A revision is counted only when the notice attaches it to 800-171 itself. If a notice says “800-171” and gives a revision for something else, such as a drawing, it is listed as no revision stated. No revision stated does not mean Revision 2 or Revision 3; the notice didn't say.</li>
+      <li>Naming a revision is not always the same as requiring it. Some notices list 800-171 among reference documents, and many of those with no revision stated are quoting DoD assessment clauses. Read the excerpt with each row, then the notice.</li>
       <li>Each opportunity gets its strongest category: GSA CUI guide &gt; 800-171 Rev 3 &gt; 800-171, other revision &gt; 800-171, no revision stated &gt; 800-172 only &gt; GSA IT security guide (CIO-IT Security-09-48) only &gt; CUI, no standard named. The first category means the notice names CIO-IT Security-21-112, whether or not it says which revision of the guide.</li>
       <li>Amendments and reposts are grouped into one opportunity by solicitation number and agency. Defense means the notice's department is the Department of Defense; everything else is civilian.</li>
       <li>Classification is keyword-based. Always check the notice on SAM.gov.</li>
