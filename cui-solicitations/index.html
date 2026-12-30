@@ -307,7 +307,13 @@ footer a{color:var(--ink-soft)}
 .sam .xlink{margin:0 0 var(--s-5);font-size:var(--t-body);color:var(--ink-soft)}
 @media (max-width:560px){.sam .bars div{grid-template-columns:110px 1fr 34px}.sam .panel{padding:var(--s-3)}.sam .kpis{grid-template-columns:1fr 1fr;gap:8px}.sam .kpi .v{font-size:24px}}
 
-@media (min-width:761px){.sam #kpis{grid-template-columns:repeat(3,1fr)}}</style>
+@media (min-width:761px){.sam #kpis{grid-template-columns:repeat(3,1fr)}}
+.sam a.kpi{display:block;color:inherit;text-decoration:none}
+.sam a.kpi:hover,.sam a.kpi:focus-visible{border-color:var(--accent)}
+.sam a.kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sam a.kpi .l{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.sam #explore{scroll-margin-top:12px}
+.sam #exploreH:focus{outline:none}</style>
 </head>
 <body>
 <header class="snav">
@@ -364,14 +370,16 @@ footer a{color:var(--ink-soft)}
     <div class="legend" id="legend"></div>
   </section>
 
-  <section class="panel">
-    <h2>Explore all opportunities</h2>
+  <section class="panel" id="explore">
+    <h2 id="exploreH" tabindex="-1">Explore all opportunities</h2>
     <div class="controls">
+      <select id="fShow" aria-label="Language named"><option value="">Any language</option></select>
       <input type="search" id="q" aria-label="Search all opportunities" placeholder="Search title, agency, solicitation #, awardee…" size="34">
       <select id="fSide" aria-label="Civilian or defense"><option value="">Civilian and defense</option><option value="c">Civilian only</option><option value="d">Defense only</option></select>
       <label><input type="checkbox" id="fCmmc"> mentions CMMC</label>
       <label><input type="checkbox" id="fAward"> awarded</label>
     </div>
+    <p class="tags" id="showing" role="status"></p>
     <div class="tablewrap" id="alltable"></div>
     <div class="pager" id="pager"></div>
   </section>
@@ -431,15 +439,19 @@ footer a{color:var(--ink-soft)}
   }
   const all=group(notices), named=all.filter(o=>NAMED(o.bucket));
   const genDay=data.generated.slice(0,10);
-  const kpiHTML=kp=>kp.map(([v,l])=>`<div class="kpi"><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join("");
 
   const N=(f,os=all)=>os.filter(f).length;
   const rev=x=>o=>o.revs.includes(x), r3=all.filter(o=>o.r3);
   const lastPosted=notices.reduce((m,n)=>n.PostedDate>m?n.PostedDate:m,"");
   const w=(n,one,many)=>`<b>${n.toLocaleString()}</b> ${n===1?one:many}`;
   document.getElementById("lede").innerHTML=`From ${esc(fmt(data.startDate))} to ${esc(fmt(lastPosted))}, ${w(N(rev("3")),"opportunity named","opportunities named")} 800-171 Revision 3 (${N(o=>rev("3")(o)&&o.civ).toLocaleString()} civilian, ${N(o=>rev("3")(o)&&!o.civ).toLocaleString()} defense) and ${w(N(o=>o.bucket===B[0]),"named","named")} the GSA CUI guide. ${w(N(rev("2")),"named","named")} Revision 2.`;
-  document.getElementById("kpis").innerHTML=kpiHTML([[N(rev("3")),"name 800-171 Rev 3"],[N(o=>o.bucket===B[0]),"name the GSA CUI guide"],
-    [N(rev("2")),"name 800-171 Rev 2"],[N(o=>o.bucket===B[3]),"name 800-171 with no revision"],[N(o=>o.bucket===B[6]),"mention CUI, name no standard"],[N(o=>o.r3&&o.open),"Rev 3 or GSA guide, open now"]]);
+  // The tiles. Each one links to the full list below, filtered by the same test that produced its number.
+  const SHOW={rev3:["name 800-171 Rev 3",rev("3")],"gsa-guide":["name the GSA CUI guide",o=>o.bucket===B[0]],
+    rev2:["name 800-171 Rev 2",rev("2")],"no-revision":["name 800-171 with no revision",o=>o.bucket===B[3]],
+    "cui-only":["mention CUI, name no standard",o=>o.bucket===B[6]],"rev3-open":["Rev 3 or GSA guide, open now",o=>o.r3&&o.open]};
+  document.getElementById("kpis").innerHTML=Object.entries(SHOW).map(([k,[l,f]])=>{
+    const v=N(f),t=`<div class="v">${v.toLocaleString()}</div><div class="l">${l}</div>`; // nothing to list at 0, so no link
+    return v?`<a class="kpi" href="?show=${k}#explore" data-show="${k}">${t}</a>`:`<div class="kpi">${t}</div>`}).join("");
   const cnt=(b,f)=>N(o=>o.bucket===b&&f(o)), cv=o=>o.civ, df=o=>!o.civ;
   document.getElementById("split").innerHTML=`<table><thead><tr><th>Strongest language</th><th class="r">Civilian</th><th class="r">Defense</th><th class="r">All</th><th class="r">Open now</th><th class="r">Awarded</th></tr></thead><tbody>`+
     B.map(b=>`<tr><td>${pill(b)}</td>${[cv,df,()=>true,o=>o.open,o=>o.awardee].map(f=>`<td class="n r">${cnt(b,f).toLocaleString()}</td>`).join("")}</tr>`).join("")+
@@ -514,7 +526,8 @@ footer a{color:var(--ink-soft)}
       pager.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{page+=+b.dataset.p;draw()});
       const c=pager.querySelector("[data-clear]");if(c)c.onclick=()=>{el.querySelectorAll("[data-k]").forEach(x=>x.value="");COLS.forEach(([k])=>f[k]="");page=0;draw()};
     }
-    return {set(rows,{reset=false}={}){
+    return {clear(){if(built)el.querySelectorAll("[data-k]").forEach(x=>x.value="");COLS.forEach(([k])=>f[k]="");page=0},
+      set(rows,{reset=false}={}){
       base=rows;if(reset)page=0;
       if(!base.length&&!options){el.innerHTML=`<p class="empty">Nothing here.</p>`;built=false;if(pager)pager.innerHTML="";return}
       if(!built)build();draw()}};
@@ -527,13 +540,31 @@ footer a{color:var(--ink-soft)}
   // explorer
   const $=id=>document.getElementById(id);
   const allT=ftable("alltable","pager",{snip:true,ps:50,options:all});
+  $("fShow").insertAdjacentHTML("beforeend",Object.entries(SHOW).map(([k,[l]])=>`<option value="${k}">${l[0].toUpperCase()+l.slice(1)}</option>`).join(""));
   function render(){
-    const q=$("q").value.trim().toLowerCase(),side=$("fSide").value,cm=$("fCmmc").checked,aw=$("fAward").checked;
-    allT.set(all.filter(o=>(!side||o.civ===(side==="c"))&&(!cm||o.cmmc)&&(!aw||o.awardee)&&
-      (!q||[o.latest.Title,o.latest.Agency,o.latest.SubTier,o.latest.SolNumber,o.awardee,o.snip].join(" ").toLowerCase().includes(q))),{reset:true});
+    const show=SHOW[$("fShow").value],q=$("q").value.trim().toLowerCase(),side=$("fSide").value,cm=$("fCmmc").checked,aw=$("fAward").checked;
+    const rows=all.filter(o=>(!show||show[1](o))&&(!side||o.civ===(side==="c"))&&(!cm||o.cmmc)&&(!aw||o.awardee)&&
+      (!q||[o.latest.Title,o.latest.Agency,o.latest.SubTier,o.latest.SolNumber,o.awardee,o.snip].join(" ").toLowerCase().includes(q)));
+    allT.set(rows,{reset:true});
+    $("showing").innerHTML=show?`Showing <b>${rows.length.toLocaleString()}</b> ${rows.length===1?"opportunity":"opportunities"}: ${show[0]}. <a href="./#explore" data-show="">Show all</a>`:"";
   }
   ["q","fSide","fCmmc","fAward"].forEach(id=>$(id).addEventListener("input",render));
-  render();
+  // ?show=… picks a tile's filter, so a filtered list can be linked to and Back works
+  const urlFor=k=>location.pathname+(k?"?show="+k:"")+"#explore";
+  const fromUrl=()=>{const k=new URLSearchParams(location.search).get("show");return k&&Object.hasOwn(SHOW,k)?k:""};
+  function pick(k){ // start clean, so the list matches the number on the tile
+    $("fShow").value=k;$("q").value="";$("fSide").value="";$("fCmmc").checked=$("fAward").checked=false;allT.clear();render();
+  }
+  const jump=()=>{$("explore").scrollIntoView();$("exploreH").focus({preventScroll:true})};
+  $("fShow").addEventListener("input",()=>{history.replaceState(null,"",urlFor($("fShow").value));render()});
+  document.querySelector("main").addEventListener("click",e=>{
+    const a=e.target.closest("a[data-show]");
+    if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();history.pushState(null,"",urlFor(a.dataset.show));pick(a.dataset.show);jump();
+  });
+  addEventListener("popstate",()=>{if(fromUrl()!==$("fShow").value)pick(fromUrl())});
+  pick(fromUrl());
+  if(location.hash==="#explore")jump(); // the tables above weren't drawn yet when the browser first tried
 })().catch(e=>{const p=document.createElement("p");p.className="panel";p.textContent=`Couldn't load data: ${String(e)}`;document.querySelector("main").append(p)});
 </script>
 <script>
