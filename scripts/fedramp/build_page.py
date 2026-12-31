@@ -61,7 +61,7 @@ def agency_skip(p: dict) -> set[str]:
     return skip
 GRC_TAG = "Governance, Risk, and Compliance (GRC)"
 REQUIRED_FIELDS = {"id", "csp", "cso", "status", "cert_type", "cert_date",
-                   "cert_path", "cert_class", "impact_level",
+                   "cert_path", "cert_class",
                    "agency_authorizations", "independent_assessor"}
 MIN_RECORDS = 300
 SITE = "https://www.archstonesecurity.com"
@@ -87,6 +87,10 @@ def load_snapshot(path: Path) -> tuple[list[dict], str]:
     missing = REQUIRED_FIELDS - set(data[0].keys())
     if missing:
         sys.exit(f"build_page: export schema changed, missing fields: {sorted(missing)}")
+    # The export set impact_level to "Unknown" on every listing from Nov 3, 2026 and dropped the field on
+    # Dec 30. Absent means the same as Unknown; apply_legacy() and carry_impact() fill it from earlier data.
+    for p in data:
+        p.setdefault("impact_level", "Unknown")
     types = Counter(p.get("cert_type") for p in data)
     if "Rev5" not in types or not any(str(t).startswith("20x") for t in types):
         sys.exit(f"build_page: cert_type values unexpected: {dict(types)}")
@@ -1414,8 +1418,8 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     lg = a.get("legacy")
     if lg and (lg["impact_level"] or lg["agency_authorizations"]):
         carry_li += (f'<li id="legacy-fields"><b>Traditional fields FedRAMP stopped publishing<sup class="lg">*</sup>.</b> '
-                     f'From the November 3, 2026 export on, the marketplace lists every impact level as Unknown and '
-                     f'leaves the agency ATO list empty on many traditional authorizations, without notice. Where the '
+                     f'From the November 3, 2026 export on, the marketplace lists every impact level as Unknown '
+                     f'(from December 30 on, the field is gone altogether) and leaves the agency ATO list empty on many traditional authorizations, without notice. Where the '
                      f'current export has nothing, traditional listings keep the value from the {fmt_date(lg["date"])} '
                      f'export, the last complete one: the impact level on {lg["impact_level"]} listings and the agency '
                      f'ATOs on {lg["agency_authorizations"]}. A traditional ATO count marked * includes ATOs taken from '
