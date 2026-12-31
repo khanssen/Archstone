@@ -142,6 +142,8 @@ def build_listings(products: list[dict], rules: dict, ov: dict) -> list[dict]:
                                       ("partnering_agency", "sp"), ("pmo_auth_date", "pd"))
                        if f in p["_legacy"] and not (f == "impact_level" and "impact_level" in corrected)]}
                if p.get("_legacy") else {}),
+            # Impact level taken from FedRAMP's old marketplace feed: the last day the feed showed it.
+            **({"lu": p["_level_until"]} if p.get("_level_until") and "impact_level" not in corrected else {}),
             **({"ov": {"fields": corrected, "note": o["note"]}} if o else {}),
             **({"dis": disclosures[p["id"]]} if p["id"] in disclosures else {}),
         })
@@ -572,6 +574,10 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
     return { cert: 'Certified', ready: 'Legacy Ready', ii: 'Initial implementation', ip: 'In process', hosted: 'No listing of its own', off: 'Off the marketplace' }[statusGroup(s)];
   }
   function lg(r, k) {
+    if (k === 'i' && r.lu) {
+      var t = 'From FedRAMP\u2019s old marketplace feed, last shown ' + esc(fmtDate(r.lu));
+      return '<a class="lg" href="#lk-lg" title="' + t + '" aria-label="' + t + '">*</a>';
+    }
     return r.lg && r.lg.indexOf(k) >= 0 && DATA.legacy
       ? '<a class="lg" href="#lk-lg" title="From the ' + esc(DATA.legacy.human) + ' export" aria-label="From the ' + esc(DATA.legacy.human) + ' export">*</a>' : '';
   }
@@ -811,7 +817,8 @@ footer{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-
       '<div class="fn">' +
         '<p><b>A ✓ is a starting point, not a permission.</b> For federal data and agency CUI, the agency still categorizes its own system, runs RMF and issues its own ATO. DFARS 7012 has no agency ATO step, so for DoD contractors the listing’s status is the bar itself.</p>' +
         (r.lg && r.lg.length && DATA.legacy ? '<p id="lk-lg"><b>* Kept from FedRAMP\u2019s earlier data.</b> ' +
-          (r.lg.filter(function (k) { return k !== 'pd'; }).length ? (r.tk === 'trad'
+          (r.lu ? 'The export has no impact level for this listing. The one shown is from FedRAMP\u2019s old marketplace feed, which last carried it on ' + esc(fmtDate(r.lu)) + ', and it agrees with the listing\u2019s class. Confirm it in the package. ' : '') +
+          (r.lg.filter(function (k) { return k !== 'pd' && !(k === 'i' && r.lu); }).length ? (r.tk === 'trad'
             ? 'From November 3, 2026 the marketplace export stopped publishing impact levels and sponsors for traditional authorizations and dropped the agency ATO list from many of them, without notice. Where the current export has nothing, this listing keeps the value from the ' + esc(DATA.legacy.human) + ' export, the last complete one (<code>' + esc(DATA.legacy.file) + '</code>, SHA-256 <code>' + esc(DATA.legacy.sha256.slice(0, 12)) + '</code>). '
             : 'From November 3, 2026 the marketplace export stopped showing some agency ATOs on 20x listings, without notice. Agency ATOs marked * are ones FedRAMP recorded for this listing earlier (in its old marketplace feed or earlier exports) and no longer publishes; the history below gives the dates. ') : '') +
           (r.lg.indexOf('pd') >= 0 ? 'The PMO authorization date is the FedRAMP PMO\u2019s own authorization of this listing, which FedRAMP\u2019s ATO table recorded until it deleted the PMO\u2019s records on November 6, 2026.' : '') + '</p>' : '') +

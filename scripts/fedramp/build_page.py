@@ -61,7 +61,7 @@ def agency_skip(p: dict) -> set[str]:
     return skip
 GRC_TAG = "Governance, Risk, and Compliance (GRC)"
 REQUIRED_FIELDS = {"id", "csp", "cso", "status", "cert_type", "cert_date",
-                   "cert_path", "cert_class", "impact_level",
+                   "cert_path", "cert_class",
                    "agency_authorizations", "independent_assessor"}
 MIN_RECORDS = 300
 SITE = "https://www.archstonesecurity.com"
@@ -87,6 +87,10 @@ def load_snapshot(path: Path) -> tuple[list[dict], str]:
     missing = REQUIRED_FIELDS - set(data[0].keys())
     if missing:
         sys.exit(f"build_page: export schema changed, missing fields: {sorted(missing)}")
+    # The export set impact_level to "Unknown" on every listing from Nov 3, 2026 and dropped the field on
+    # Dec 30. Absent means the same as Unknown; apply_legacy() and carry_impact() fill it from earlier data.
+    for p in data:
+        p.setdefault("impact_level", "Unknown")
     types = Counter(p.get("cert_type") for p in data)
     if "Rev5" not in types or not any(str(t).startswith("20x") for t in types):
         sys.exit(f"build_page: cert_type values unexpected: {dict(types)}")
@@ -1414,11 +1418,15 @@ def render(a: dict, digest: str, built: str, nav_items: list | None = None) -> s
     lg = a.get("legacy")
     if lg and (lg["impact_level"] or lg["agency_authorizations"]):
         carry_li += (f'<li id="legacy-fields"><b>Traditional fields FedRAMP stopped publishing<sup class="lg">*</sup>.</b> '
-                     f'From the November 3, 2026 export on, the marketplace lists every impact level as Unknown and '
-                     f'leaves the agency ATO list empty on many traditional authorizations, without notice. Where the '
+                     f'From the November 3, 2026 export on, the marketplace lists every impact level as Unknown '
+                     f'(from December 30 on, the field is gone altogether) and leaves the agency ATO list empty on '
+                     f'many traditional authorizations, without notice. Where the '
                      f'current export has nothing, traditional listings keep the value from the {fmt_date(lg["date"])} '
                      f'export, the last complete one: the impact level on {lg["impact_level"]} listings and the agency '
-                     f'ATOs on {lg["agency_authorizations"]}. A traditional ATO count marked * includes ATOs taken from '
+                     f'ATOs on {lg["agency_authorizations"]}. '
+                     + (f'Another {lg["impact_from_feed"]} keep the impact level FedRAMP\'s old marketplace feed last '
+                        f'showed, where it agrees with the listing\'s class. ' if lg.get("impact_from_feed") else "") +
+                     f'A traditional ATO count marked * includes ATOs taken from '
                      f'that export. Anything FedRAMP still publishes is shown as published. Source: '
                      f'<code>{esc(lg["file"])}</code>, SHA-256 <code>{esc(lg["sha256"][:12])}</code>, kept with the '
                      f'other daily snapshots.</li>')
@@ -2171,7 +2179,23 @@ def load_legacy(path: Path | None) -> dict | None:
     doc = json.loads(path.read_text(encoding="utf-8"))
     if not doc.get("products") or not doc.get("cutoff"):
         sys.exit(f"build_page: {path} is not a legacy record from freeze_legacy.py")
+    feed = path.parent / "old-feed-history.json.gz"      # frozen beside it by freeze_old_feed_history.py
+    doc["old_feed_levels"] = old_feed_levels(feed) if feed.exists() else {}
     return doc
+
+
+# The level each class replaced. An old-feed level is used only when the listing's class today agrees with it.
+CLASS_LEVEL = {"Class B": "Low", "Class C": "Moderate", "Class D": "High"}
+
+
+def old_feed_levels(path: Path) -> dict[str, tuple[str, str]]:
+    """Last impact level FedRAMP's old marketplace feed showed per listing, and the last day it showed it."""
+    out = {}
+    for pid, h in json.loads(gzip.decompress(path.read_bytes()))["listings"].items():
+        vals = h["fields"].get("impact_level") or []
+        if vals and vals[-1]["value"] not in (None, "", "Unknown"):
+            out[pid] = (vals[-1]["value"], h["last"])
+    return out
 
 
 def apply_legacy(products: list[dict], legacy: dict | None) -> dict | None:
@@ -2179,23 +2203,26 @@ def apply_legacy(products: list[dict], legacy: dict | None) -> dict | None:
 
     Only a field that is empty in the current export is filled, so anything FedRAMP still publishes
     wins. Agency ATOs are filled only when the current list is empty: a list FedRAMP has shortened
-    or renamed is shown as published. Every filled field is named in p["_legacy"], which the pages
+    or renamed is shown as published. A listing the legacy record has no impact level for takes the one
+    FedRAMP's old marketplace feed last showed, if it agrees with today's class; p["_level_until"] is the
+    last day the feed showed it. Every filled field is named in p["_legacy"], which the pages
     mark with an asterisk."""
     if not legacy:
         return None
     lp = legacy["products"]
     counts = {"impact_level": 0, "agency_authorizations": 0}
+    from_feed = 0
     for p in products:
-        rec = lp.get(p["id"])
-        if p.get("cert_type") != "Rev5" or not rec:
+        if p.get("cert_type") != "Rev5":
             continue
-        f, marked = rec["fields"], []
+        f, marked = lp.get(p["id"], {"fields": {}})["fields"], []
         if unknown_impact(p) and "impact_level" in f:
             p["impact_level"] = f["impact_level"]["value"]
             if "impact_level_number" in f:
                 p["impact_level_number"] = f["impact_level_number"]["value"]
             marked.append("impact_level")
-        if not p.get("agency_authorizations") and "agency_authorizations" in f:
+        # The Nov 2 export wrote "no agencies" as [""] on many listings; that is not a kept ATO list.
+        if not p.get("agency_authorizations") and any(f.get("agency_authorizations", {}).get("value", [])):
             p["agency_authorizations"] = list(f["agency_authorizations"]["value"])
             if not p.get("agency_reuse") and "agency_reuse" in f:
                 p["agency_reuse"] = list(f["agency_reuse"]["value"])
@@ -2205,12 +2232,19 @@ def apply_legacy(products: list[dict], legacy: dict | None) -> dict | None:
             marked.append("partnering_agency")
         for k in counts:
             counts[k] += k in marked
+        level, until = legacy.get("old_feed_levels", {}).get(p["id"], ("", ""))
+        if unknown_impact(p) and level and CLASS_LEVEL.get(p.get("cert_class")) == level:
+            p["impact_level"], p["_level_until"] = level, until
+            marked.append("impact_level")
+            from_feed += 1
         if marked:
             p["_legacy"] = marked
     src = next((s for s in legacy["sources"] if s["date"] == legacy["cutoff"]), {})
-    out = {"date": legacy["cutoff"], "sha256": src.get("sha256", ""), "file": src.get("file", ""), **counts}
+    out = {"date": legacy["cutoff"], "sha256": src.get("sha256", ""), "file": src.get("file", ""), **counts,
+           "impact_from_feed": from_feed}
     print(f"build_page: legacy record {legacy['cutoff']}: impact level on {counts['impact_level']}, "
-          f"agency ATOs on {counts['agency_authorizations']} traditional listings", file=sys.stderr)
+          f"agency ATOs on {counts['agency_authorizations']} traditional listings; "
+          f"impact level from the old feed on {from_feed}", file=sys.stderr)
     return out
 
 
