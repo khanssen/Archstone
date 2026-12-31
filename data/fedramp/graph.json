@@ -1,6 +1,6 @@
 {
  "description": "Build the built-on / used-by graph between marketplace listings.",
- "snapshot": "products-2026-12-28.json.gz",
+ "snapshot": "products-2026-12-30.json.gz",
  "listings": {
   "AGENCYAMAZONEW": {
    "built_on": [],
@@ -90,10 +90,6 @@
      "use": "Amazon US East/West is a multi-tenant public cloud for Federal, State and Local Government customers, as well as commercial customers, designed to meet a wide range of regulatory requirements, to include government compliance and security requirements. AWS leverages the Infrastructure-as-a-Service (IaaS) cloud computing model, which enables convenient, on-demand Internet access to a shared pool of configurable computing resources such as servers, storage, network infrastructure, and various other web services. Customers can rapidly provision or release computing resources on demand. Federal agencies interested in collaborative continuous monitoring with AWS should reach out to: aws-collaborative-conmon@amazon.com"
     },
     {
-     "id": "FR2702852030",
-     "use": "AWS US East/West, region us-east-1: Amazon Cognito (user directory, sign-in, multi-factor authentication), Amazon API Gateway and AWS Lambda (account, subscription and takeoff APIs), Amazon RDS for PostgreSQL (account and takeoff records) and Amazon Textract (table extraction from uploaded drawings)."
-    },
-    {
      "id": "FR2702851992",
      "use": "Amazon Web Services (US East) hosts the whole Optifi cloud service: web hosting, API, compute, storage, databases, messaging, key management and email."
     },
@@ -143,7 +139,7 @@
     },
     {
      "id": "FR2700137041",
-     "use": "Amazon Web Services provides the cloud infrastructure on which Dossier for Government is hosted, including compute, storage, networking, and database services within the Minimum Assessment Scope. Dossier for Government runs in AWS US regions on the same multi-tenant environment as Dossier's commercial service."
+     "use": "AWS infrastructure reference retained from published CPO/Marketplace. Exact service/region coverage is not independently established by this package; no blanket inherited compliance is asserted."
     },
     {
      "id": "FR2628647238",
@@ -209,7 +205,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 46
+   "platform_dependents": 45
   },
   "AGENCYNITCIAAS": {
    "built_on": [],
@@ -3858,6 +3854,10 @@
      "use": "AWS GovCloud (US) is an AWS Region designed to allow US government agencies and customers supporting the US government to move more sensitive workloads into the cloud. In addition to complying with FedRAMP requirements, the AWS GovCloud (US) framework adheres to U.S. International Traffic in Arms Regulations (ITAR) regulations. Additional information is available at http://aws.amazon.com/govcloud-us/. Federal agencies interested in collaborative continuous monitoring with AWS should reach out to: aws-collaborative-conmon@amazon.com"
     },
     {
+     "id": "FR2706858910",
+     "use": "AWS GovCloud: AWS services used in the Fortra Mission Forge management and production planes, including Amazon Elastic Compute Cloud (Amazon EC2), Amazon EKS, Amazon Relational Database Service (Amazon RDS/Aurora), Amazon S3, Amazon VPC, AWS Transit Gateway, AWS Web Application Firewall (AWS WAF), AWS Network Firewall, AWS Key Management Service (AWS KMS), AWS Secrets Manager, Amazon CloudWatch, AWS CloudTrail, Amazon GuardDuty, Amazon Inspector, AWS Security Hub, AWS Systems Manager, Amazon WorkSpaces, AWS Backup, Amazon Simple Email Service (Amazon SES), Amazon Simple Notification Service (Amazon SNS), Amazon Simple Queue Service (Amazon SQS), AWS Certificate Manager, AWS Private CA, and Amazon Data Firehose. | Authorization (as stated in SSP): JAB; F1603047866 | Nature of agreement (as stated in SSP): Licensing and Usage; Service Level Agreement (SLA)"
+    },
+    {
      "id": "FR2619254906",
      "use": "AWS GovCloud (US), FedRAMP High. Infrastructure hosting and, since 2026-11-11, model inference (Amazon Bedrock, Anthropic Claude models in us-gov-east-1 and us-gov-west-1; model invocation logging is not enabled). VulcanGov infrastructure and federal customer data reside in AWS GovCloud (US), apart from the disclosed cross-boundary resources listed here."
     },
@@ -3908,6 +3908,10 @@
     {
      "id": "FR2602138115",
      "use": "AWS GovCloud (US) is an AWS Region designed to allow US government agencies and customers supporting the US government to move more sensitive workloads into the cloud. In addition to complying with FedRAMP requirements, the AWS GovCloud (US) framework adheres to U.S. International Traffic in Arms Regulations (ITAR) regulations. Additional information is available at http://aws.amazon.com/govcloud-us/. Federal agencies interested in collaborative continuous monitoring with AWS should reach out to: aws-collaborative-conmon@amazon.com"
+    },
+    {
+     "id": "FR2702852030",
+     "use": "AWS GovCloud (US), region us-gov-west-1 (us-gov-east-1 only for account-wide audit logging and threat detection): Elastic Load Balancing, AWS WAF, Amazon ECS on AWS Fargate, Amazon Aurora PostgreSQL, Amazon S3, AWS KMS, AWS Secrets Manager, Amazon Cognito (user directory, sign-in, multi-factor authentication), Amazon Bedrock (Claude models for the AI assistant), Amazon Textract (table extraction from uploaded drawings), Amazon SES (email), Amazon ECR with Amazon Inspector (container images and their vulnerability scans), Amazon CloudWatch Logs, AWS CloudTrail, AWS Config, Amazon GuardDuty, AWS Security Hub and IAM Access Analyzer. The listing of AWS GovCloud (US) does not by itself establish that every service, feature or region used here is covered by its certification; RMPAC confirms each one in its third-party risk documentation."
     },
     {
      "id": "FR2702851998",
@@ -4005,7 +4009,7 @@
    "hosts": [],
    "hosted_in": [],
    "flags": [],
-   "platform_dependents": 37
+   "platform_dependents": 39
   },
   "F1603077867": {
    "built_on": [
@@ -7944,6 +7948,10 @@
      "use": "Microsoft 365 (M365) Government Community Cloud-High (GCC-H) is a product family of cloud-hosted messaging and collaboration services. These cloud-based services are designed to provide organizations with streamlined communication, high availability, comprehensive security, and simplified information technology (IT) management. M365 GCC-H provides the interactivity of on-premises client and server applications with the flexibility and scalability of web-based services. M365 leverages Azure as the IaaS/PaaS for the underlying infrastructure and hardware. Therefore, M365 relies on Azure-inherited services. For more information on these Azure services, refer to the Azure ATO package."
     },
     {
+     "id": "FR2706858910",
+     "use": "Microsoft 365 Government Community Cloud-High: Microsoft Entra ID/Entra Government functions used for directory services, MFA, SharePoint, AWS federation, and administrative/customer federation as described in the RADD. | Authorization (as stated in SSP): Agency; FR1824057433 | Nature of agreement (as stated in SSP): Licensing and Usage; SLA"
+    },
+    {
      "id": "FR2515673452",
      "use": "Provides government cloud productivity and collaboration capabilities supporting CTME, including identity integration, email, document storage, and secure file collaboration."
     },
@@ -9081,6 +9089,10 @@
     {
      "id": "FR2628647233",
      "use": "FedRAMP-authorized Endpoint Detection and Response (EDR) providing continuous threat monitoring and response for the DZTE service infrastructure and administrative endpoints."
+    },
+    {
+     "id": "FR2706858910",
+     "use": "SentinelOne Singularity Platform High | Authorization (as stated in SSP): Agency; FR1919071020A | Nature of agreement (as stated in SSP): Licensing and Usage; SLA"
     },
     {
      "id": "FR2513256853",
@@ -14694,6 +14706,10 @@
     }
    ],
    "used_by": [
+    {
+     "id": "FR2706858910",
+     "use": "PagerDuty Operations Cloud | Authorization (as stated in SSP): Agency; FR2310974411 | Nature of agreement (as stated in SSP): Licensing and Usage; SLA"
+    },
     {
      "id": "FR2122150307",
      "use": "On-call alerting"
@@ -22700,7 +22716,7 @@
      "id": "AGENCYAMAZONEW",
      "as_declared": "AGENCYAMAZONEW",
      "certified": true,
-     "use": "Amazon Web Services provides the cloud infrastructure on which Dossier for Government is hosted, including compute, storage, networking, and database services within the Minimum Assessment Scope. Dossier for Government runs in AWS US regions on the same multi-tenant environment as Dossier's commercial service.",
+     "use": "AWS infrastructure reference retained from published CPO/Marketplace. Exact service/region coverage is not independently established by this package; no blanket inherited compliance is asserted.",
      "resolved": "id",
      "listed": true
     }
@@ -23924,96 +23940,54 @@
   "FR2702852030": {
    "built_on": [
     {
-     "id": "AGENCYAMAZONEW",
-     "as_declared": "AGENCYAMAZONEW",
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
      "certified": true,
-     "use": "AWS US East/West, region us-east-1: Amazon Cognito (user directory, sign-in, multi-factor authentication), Amazon API Gateway and AWS Lambda (account, subscription and takeoff APIs), Amazon RDS for PostgreSQL (account and takeoff records) and Amazon Textract (table extraction from uploaded drawings).",
+     "use": "AWS GovCloud (US), region us-gov-west-1 (us-gov-east-1 only for account-wide audit logging and threat detection): Elastic Load Balancing, AWS WAF, Amazon ECS on AWS Fargate, Amazon Aurora PostgreSQL, Amazon S3, AWS KMS, AWS Secrets Manager, Amazon Cognito (user directory, sign-in, multi-factor authentication), Amazon Bedrock (Claude models for the AI assistant), Amazon Textract (table extraction from uploaded drawings), Amazon SES (email), Amazon ECR with Amazon Inspector (container images and their vulnerability scans), Amazon CloudWatch Logs, AWS CloudTrail, AWS Config, Amazon GuardDuty, AWS Security Hub and IAM Access Analyzer. The listing of AWS GovCloud (US) does not by itself establish that every service, feature or region used here is covered by its certification; RMPAC confirms each one in its third-party risk documentation.",
      "resolved": "id",
      "listed": true
-    },
-    {
-     "id": null,
-     "as_declared": "Cloudflare Pages, Workers, Workers AI, D1, R2 and network services",
-     "provider": "Cloudflare, Inc.",
-     "certified": false,
-     "use": "Hosts the application and its server functions, the job and catalog databases (D1) and stored documents (R2), and provides DNS, TLS and the content delivery network. When a user turns on voice in the AI assistant, Workers AI speech models (OpenAI Whisper to transcribe, Deepgram Aura to speak) receive the spoken question and the answer text; RMPAC ONE does not keep the recordings. This is Cloudflare's standard commercial service, not the FedRAMP Authorized Cloudflare for Government offering (FR2000863987A)."
-    },
-    {
-     "id": null,
-     "as_declared": "Anthropic API (Claude)",
-     "provider": "Anthropic, PBC",
-     "certified": false,
-     "use": "Language model behind the AI assistant and drafting aids (RFI and preconstruction drafts, reading uploaded documents, merging bill-of-material lines from text-only documents). Receives the prompt and the customer records or document text needed to answer it."
-    },
-    {
-     "id": null,
-     "as_declared": "Perplexity API",
-     "provider": "Perplexity AI, Inc.",
-     "certified": false,
-     "use": "Public web research for material prices (returned with a cited source for a person to accept), lead-time estimates and manufacturer details. Receives item descriptions and manufacturer names. Perplexity has a FedRAMP listing (FR2604643715); RMPAC has not confirmed that its API account is covered by it."
-    },
-    {
-     "id": null,
-     "as_declared": "xAI API",
-     "provider": "X.AI Corp.",
-     "certified": false,
-     "use": "Public web research for material prices, returned with a cited source for a person to accept. Receives item descriptions."
-    },
-    {
-     "id": null,
-     "as_declared": "1build API",
-     "provider": "1build, Inc.",
-     "certified": false,
-     "use": "Construction cost reference data. Receives material descriptions and locations."
-    },
-    {
-     "id": null,
-     "as_declared": "Resend",
-     "provider": "Resend, Inc.",
-     "certified": false,
-     "use": "Sends transactional email (invitations, notices, alerts). Receives recipient addresses and message content."
-    },
-    {
-     "id": null,
-     "as_declared": "Stripe",
-     "provider": "Stripe, Inc.",
-     "certified": false,
-     "use": "Subscription billing. Card data is entered on Stripe and never reaches RMPAC ONE."
-    },
-    {
-     "id": null,
-     "as_declared": "Google and Apple sign-in",
-     "provider": "Google LLC; Apple Inc.",
-     "certified": false,
-     "use": "Optional federated sign-in. Returns the user's name and email address to Amazon Cognito."
     },
     {
      "id": null,
      "as_declared": "SAM.gov Opportunities API",
      "provider": "U.S. General Services Administration",
      "certified": false,
-     "use": "Reads public federal contract opportunity data. Receives search terms only."
+     "use": "Reads public federal contract opportunity data, called from the application's server. Receives search terms and RMPAC's API key only."
+    },
+    {
+     "id": null,
+     "as_declared": "USAspending.gov API",
+     "provider": "U.S. Department of the Treasury, Bureau of the Fiscal Service",
+     "certified": false,
+     "use": "Reads public federal award history for opportunity research, called from the application's server. Receives search terms only."
     },
     {
      "id": null,
      "as_declared": "Open-Meteo",
      "provider": "Open-Meteo",
      "certified": false,
-     "use": "Weather observations for daily logs. Receives a job site's latitude and longitude."
+     "use": "Weather observations for daily logs, called from the application's server. Receives a job site's latitude and longitude."
     },
     {
      "id": null,
-     "as_declared": "OpenStreetMap (Nominatim geocoding and map tiles) and Zippopotam.us",
-     "provider": "OpenStreetMap Foundation; Zippopotam.us",
+     "as_declared": "RMPAC public news feed",
+     "provider": "RMPAC AI LLC (commercial deployment on AWS US East and Cloudflare)",
      "certified": false,
-     "use": "Places company and job locations by city or ZIP code, and draws map tiles for shipment tracking. Receives city, state or ZIP code and map coordinates."
+     "use": "Supplies RMPAC's public news posts for the News tab. The server reads them with GET requests that carry nothing of the user's (no sign-in token, cookie or address); the posts' pictures, and the landing page's explainer video, load in the user's browser from RMPAC's public media host. Nothing is written to the commercial side."
     },
     {
      "id": null,
-     "as_declared": "Public script and font networks (unpkg, jsDelivr, cdnjs, Google Fonts)",
-     "provider": "Various",
+     "as_declared": "Cloudflare DNS",
+     "provider": "Cloudflare, Inc.",
      "certified": false,
-     "use": "Deliver open-source browser libraries (PDF rendering, OCR, maps, zip files) and web fonts to the user's browser. They receive the user's IP address and the page address, not customer records."
+     "use": "Authoritative DNS for rmpacone.com, including the gov.rmpacone.com name that points to the AWS GovCloud load balancer. DNS only: traffic to RMPAC ONE for Government goes straight to AWS GovCloud (US) and does not pass through Cloudflare. This is Cloudflare's standard commercial service, not the FedRAMP Authorized Cloudflare for Government offering (FR2000863987A)."
+    },
+    {
+     "id": null,
+     "as_declared": "OpenStreetMap map tiles",
+     "provider": "OpenStreetMap Foundation",
+     "certified": false,
+     "use": "Draws map tiles in the user's browser on the shipment tracking page. Receives the map area being viewed and the user's IP address."
     }
    ],
    "used_by": [],
@@ -25276,6 +25250,46 @@
      "provider": "GitHub, Inc.",
      "certified": false,
      "use": "Development"
+    }
+   ],
+   "used_by": [],
+   "hosts": [],
+   "hosted_in": [],
+   "flags": []
+  },
+  "FR2706858910": {
+   "built_on": [
+    {
+     "id": "F1603047866",
+     "as_declared": "F1603047866",
+     "certified": true,
+     "use": "AWS GovCloud: AWS services used in the Fortra Mission Forge management and production planes, including Amazon Elastic Compute Cloud (Amazon EC2), Amazon EKS, Amazon Relational Database Service (Amazon RDS/Aurora), Amazon S3, Amazon VPC, AWS Transit Gateway, AWS Web Application Firewall (AWS WAF), AWS Network Firewall, AWS Key Management Service (AWS KMS), AWS Secrets Manager, Amazon CloudWatch, AWS CloudTrail, Amazon GuardDuty, Amazon Inspector, AWS Security Hub, AWS Systems Manager, Amazon WorkSpaces, AWS Backup, Amazon Simple Email Service (Amazon SES), Amazon Simple Notification Service (Amazon SNS), Amazon Simple Queue Service (Amazon SQS), AWS Certificate Manager, AWS Private CA, and Amazon Data Firehose. | Authorization (as stated in SSP): JAB; F1603047866 | Nature of agreement (as stated in SSP): Licensing and Usage; Service Level Agreement (SLA)",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1824057433",
+     "as_declared": "FR1824057433",
+     "certified": true,
+     "use": "Microsoft 365 Government Community Cloud-High: Microsoft Entra ID/Entra Government functions used for directory services, MFA, SharePoint, AWS federation, and administrative/customer federation as described in the RADD. | Authorization (as stated in SSP): Agency; FR1824057433 | Nature of agreement (as stated in SSP): Licensing and Usage; SLA",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR2310974411",
+     "as_declared": "FR2310974411",
+     "certified": true,
+     "use": "PagerDuty Operations Cloud | Authorization (as stated in SSP): Agency; FR2310974411 | Nature of agreement (as stated in SSP): Licensing and Usage; SLA",
+     "resolved": "id",
+     "listed": true
+    },
+    {
+     "id": "FR1919071020A",
+     "as_declared": "FR1919071020A",
+     "certified": true,
+     "use": "SentinelOne Singularity Platform High | Authorization (as stated in SSP): Agency; FR1919071020A | Nature of agreement (as stated in SSP): Licensing and Usage; SLA",
+     "resolved": "id",
+     "listed": true
     }
    ],
    "used_by": [],
